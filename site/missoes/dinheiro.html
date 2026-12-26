@@ -1,0 +1,223 @@
+<!doctype html>
+<!--
+  MISSÃO 2 · "Por que o dinheiro derrete" (missoes/dinheiro.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui:
+   - o "Resumo rápido" (lista logo abaixo do topo);
+   - o texto da missão, dentro de <article class="texto"> ... </article>,
+     incluindo as duas tabelas (moedas do Brasil e real x bitcoin).
+  A calculadora de inflação é a linha <div data-ferramenta="inflacao"></div>
+  (ela é feita pelo js/ferramentas.js; os números do IPCA ficam em js/dados.js).
+  O topo, o índice, o quiz, o botão "Concluir missão" e os links
+  anterior/próxima são montados sozinhos pelo js/app.js (não mexa neles).
+  Blocos (avisos, passos, tabelas...): veja docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Por que o dinheiro derrete · btc2myfamily</title>
+  <meta name="description" content="O que é dinheiro, quem cria e por que ele perde valor com o tempo, com a história do Brasil como prova.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="dinheiro">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Dinheiro bom é escasso, durável, divisível, portátil, fácil de conferir e aceito por todo mundo.</li>
+          <li>Desde 1971, as moedas do mundo não têm lastro em ouro: valem pela confiança e pela lei.</li>
+          <li>Inflação é o dinheiro perdendo poder de compra. Mesmo só 3% ao ano tiram uns 26% em 10 anos.</li>
+          <li>Entre 1942 e 1994, o Brasil trocou de moeda oito vezes. O Bitcoin tem uma regra de emissão fixa.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>Faça um teste: pergunte para alguém mais velho da família quanto custava um pão francês, uma passagem de ônibus ou um cafezinho quando essa pessoa tinha a sua idade. Prepare a pipoca, porque vem história.</p>
+        <p>Os preços sobem, o salário corre atrás e o dinheiro guardado na gaveta compra cada vez menos. Parece uma lei da natureza, mas não é: é uma consequência de como o dinheiro funciona. Nesta missão, você vai entender o que é dinheiro, quem cria os reais e por que eles “derretem”.</p>
+
+        <h2 id="afinal-o-que-e-dinheiro"><span aria-hidden="true">🤔</span> Afinal, o que é dinheiro?</h2>
+        <p>Antes do dinheiro, existia o <strong>escambo</strong>: trocar uma coisa por outra. Funciona bem até você ter bananas, querer sapatos e descobrir que o sapateiro quer peixe.</p>
+        <p>O dinheiro resolve esse nó. Ele é uma coisa que todo mundo aceita em troca de qualquer outra, e por isso cumpre três funções:</p>
+        <ul>
+          <li><strong>meio de troca:</strong> você vende o seu trabalho e compra o que precisa;</li>
+          <li><strong>unidade de conta:</strong> dá para comparar o preço do pão com o do tênis;</li>
+          <li><strong>reserva de valor:</strong> dá para guardar hoje e gastar daqui a um tempo.</li>
+        </ul>
+        <p>É nessa última função que mora o problema desta missão.</p>
+
+        <h3 id="as-6-qualidades-do-bom-dinheiro">As 6 qualidades do bom dinheiro</h3>
+        <p>Ao longo da história, muita coisa já foi usada como dinheiro. As que deram certo tinham estas qualidades:</p>
+        <ul>
+          <li><strong>Escassez:</strong> não dá para fabricar à vontade. Se folha de árvore fosse dinheiro, ninguém ia trabalhar.</li>
+          <li><strong>Durabilidade:</strong> não estraga. Tomate não serve: apodrece antes do fim do mês.</li>
+          <li><strong>Divisibilidade:</strong> dá para pagar coisas pequenas. Tente pagar um cafezinho com uma vaca.</li>
+          <li><strong>Portabilidade:</strong> é fácil de carregar. Um saco de pedras não cabe no bolso.</li>
+          <li><strong>Fácil de verificar:</strong> dá para saber se é verdadeiro sem chamar um especialista.</li>
+          <li><strong>Aceitação:</strong> a padaria, o mercado e o vizinho aceitam.</li>
+        </ul>
+
+        <h2 id="uma-historia-bem-resumida-do-dinheiro"><span aria-hidden="true">📜</span> Uma história bem resumida do dinheiro</h2>
+        <ol>
+          <li><strong>Mercadorias-moeda.</strong> Sal, conchas, gado, tabaco... Dizem que a palavra “salário” vem do latim <em>salarium</em>, ligado a sal (os historiadores ainda discutem os detalhes).</li>
+          <li><strong>Metais e moedas.</strong> Ouro e prata venceram a competição: escassos, duráveis e divisíveis. As primeiras moedas cunhadas surgiram há mais de 2.500 anos, na Lídia, onde hoje fica a Turquia.</li>
+          <li><strong>Papel com lastro.</strong> Carregar ouro é pesado e perigoso. Então as pessoas guardavam o metal com alguém de confiança e circulavam <strong>recibos</strong> de papel, que podiam ser trocados de volta por ouro. Nasciam as cédulas.</li>
+          <li><strong>O fim do padrão-ouro.</strong> Por décadas, o dólar americano podia ser convertido em ouro. Em <strong>15 de agosto de 1971</strong>, o presidente Richard Nixon suspendeu essa conversão. Desde então, as grandes moedas do mundo não têm lastro em metal nenhum.</li>
+          <li><strong>Moeda fiduciária.</strong> “Fidúcia” quer dizer confiança. O real vale porque a lei diz que ele é a moeda do país e porque todo mundo confia que o vizinho vai aceitá-lo amanhã.</li>
+        </ol>
+
+        <h2 id="quem-cria-os-reais"><span aria-hidden="true">🏦</span> Quem cria os reais?</h2>
+        <p>O <strong>Banco Central do Brasil</strong> é quem emite a nossa moeda. As cédulas e moedas que você pega na mão são fabricadas pela Casa da Moeda, sob encomenda do Banco Central.</p>
+        <p>Mas quase todo o dinheiro que existe nem é de papel: é número na tela, saldo em conta. E boa parte desse dinheiro nasce de um jeito que surpreende muita gente:</p>
+        <ul>
+          <li>quando um banco te empresta R$ 1.000, ele não tira notas de um cofre;</li>
+          <li>ele simplesmente <strong>credita R$ 1.000 na sua conta</strong>, e esse saldo novo passa a circular pela economia;</li>
+          <li>por isso, o crédito dos bancos também “cria” dinheiro, dentro de limites e regras do Banco Central.</li>
+        </ul>
+        <p>O Banco Central controla esse ritmo principalmente pela taxa de juros básica, a <strong>Selic</strong>. Juros altos esfriam o crédito; juros baixos aceleram. A meta do Banco Central é manter a inflação baixa e estável.</p>
+
+        <h2 id="inflacao-quando-o-dinheiro-derrete"><span aria-hidden="true">🫠</span> Inflação: quando o dinheiro derrete</h2>
+        <p><strong>Inflação</strong> é o aumento geral dos preços ao longo do tempo. Visto do outro lado, é o seu dinheiro perdendo <strong>poder de compra</strong>: a mesma nota leva menos coisas para casa. No Brasil, o índice oficial é o IPCA, calculado pelo IBGE.</p>
+        <p>As causas são várias, e os economistas discutem o peso de cada uma:</p>
+        <ul>
+          <li>dinheiro e crédito crescendo mais rápido do que a produção de bens e serviços;</li>
+          <li>custos subindo (combustível, energia, uma seca que encarece os alimentos);</li>
+          <li>dólar mais caro, o que encarece tudo o que é importado;</li>
+          <li>expectativa: se todo mundo acha que os preços vão subir, todo mundo reajusta antes.</li>
+        </ul>
+        <p>Para ser justo: a maioria dos economistas considera normal uma inflação <strong>baixa e estável</strong>, e os bancos centrais do mundo todo miram em algo assim. O problema é outro: <strong>quem guarda dinheiro parado perde valor todo ano, sem perceber</strong>.</p>
+
+        <div class="aviso aviso-exemplo">
+          <p class="aviso-titulo">A conta dos 3% ao ano</p>
+          <p>Hoje, a meta de inflação do Brasil é de <strong>3% ao ano</strong> (com tolerância de 1,5 ponto para cima ou para baixo). Parece pouquinho, né? Mas, se a meta for cumprida certinho por 10 anos, os preços sobem uns 34%. Uma nota de R$ 100 guardada na gaveta vai comprar o que uns <strong>R$ 74</strong> compram hoje.</p>
+          <p>E a meta nem sempre é cumprida: o IPCA foi de 10,67% em 2015, de 10,06% em 2021 e de 4,83% em 2024, acima do teto. Em 2025, ficou em 4,26%: dentro da tolerância, mas ainda acima do centro da meta.</p>
+        </div>
+
+        <p>Faça as suas próprias contas:</p>
+        <div data-ferramenta="inflacao"></div>
+
+        <h2 id="o-brasil-ja-viu-esse-filme"><span aria-hidden="true">🇧🇷</span> O Brasil já viu esse filme (e foi de terror)</h2>
+        <p>Se tem um país que sabe o que é dinheiro derretendo, é o nosso. Entre 1942 e 1994, o Brasil trocou de moeda oito vezes, quase sempre cortando zeros:</p>
+        <div class="tabela">
+          <table>
+            <caption>As moedas do Brasil de 1942 a 1994</caption>
+            <thead>
+              <tr><th scope="col">Ano</th><th scope="col">Moeda</th><th scope="col">O que mudou</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1942</td><td>Cruzeiro (Cr$)</td><td>Substitui o mil-réis: 1.000 réis viram Cr$ 1</td></tr>
+              <tr><td>1967</td><td>Cruzeiro Novo (NCr$)</td><td>Corte de 3 zeros</td></tr>
+              <tr><td>1970</td><td>Cruzeiro (Cr$)</td><td>Volta o nome antigo, sem corte</td></tr>
+              <tr><td>1986</td><td>Cruzado (Cz$)</td><td>Plano Cruzado: corte de 3 zeros</td></tr>
+              <tr><td>1989</td><td>Cruzado Novo (NCz$)</td><td>Plano Verão: corte de 3 zeros</td></tr>
+              <tr><td>1990</td><td>Cruzeiro (Cr$)</td><td>Plano Collor: só muda o nome</td></tr>
+              <tr><td>1993</td><td>Cruzeiro Real (CR$)</td><td>Corte de 3 zeros</td></tr>
+              <tr><td>1994</td><td>Real (R$)</td><td>Plano Real: CR$ 2.750 viram R$ 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Juntando todos os cortes, <strong>R$ 1 equivale a 2,75 quatrilhões de cruzeiros de 1942</strong>. Só entre 1986 e 1994, em oito anos, o país teve cinco moedas diferentes.</p>
+
+        <h3 id="como-era-viver-com-hiperinflacao">Como era viver com hiperinflação</h3>
+        <ul class="numeros">
+          <li class="vermelho"><strong>+ de 1.600%</strong> de inflação por ano, tanto em 1989 quanto em 1990<small>IPCA, IBGE</small></li>
+          <li class="vermelho"><strong>+ de 2.400%</strong> de inflação em 1993, o pior ano<small>IPCA, IBGE</small></li>
+          <li class="vermelho"><strong>+ de 80%</strong> de inflação em um único mês (março de 1990)<small>IPCA, IBGE</small></li>
+        </ul>
+        <p>Com uns 80% de inflação em um mês, o que custava 10 no começo do mês passava a custar 18 no fim. E, mesmo nos meses mais calmos daquela época, os preços mudavam quase todo dia. A vida real era assim:</p>
+        <ul>
+          <li>Nos supermercados, funcionários passavam com a <strong>maquininha de remarcar preços</strong> colando etiquetas novas por cima das velhas, às vezes mais de uma vez por dia. Tinha cliente que corria na frente do remarcador para pegar o produto com o preço antigo.</li>
+          <li>No dia do pagamento, as famílias corriam para fazer a <strong>compra do mês inteira de uma vez</strong>, antes que o salário perdesse valor.</li>
+          <li>Quem tinha conta em banco deixava o dinheiro em aplicações corrigidas todo dia. Quem recebia em dinheiro vivo, quase sempre os mais pobres, não tinha como se proteger.</li>
+        </ul>
+
+        <h3 id="o-dia-em-que-a-poupanca-ficou-presa">O dia em que a poupança ficou presa</h3>
+        <p>Em <strong>16 de março de 1990</strong>, o Plano Collor <strong>bloqueou</strong> o dinheiro de contas e cadernetas de poupança acima de NCz$ 50 mil por 18 meses. Da noite para o dia, as pessoas não conseguiam usar o próprio dinheiro. Ele foi devolvido depois, em parcelas, mas muita família viu planos e negócios desmoronarem.</p>
+        <p>A lição: dinheiro no banco é uma <strong>promessa</strong> do banco, e as regras do jogo podem mudar de uma hora para outra.</p>
+
+        <h3 id="o-real">O Real</h3>
+        <p>Em 1º de março de 1994, entrou em cena a URV (Unidade Real de Valor), uma espécie de moeda de referência que existia só para marcar os preços. Em <strong>1º de julho de 1994</strong>, a URV virou o real, valendo CR$ 2.750. A hiperinflação acabou e o real já passou dos 30 anos de vida. Mesmo assim, os preços de hoje são várias vezes maiores do que os de 1994.</p>
+
+        <h2 id="e-o-bitcoin-com-isso"><span aria-hidden="true">₿</span> E o Bitcoin com isso?</h2>
+        <p>O real é administrado por pessoas: o Banco Central decide os juros e os bancos expandem o crédito. Na maior parte do tempo, com responsabilidade. Mas a história do Brasil mostra que nem sempre.</p>
+        <p>O Bitcoin foi criado com uma ideia diferente: uma <strong>regra de emissão fixa</strong>, escrita no código e conferida por milhares de computadores. Nunca vão existir mais de 21 milhões de bitcoins, e o ritmo de criação é conhecido com anos de antecedência. Ninguém pode “imprimir” mais.</p>
+        <p>Veja, com honestidade, como o real e o bitcoin se saem nas seis qualidades do bom dinheiro:</p>
+        <div class="tabela">
+          <table>
+            <caption>Real e bitcoin nas seis qualidades do bom dinheiro</caption>
+            <thead>
+              <tr><th scope="col">Qualidade</th><th scope="col">Real</th><th scope="col">Bitcoin</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Escassez</th><td>Baixa</td><td>Altíssima</td></tr>
+              <tr><th scope="row">Durabilidade</th><td>Média</td><td>Alta</td></tr>
+              <tr><th scope="row">Divisibilidade</th><td>Boa</td><td>Ótima</td></tr>
+              <tr><th scope="row">Portabilidade</th><td>Boa</td><td>Ótima</td></tr>
+              <tr><th scope="row">Verificação</th><td>Média</td><td>Fácil</td></tr>
+              <tr><th scope="row">Aceitação</th><td>Altíssima</td><td>Pequena</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Nenhum dos dois é perfeito. O real ganha de lavada em aceitação, mas pode ser criado à vontade. O bitcoin é escasso e fácil de mandar e de verificar, mas ainda é pouco aceito no dia a dia. E o ouro? Escasso e durável, mas difícil de carregar, de dividir e de conferir.</p>
+
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Oferta fixa não quer dizer preço estável</p>
+          <p>Ninguém consegue inflar a quantidade de bitcoins, mas o preço dele em reais <strong>sobe e desce muito</strong>. Ele já caiu mais de 70% várias vezes e se recuperou depois, só que o passado não garante o futuro. Escassez não é garantia de nada: é só uma regra que ninguém consegue mudar sozinho. A próxima missão conta essa história com calma.</p>
+        </div>
+
+        <h2 id="teste-voce-mesmo"><span aria-hidden="true">🧪</span> Teste você mesmo</h2>
+        <p>O Banco Central tem uma ferramenta oficial e gratuita, a <strong><a href="https://www3.bcb.gov.br/CALCIDADAO/publico/exibirFormCorrecaoValores.do?method=exibirFormCorrecaoValores" rel="noopener">Calculadora do Cidadão</a></strong>. Escolha um índice de preços (o IPCA, por exemplo) e corrija R$ 100 de julho de 1994 até hoje. Depois, faça o mesmo com o ano em que você nasceu.</p>
+        <p>Melhor ainda: faça isso junto com a pessoa mais velha da família que você entrevistou lá no começo.</p>
+
+        <h2 id="resumo-da-missao"><span aria-hidden="true">✅</span> Resumo da missão</h2>
+        <ul>
+          <li>Dinheiro é uma ferramenta de troca, de conta e de <strong>guardar valor</strong>, e o bom dinheiro é escasso, durável, divisível, portátil, fácil de conferir e aceito.</li>
+          <li>Desde 1971, as moedas do mundo são <strong>fiduciárias</strong>: valem pela confiança e pela lei, não pelo ouro.</li>
+          <li>O Banco Central emite o real, e os bancos ampliam a quantidade de dinheiro quando emprestam.</li>
+          <li>Inflação é a perda de poder de compra. Mesmo baixa, ela corrói o dinheiro parado com o tempo.</li>
+          <li>O Brasil viveu hiperinflação, oito moedas e até a poupança bloqueada. O real trouxe estabilidade, mas não imunidade.</li>
+          <li>O Bitcoin tem oferta fixa, mas preço muito volátil. Na próxima missão, você descobre como ele funciona.</li>
+        </ul>
+      </article>
+
+      <!-- QUIZ da missão (perguntas em js/quizzes.js) -->
+      <div class="secao-quiz">
+        <div data-quiz="dinheiro"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: destrava depois de passar no quiz -->
+      <div data-concluir="dinheiro"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

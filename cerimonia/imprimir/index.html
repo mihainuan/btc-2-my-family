@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Materiais para imprimir · btc2myfamily</title>
+<style>
+:root {
+  --ink: #111;
+  --muted: #555;
+  --line: #8a8a8a;
+  --faint: #c9c9c9;
+  --accent: #e8860c;
+  --sans: system-ui, "DejaVu Sans", "Liberation Sans", "Segoe UI", Arial, sans-serif;
+  --serif: "DejaVu Serif", "Liberation Serif", Georgia, "Times New Roman", serif;
+  --mono: "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #e6e4df; color: var(--ink); font: 10pt/1.35 var(--sans); }
+.page {
+  width: 210mm; height: 297mm; margin: 8mm auto; padding: 12mm 12mm 10mm;
+  background: #fff; box-shadow: 0 1mm 4mm rgba(0,0,0,.18); overflow: hidden;
+  position: relative; display: flex; flex-direction: column;
+}
+.page.landscape { width: 297mm; height: 210mm; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: .01em; }
+p { margin: 0; }
+.kicker { font: 700 7.5pt/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.brand { font: 700 8pt/1 var(--sans); letter-spacing: .06em; color: var(--muted); }
+.brand b { color: var(--accent); }
+.footer { margin-top: auto; padding-top: 2mm; border-top: .3mm solid var(--faint);
+  display: flex; justify-content: space-between; font-size: 7pt; color: var(--muted); }
+.box { border: .35mm solid var(--line); border-radius: 1.2mm; }
+.warn { border: .8mm solid var(--ink); border-radius: 1.5mm; padding: 2.2mm 3mm; display: flex; gap: 3mm; align-items: center; }
+.warn .icon { font: 700 16pt/1 var(--sans); width: 9mm; height: 9mm; border: .7mm solid var(--ink);
+  border-radius: 50%; display: grid; place-items: center; flex: none; }
+.check { list-style: none; margin: 0; padding: 0; }
+.check li { position: relative; padding-left: 7mm; margin: 0 0 1.6mm; }
+.check li::before { content: ""; position: absolute; left: 0; top: .2mm; width: 3.6mm; height: 3.6mm;
+  border: .35mm solid var(--ink); border-radius: .6mm; }
+.line { display: inline-block; border-bottom: .3mm solid var(--ink); min-width: 40mm; height: 5mm; vertical-align: bottom; }
+.cells { display: flex; }
+.cell { width: 6mm; height: 7mm; border: .3mm solid var(--line); margin-left: -.3mm; display: grid; place-items: center;
+  font: 600 10pt/1 var(--mono); }
+.cell:first-child { margin-left: 0; }
+.cell.pre { color: #777; }
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: none; }
+  /* 0,4 mm a menos que a folha: evita uma página em branco extra por arredondamento. */
+  .page { margin: 0; box-shadow: none; break-after: page; height: 296.6mm; }
+  .page.landscape { height: 209.6mm; }
+  .page:last-child { break-after: auto; }
+  .no-print { display: none !important; }
+}
+
+body { background: #f4f2ee; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; font-size: 16px; line-height: 1.55; }
+main h1 { font-size: 30px; margin: 6px 0 8px; }
+main h2 { font-size: 20px; margin: 30px 0 10px; }
+main p { margin: 0 0 12px; }
+.lead { font-size: 18px; color: #333; }
+ol.files { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+ol.files li { background: #fff; border: 1px solid #d8d5ce; border-radius: 12px; padding: 14px 16px; }
+ol.files a { font-weight: 700; font-size: 17px; color: #8a4b00; }
+ol.files a:focus-visible { outline: 3px solid #e8860c; outline-offset: 3px; border-radius: 4px; }
+ol.files .meta { display: block; font-size: 14px; color: #555; }
+ul.tips { padding-left: 20px; }
+ul.tips li { margin-bottom: 6px; }
+.callout { border: 2px solid #111; border-radius: 12px; padding: 12px 16px; background: #fff; }
+code { font-family: var(--mono); font-size: .92em; background: #ebe8e2; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+.qtd { background: #fff; border: 2px solid #111; border-radius: 12px; padding: 12px 16px; }
+.qtd-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 6px; }
+.qtd label { font-weight: 700; }
+.qtd input { width: 5.5em; font: 700 20px/1.2 var(--sans); padding: 4px 8px; border: 2px solid #111; border-radius: 6px; }
+.qtd input:focus-visible { outline: 3px solid #8a4b00; outline-offset: 2px; }
+#qtd-aviso { margin: 0; color: #333; }
+@media print { main { max-width: none; } }
+</style>
+</head>
+<body>
+
+<main>
+  <p class="kicker">btc2myfamily · cerimônia offline</p>
+  <h1>Materiais para imprimir</h1>
+  <p class="lead">Tudo aqui funciona sem internet, com dois cliques no arquivo. São formulários em branco: podem ser
+  impressos em qualquer impressora, <b>antes</b> da cerimônia. Nada com palavras ou dígitos preenchidos
+  jamais passa por uma impressora.</p>
+  <h2 id="quantas">Quantas carteiras?</h2>
+  <div class="qtd">
+    <p class="qtd-linha"><label for="qtd-n">Número de carteiras (adultos + crianças)</label>
+    <input id="qtd-n" type="number" min="1" max="20" step="1" value="7" inputmode="numeric" aria-describedby="qtd-aviso"></p>
+    <p id="qtd-aviso" role="status">7 carteiras: 7 folhas de rolagem, 8 cartões-cofre (1 de reserva) em 4 folhas e 1 folha de financiamento.</p>
+  </div>
+  <ul class="tips">
+    <li>Escolha aqui o total de carteiras (de 1 a 20; o padrão é 7). Os links abaixo já abrem cada material com
+      esse número, e a escolha fica lembrada neste navegador.</li>
+    <li>Cada material também tem, no topo, o quadro <b>“Quantas carteiras?”</b>: mude o número ali e as páginas
+      se refazem na hora (folhas de rolagem, cartões, linhas da folha de financiamento, contas do checklist).
+      O quadro não sai na impressão.</li>
+    <li>Também dá para abrir direto com o número no endereço: <code>folha-de-rolagem.html?n=11</code>.</li>
+    <li>Confira o número no quadro <b>antes</b> de mandar imprimir. Sem JavaScript, as páginas saem no padrão
+      de 7 (e o cartão-cofre sai com uma folha só: imprima quantas cópias precisar).</li>
+  </ul>
+  <h2>Ordem de uso</h2>
+  <ol class="files"><li><a href="checklist.html" data-base="checklist.html">Checklist completo</a><span class="meta">1 página A4. Preparação, cada carteira, depois, financiamento e entrega.</span></li><li><a href="folha-de-rolagem.html" data-base="folha-de-rolagem.html">Folhas de rolagem (<span data-i="rolagem">7 páginas</span>)</a><span class="meta">Uma por carteira: tabela d20 → hex, rolagens brutas, os 32 dígitos e o checklist da carteira. Viram a carteira: destrua depois.</span></li><li><a href="cartao-cofre.html" data-base="cartao-cofre.html">Cartões-cofre (2 por folha, frente e verso)</a><span class="meta">Lado de dentro: 12 palavras e o endereço. Lado de fora: capa e regras de ouro. Total: <span data-i="cartoes">7 cartões + 1 de reserva = 4 folhas</span>.</span></li><li><a href="folha-de-financiamento.html" data-base="folha-de-financiamento.html">Folha de financiamento (A4 deitada)</a><span class="meta"><span data-i="enderecos">Os 7 endereços</span>, valores, conferências e a transação em lote. Ao lado de cada nome, circule A (adulto) ou C (criança).</span></li></ol>
+  <h2>Como imprimir</h2>
+  <ul class="tips">
+    <li>Papel <b>A4</b>, escala <b>100%</b> (“tamanho real”; nada de “ajustar à página”).</li>
+    <li>Desative cabeçalhos e rodapés do navegador (data, título e endereço do arquivo).</li>
+    <li>Ative “gráficos de fundo” (background graphics) para sair o hachurado da tabela do d20.</li>
+    <li>Cartão-cofre: <b>frente e verso virando pela borda longa</b>. Sem frente e verso automático,
+      imprima só as páginas ímpares (lado de dentro), recoloque o maço virado na bandeja, na mesma ordem, e
+      imprima as pares. Se não der, use só as páginas ímpares e escreva o nome no envelope.</li>
+    <li>Depois de preenchido, corte o cartão na linha tracejada e dobre ao meio com <b>as palavras para
+      dentro</b>: a capa (“Para: ...”) e as regras de ouro ficam do lado de fora.</li>
+    <li>A folha de financiamento é <b>paisagem</b> (A4 deitada).</li>
+    <li>Use papel um pouco mais grosso (90–120 g/m²) para os cartões, se tiver.</li>
+  </ul>
+  <div class="callout"><p style="margin:0"><b>Lembrete:</b> a impressora fica fora da sala da cerimônia. Folhas de
+  rolagem e cartões são preenchidos à mão, com caneta preta, e nunca são fotografados, escaneados ou copiados.</p></div>
+  <h2>Mais</h2>
+  <p>O passo a passo completo, com os motivos de cada cuidado, está em <code>docs/CERIMONIA.md</code>.
+  O verificador independente é o <code>cerimonia/verificar_carteira.py</code>.</p>
+  <p>Carteiras de crianças e adolescentes: o envelope lacrado fica com os pais; a criança recebe o cartão kids
+  (<code>site/imprimir/cartao-kids.html</code>, que leva a btc2myfamily.io/kids/). Veja a seção
+  “Carteiras para crianças e adolescentes” do guia.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var MAX = 20, PADRAO = 11, CHAVE = 'btc2myfamily-cerimonia-n';
+  var campo = document.getElementById('qtd-n'), aviso = document.getElementById('qtd-aviso');
+  function valido(v) { v = Number(v); return (v % 1 === 0 && v >= 1 && v <= MAX) ? v : 0; }
+  function plural(x, um, varios) { return x + ' ' + (x === 1 ? um : varios); }
+  function aplicar(n, salvar) {
+    var folhas = Math.ceil((n + 1) / 2), cartoes = folhas * 2, fin = 1, r = n;
+    while (r > 7) { r -= Math.min(11, r); fin++; } /* mesma conta da folha de financiamento */
+    var links = document.querySelectorAll('a[data-base]');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', links[i].getAttribute('data-base') + '?n=' + n);
+    var t = {
+      rolagem: plural(n, 'página', 'páginas'),
+      cartoes: plural(n, 'cartão', 'cartões') + ' + ' + (cartoes - n) + ' de reserva = ' + plural(folhas, 'folha', 'folhas'),
+      enderecos: n === 1 ? 'O endereço' : 'Os ' + n + ' endereços'
+    };
+    var alvos = document.querySelectorAll('[data-i]');
+    for (var j = 0; j < alvos.length; j++) alvos[j].textContent = t[alvos[j].getAttribute('data-i')];
+    aviso.textContent = plural(n, 'carteira', 'carteiras') + ': ' + plural(n, 'folha', 'folhas') + ' de rolagem, ' +
+      plural(cartoes, 'cartão-cofre', 'cartões-cofre') + ' (' + (cartoes - n) + ' de reserva) em ' + plural(folhas, 'folha', 'folhas') +
+      ' e ' + plural(fin, 'página', 'páginas') + ' de financiamento.';
+    if (salvar) { try { localStorage.setItem(CHAVE, String(n)); } catch (e) { /* sem armazenamento: tudo bem */ } }
+  }
+  var m = /[?&]n=([0-9]+)/.exec(location.search), n = m ? valido(m[1]) : 0;
+  if (!n) { try { n = valido(localStorage.getItem(CHAVE)); } catch (e) { n = 0; } }
+  n = n || PADRAO;
+  campo.value = n;
+  aplicar(n, false);
+  campo.addEventListener('input', function () { var v = valido(campo.value); if (v) aplicar(v, true); });
+  campo.addEventListener('change', function () {
+    if (valido(campo.value)) return;
+    campo.value = Math.min(MAX, Math.max(1, Math.round(Number(campo.value)) || PADRAO));
+    aplicar(Number(campo.value), true);
+  });
+})();
+</script>
+</body>
+</html>

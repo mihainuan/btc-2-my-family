@@ -1,0 +1,129 @@
+<!doctype html>
+<!--
+  MISSÃO KIDS 2: "O que é dinheiro?" (kids/missoes/dinheiro.html)
+  Dá para editar: o "Em uma frase", o resumo rápido e o texto dentro de <article class="texto">.
+  O quiz desta missão fica em kids/js/quizzes.js.
+  A calculadora da inflação usa o IPCA de kids/js/dados.js (B2M_IPCA).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O que é dinheiro? · btc2myfamily kids</title>
+  <meta name="description" content="Missão 2 para crianças: trocas, conchas, moedas, quem faz os reais e o sorvete que encolhe (inflação).">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="dinheiro">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <div class="resumo-rapido" data-ouvir="o resumo">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Antes do dinheiro, as pessoas trocavam uma coisa por outra.</li>
+          <li>Já usaram sal, conchas e metal como dinheiro. Hoje, quase todo dinheiro é número na tela.</li>
+          <li>Inflação é quando os preços sobem e o mesmo dinheiro compra menos.</li>
+        </ul>
+      </div>
+
+      <nav class="indice" data-indice></nav>
+
+      <article class="texto">
+        <div class="pequenos" data-ouvir="a frase">
+          <p class="caixa-titulo">Em uma frase</p>
+          <p>Dinheiro é uma coisa que todo mundo aceita em troca de outras coisas.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🔄</span> Antes do dinheiro: as trocas</h2>
+        <div data-bitinho>
+          <p>Você já trocou figurinha na escola? Então você já sabe como o mundo funcionava antes do dinheiro!</p>
+        </div>
+        <p>Há muito tempo, não existia dinheiro. As pessoas trocavam uma coisa por outra. Esse jeito de trocar se chama <strong>escambo</strong>.</p>
+        <p>Imagine: você tem bananas e quer um sapato.</p>
+        <p>Só que o sapateiro não quer bananas. Ele quer peixe. E agora?</p>
+        <p>Você teria que achar alguém com peixe que quisesse bananas. Que confusão!</p>
+        <p>O dinheiro resolveu esse nó. Ele é uma coisa que <strong>todo mundo aceita</strong>. Você vende bananas, recebe dinheiro e compra o sapato.</p>
+
+        <h2><span aria-hidden="true">🐚</span> Sal, conchas e moedas</h2>
+        <p>Muita coisa já foi usada como dinheiro: sal, conchas, gado e até sementes de cacau.</p>
+        <p>Dizem que a palavra “salário” vem do sal. Legal, né?</p>
+        <p>Depois vieram as moedas de ouro e prata. Elas eram bonitas, raras e não estragavam.</p>
+        <p>Carregar ouro era pesado. Então inventaram as notas de papel. Hoje, quase todo dinheiro é <strong>número na tela</strong> do banco ou do celular.</p>
+        <p>Com o tempo, as pessoas descobriram o que faz um dinheiro ser bom:</p>
+        <ul class="lista-sim">
+          <li><strong>Difícil de fazer mais.</strong> Se folha de árvore fosse dinheiro, era só pegar no quintal.</li>
+          <li><strong>Não estraga.</strong> Tomate apodrece. Moeda não.</li>
+          <li><strong>Dá para dividir.</strong> Ninguém paga um chiclete com uma vaca!</li>
+          <li><strong>Fácil de carregar e de conferir.</strong> Cabe no bolso e dá para saber se é verdadeiro.</li>
+        </ul>
+
+        <h2><span aria-hidden="true">🏦</span> Quem faz os reais?</h2>
+        <p>No Brasil, o nosso dinheiro se chama <strong>real</strong>.</p>
+        <p>Quem cuida do real é o <strong>Banco Central</strong>. A Casa da Moeda fabrica as notas e as moedas.</p>
+        <p>Mas a maior parte do dinheiro nem é de papel. É número guardado nos bancos.</p>
+        <p>E sabe uma coisa curiosa? O Banco Central e os bancos podem criar <strong>mais dinheiro</strong>, seguindo as regras do país.</p>
+        <p>Pense numa festa com uma pizza só. Se chegam mais convidados, cada um ganha uma fatia menor. Com o dinheiro pode acontecer algo parecido.</p>
+
+        <h2><span aria-hidden="true">🍦</span> O sorvete que encolhe</h2>
+        <p>Imagine que hoje, com R$ 10, você compra duas bolas de sorvete.</p>
+        <p>Daqui a alguns anos, com os mesmos R$ 10, talvez dê para comprar só uma bola.</p>
+        <p>O sorvete não mudou. Quem “encolheu” foi o dinheiro. Isso se chama <a href="../glossario.html#inflacao"><strong>inflação</strong></a>.</p>
+        <p>Inflação é quando os preços sobem aos poucos. Ela tem várias causas. Uma delas é aparecer dinheiro novo mais rápido do que aparecem coisas para comprar.</p>
+        <p>Teste aqui. Escolha um ano e veja quanto o dinheiro guardado desde aquele ano “derreteu”:</p>
+        <div data-ferramenta="inflacao"></div>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Você sabia?</p>
+          <p>Antes de 1994, os preços no Brasil subiam quase todo dia. As famílias corriam ao mercado no dia do pagamento, antes que tudo ficasse mais caro. Depois veio o real, e os preços passaram a subir bem mais devagar.</p>
+        </div>
+
+        <h2><span aria-hidden="true">💡</span> E se ninguém pudesse imprimir mais?</h2>
+        <p>Agora pense numa pergunta curiosa.</p>
+        <p>E se existisse um dinheiro com uma quantidade que <strong>nunca</strong> aumenta? Um dinheiro que você mesmo guarda e que ninguém pode congelar ou imprimir mais?</p>
+        <p>Esse dinheiro existe. O nome dele é bitcoin. É o assunto da próxima missão!</p>
+        <p>O real e o bitcoin são bem diferentes. Cada um tem coisas boas e desafios. Entender os dois é o primeiro passo.</p>
+
+        <div class="desafio-maiores">
+          <p class="caixa-titulo">Desafio dos maiores (12+)</p>
+          <p>Um bom dinheiro faz três trabalhos: serve para <strong>trocar</strong>, para <strong>comparar preços</strong> e para <strong>guardar</strong> valor para depois.</p>
+          <p>A inflação atrapalha o terceiro. Se os preços sobem 3% por ano, em 10 anos R$ 100 compram só o que uns R$ 74 compravam no começo.</p>
+          <p>Pergunta para pensar: onde você guardaria um dinheiro que só vai usar daqui a 10 anos?</p>
+        </div>
+        <p><span aria-hidden="true">🎓</span> Tem 13 anos ou mais? Quando se sentir pronto(a), veja a <a href="../../missoes/dinheiro.html">missão completa no site dos adultos</a>.</p>
+
+        <div class="para-fazer-junto">
+          <p class="caixa-titulo">Para fazer junto</p>
+          <p><strong>Detetive dos preços.</strong> Pergunte para alguém mais velho da família: quanto custava um sorvete, um pão ou um gibi quando ele era criança?</p>
+          <p>Anotem num papel e comparem com o preço de hoje. Dica: o dinheiro do Brasil já teve até outros nomes, como cruzeiro e cruzado!</p>
+        </div>
+      </article>
+
+      <div class="secao-quiz">
+        <div data-quiz="dinheiro"></div>
+      </div>
+
+      <div data-concluir="dinheiro"></div>
+
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 22/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../../js/ferramentas.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

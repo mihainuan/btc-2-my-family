@@ -1,0 +1,192 @@
+<!doctype html>
+<!--
+  MISSÃO 3 · "Bitcoin: o dinheiro que ninguém controla" (missoes/bitcoin.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui:
+   - o "Resumo rápido" (lista logo abaixo do topo);
+   - o texto da missão, dentro de <article class="texto"> ... </article>.
+  Ferramentas dentro do texto (feitas pelo js/ferramentas.js):
+   - <div data-ferramenta="oferta"></div>  → gráfico dos 21 milhões;
+   - <div data-ferramenta="calculadora-sats" data-sats-inicial="100000"></div>
+     → calculadora de sats (troque 100000 para começar com outro valor).
+  O topo, o índice, o quiz, o botão "Concluir missão" e os links
+  anterior/próxima são montados sozinhos pelo js/app.js (não mexa neles).
+  Blocos (avisos, passos, tabelas...): veja docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin: o dinheiro que ninguém controla · btc2myfamily</title>
+  <meta name="description" content="O que é Bitcoin, de onde veio, por que tem limite de 21 milhões e o que são sats.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="bitcoin">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Bitcoin é dinheiro digital de pessoa para pessoa, sem empresa, sem dono e sem chefe: uma rede que segue as mesmas regras.</li>
+          <li>Nunca vão existir mais de 21 milhões de bitcoins, e cada um se divide em 100 milhões de satoshis (sats).</li>
+          <li>É legal no Brasil, mas o preço é muito volátil: já caiu mais de 70% várias vezes.</li>
+          <li>Bitcoin não é “qualquer cripto”: é o original, o mais testado e o mais descentralizado.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>Imagine um dinheiro que nenhum governo pode imprimir, nenhum banco pode congelar e nenhuma empresa pode mudar as regras no meio do jogo. Um dinheiro que funciona 24 horas por dia, inclusive no feriado, e que você pode mandar para o outro lado do mundo sem pedir licença para ninguém.</p>
+        <p>Parece ficção científica, mas existe desde 2009. E, se você ganhou o presente de Natal, agora um pedacinho dele é seu. Bora entender o que você tem nas mãos?</p>
+
+        <h2 id="o-que-e-o-bitcoin-afinal"><span aria-hidden="true">🟠</span> O que é o Bitcoin, afinal?</h2>
+        <p>Bitcoin é <strong>dinheiro digital</strong> que vai direto de uma pessoa para outra, sem banco no meio. É como entregar uma nota na mão de alguém, só que pela internet.</p>
+        <p>Por trás dele não existe empresa, sede, CEO ou SAC. Existe uma <strong>rede de milhares de computadores</strong> espalhados pelo mundo, chamados de <strong>nós</strong>. Cada nó guarda uma cópia do mesmo “livro-caixa” público (a famosa <em>blockchain</em>) e confere se todo mundo está seguindo as mesmas regras.</p>
+        <ul>
+          <li>O programa é de <strong>código aberto</strong>: qualquer pessoa pode ler, conferir e sugerir melhorias.</li>
+          <li>Ninguém é dono do Bitcoin, do mesmo jeito que ninguém é dono do e-mail ou da internet.</li>
+          <li>Qualquer pessoa pode rodar um nó, até num computador simples de casa.</li>
+        </ul>
+
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Bitcoin ou bitcoin?</p>
+          <p>Com <strong>B maiúsculo</strong>, falamos da rede e do sistema. Com <strong>b minúsculo</strong>, da moeda. “Eu uso o Bitcoin para guardar os meus bitcoins.” A sigla mais usada é <strong>BTC</strong>.</p>
+        </div>
+
+        <h2 id="como-tudo-comecou-a-crise-de-2008"><span aria-hidden="true">📰</span> Como tudo começou: a crise de 2008</h2>
+        <p>Em 2008, o mundo viveu a maior crise financeira em décadas. Bancos gigantes dos Estados Unidos e da Europa quebraram ou quase quebraram, milhões de pessoas perderam a casa e o emprego, e os governos usaram dinheiro público para salvar os bancos.</p>
+        <p>No meio desse caos, em <strong>31 de outubro de 2008</strong>, alguém que assinava como <strong>Satoshi Nakamoto</strong> publicou um texto curto, de 9 páginas: <em lang="en">“Bitcoin: A Peer-to-Peer Electronic Cash System”</em> (“Bitcoin: um sistema de dinheiro eletrônico de pessoa para pessoa”). É o famoso <strong>whitepaper</strong>, e você pode ler a <a href="https://bitcoin.org/files/bitcoin-paper/bitcoin_pt_br.pdf" rel="noopener">versão em português</a>.</p>
+        <p>Em <strong>3 de janeiro de 2009</strong>, Satoshi criou o primeiro bloco da rede, o <strong>bloco gênese</strong>. Dentro dele, Satoshi deixou gravada uma manchete do jornal britânico <em>The Times</em> daquele dia:</p>
+        <blockquote>
+          <p><em lang="en">“The Times 03/Jan/2009 Chancellor on brink of second bailout for banks”</em></p>
+          <p>(“Ministro das Finanças à beira de um segundo resgate aos bancos”)</p>
+        </blockquote>
+        <p>Essa frase prova que o bloco não foi criado antes daquele dia e deixa um recado nada sutil sobre o motivo de o Bitcoin existir.</p>
+
+        <h3 id="o-misterio-de-satoshi"><span aria-hidden="true">🕵️</span> O mistério de Satoshi</h3>
+        <p>Até hoje, <strong>ninguém sabe quem é Satoshi Nakamoto</strong>. Pode ser um homem, uma mulher ou um grupo. Ele conversava só por e-mail e fóruns, passou o projeto para outros programadores e sumiu por volta de 2010 e 2011.</p>
+        <p>Já apareceu muita gente dizendo “eu sou o Satoshi”, sem nunca provar nada. E esse sumiço acabou sendo um presente: sem fundador para prender, pressionar ou idolatrar, o Bitcoin precisou se sustentar sozinho. E se sustenta.</p>
+
+        <h2 id="21-milhoes-e-nem-um-a-mais"><span aria-hidden="true">🔢</span> 21 milhões e nem um a mais</h2>
+        <p>Lembra do problema do dinheiro que derrete, da missão anterior? O Bitcoin tem uma regra simples para isso: <strong>nunca vão existir mais de 21 milhões de bitcoins</strong>.</p>
+        <ul class="numeros">
+          <li><strong>21 milhões</strong> é o máximo de bitcoins que vão existir</li>
+          <li class="verde"><strong>+ de 20 mi</strong> de bitcoins já existem, uns 95% do total<small>fim de 2026</small></li>
+          <li class="azul"><strong>~2140</strong> é quando os últimos sats devem ser criados</li>
+        </ul>
+        <ul>
+          <li>Novos bitcoins nascem aos poucos, como recompensa para quem trabalha protegendo a rede (os mineradores), a cada novo bloco, uns 10 minutos em média.</li>
+          <li>A cada <strong>4 anos, mais ou menos</strong>, essa recompensa cai pela metade. É o famoso <strong>halving</strong>.</li>
+          <li>Como a recompensa vai encolhendo, a criação de bitcoins novos fica cada vez mais lenta. Os últimos pedacinhos devem sair lá por <strong>2140</strong>, e o total nunca passa do limite.</li>
+        </ul>
+        <p>E quem garante isso? Cada nó da rede confere a regra. Um bloco que tentasse criar bitcoins a mais seria rejeitado por todos. Para mudar o limite, seria preciso convencer praticamente toda a rede, no mundo inteiro, a aceitar que o próprio dinheiro dela vale menos. Boa sorte com isso.</p>
+        <div data-ferramenta="oferta"></div>
+
+        <h2 id="satoshis-voce-nao-precisa-de-um-bitcoin-inteiro"><span aria-hidden="true">🍕</span> Satoshis: você não precisa de um bitcoin inteiro</h2>
+        <p>Muita gente acha que bitcoin “é caro demais”. Mas ninguém precisa comprar um inteiro, do mesmo jeito que ninguém precisa ter um quilo de ouro para ter um anel.</p>
+        <p>Cada bitcoin se divide em <strong>100 milhões de partes</strong>, chamadas <strong>satoshis</strong> (ou <strong>sats</strong>), em homenagem ao criador. O real tem 100 centavos; o bitcoin tem 100 milhões de sats.</p>
+        <ul>
+          <li>1 BTC = 100.000.000 sats</li>
+          <li>100 mil sats = 0,001 BTC</li>
+          <li>1 sat = 0,00000001 BTC</li>
+        </ul>
+        <p>Brinque com a calculadora para ver quanto vale cada quantidade agora:</p>
+        <div data-ferramenta="calculadora-sats" data-sats-inicial="100000"></div>
+
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">A pizza mais cara da história</p>
+          <p>Em <strong>22 de maio de 2010</strong>, o programador Laszlo Hanyecz pagou <strong>10.000 bitcoins por duas pizzas</strong>. Foi uma das primeiras compras de algo físico com bitcoin, e a data virou o <strong lang="en">Bitcoin Pizza Day</strong>. Coloque 10.000 BTC na calculadora acima (são 1 trilhão de sats!) e veja quanto custariam essas pizzas hoje.</p>
+        </div>
+
+        <h2 id="bitcoin-nao-e-qualquer-cripto"><span aria-hidden="true">🪙</span> Bitcoin não é “qualquer cripto”</h2>
+        <p>Depois do Bitcoin, surgiram <strong>milhares de outras moedas digitais</strong>, as tais “criptomoedas”. Muitas foram criadas por uma empresa ou por um grupo pequeno que pode mudar as regras ou criar mais moedas quando quiser. A maioria já morreu, e muitas eram simplesmente golpe.</p>
+        <p>O Bitcoin é diferente em pontos importantes:</p>
+        <ul>
+          <li><strong>É o original:</strong> a primeira rede desse tipo, funcionando desde 2009.</li>
+          <li><strong>É o mais testado:</strong> são mais de 17 anos sendo atacado, criticado e estudado por gente do mundo inteiro.</li>
+          <li><strong>É o mais descentralizado:</strong> não tem empresa por trás nem dono. Não houve pré-venda nem reserva para os criadores: no começo, o próprio Satoshi minerou como qualquer outra pessoa.</li>
+        </ul>
+        <p>Não precisa sair brigando com ninguém por isso. Aqui no btc2myfamily a gente fala só de Bitcoin porque é o caminho mais seguro e mais simples para começar.</p>
+
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Promessa de “nova cripto que vai valorizar 1.000%”?</p>
+          <p>Sinal vermelho. Ninguém sabe o futuro de preço nenhum, e quem promete lucro garantido quase sempre está atrás do seu dinheiro. A missão <a href="golpes.html">Golpes</a> mostra os truques mais comuns.</p>
+        </div>
+
+        <h2 id="uma-montanha-russa-de-quase-18-anos"><span aria-hidden="true">🎢</span> Uma montanha-russa de quase 18 anos</h2>
+        <p>Vamos ser honestos desde já: o preço do bitcoin em reais <strong>é muito volátil</strong>.</p>
+        <ul>
+          <li>No começo, um bitcoin valia menos de um centavo de dólar. Depois disso, ele subiu muito.</li>
+          <li>Mas, no caminho, <strong>caiu mais de 70% várias vezes</strong>: em 2011, entre 2014 e 2015, em 2018 e em 2022. Em cada queda, muita gente jurou que “agora o bitcoin morreu”.</li>
+          <li>A imprensa já decretou a morte do bitcoin centenas de vezes. Até agora, ele sempre se recuperou.</li>
+        </ul>
+        <p>Só que o passado <strong>não garante o futuro</strong>. O preço pode cair pela metade e ficar anos assim. Por isso, quem guarda bitcoin precisa pensar em anos, não em dias, e nunca colocar ali um dinheiro de que vai precisar logo.</p>
+
+        <h2 id="bitcoin-e-legal-no-brasil"><span aria-hidden="true">⚖️</span> Bitcoin é legal no Brasil?</h2>
+        <p><strong>Sim.</strong> Ter, comprar, vender e usar bitcoin é permitido no Brasil.</p>
+        <ul>
+          <li>A <strong>Lei 14.478/2022</strong>, o marco legal dos criptoativos, criou regras para as empresas que prestam serviços com criptoativos, como as corretoras.</li>
+          <li>O <strong>Banco Central</strong> é quem regula e fiscaliza essas empresas, com regras próprias publicadas em novembro de 2025 e em vigor desde fevereiro de 2026.</li>
+          <li>O bitcoin <strong>não é moeda oficial</strong>: no Brasil, a moeda de curso legal é o real, e ninguém é obrigado a aceitar bitcoin.</li>
+        </ul>
+        <p>Ah, e tem o Imposto de Renda: dependendo do valor, é preciso declarar. As regras vigentes no fim de 2026 estão na missão <a href="comprar-e-vender.html">Comprar e vender</a>, mas elas mudam: na dúvida, confira na Receita Federal ou com um contador.</p>
+
+        <h2 id="quem-usa-bitcoin-e-por-que"><span aria-hidden="true">🌍</span> Quem usa bitcoin, e por quê?</h2>
+        <ul>
+          <li><strong>Quem quer guardar valor a longo prazo</strong>, sabendo que o caminho tem muitos sustos.</li>
+          <li><strong>Quem manda dinheiro para outro país:</strong> trabalhadores que sustentam a família de longe, sem depender de banco, de horário comercial ou de taxa salgada.</li>
+          <li><strong>Quem vive onde a moeda derrete:</strong> em países como Argentina, Venezuela, Turquia e Nigéria, muita gente usa bitcoin para escapar de uma inflação alta, coisa que o Brasil conheceu bem nos anos 1980 e 1990.</li>
+          <li><strong>Quem precisa de um dinheiro que não pode ser bloqueado:</strong> jornalistas, ativistas e organizações em países com governos autoritários.</li>
+          <li><strong>Gente curiosa que quer aprender</strong>, como você agora.</li>
+        </ul>
+
+        <h2 id="resumo-da-missao"><span aria-hidden="true">✅</span> Resumo da missão</h2>
+        <ul>
+          <li>Bitcoin é dinheiro digital de pessoa para pessoa, mantido por uma rede aberta, sem dono e sem chefe.</li>
+          <li>Nasceu da crise de 2008: whitepaper em 31/10/2008 e primeiro bloco em 03/01/2009. O criador, Satoshi Nakamoto, continua um mistério.</li>
+          <li>O limite de 21 milhões é conferido por todos os nós da rede. Cada bitcoin tem 100 milhões de sats, então ninguém precisa de um inteiro.</li>
+          <li>Bitcoin não é “qualquer cripto”: é o original, o mais testado e o mais descentralizado.</li>
+          <li>É legal no Brasil, regulado pela Lei 14.478/2022, mas é <strong>muito volátil</strong>. Pense em anos, não em dias.</li>
+          <li>Na próxima missão, você descobre como essa rede funciona por dentro: blocos, mineração e o tal do halving.</li>
+        </ul>
+      </article>
+
+      <!-- QUIZ da missão (perguntas em js/quizzes.js) -->
+      <div class="secao-quiz">
+        <div data-quiz="bitcoin"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: destrava depois de passar no quiz -->
+      <div data-concluir="bitcoin"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

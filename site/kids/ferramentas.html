@@ -1,0 +1,197 @@
+<!doctype html>
+<!--
+  FERRAMENTAS DA VERSÃO KIDS (kids/ferramentas.html)
+  O QUE DÁ PARA EDITAR: os títulos e as frases de cada seção (o texto para as crianças).
+  A ferramenta em si é a linha <div data-ferramenta="..."></div>: quem desenha é o
+  ../js/ferramentas.js (o mesmo dos adultos, com os textos dos adultos). As frases desta
+  página fazem a ponte para a linguagem das crianças.
+  Para tirar uma ferramenta, apague a <section> dela e o atalho dela no topo.
+  O jogo "Golpe ou não?" usa as situações de js/golpes-dados.js (versão kids).
+  Nomes de ferramentas e regras: veja docs/COMO-USAR-KIDS.md.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferramentas · btc2myfamily kids</title>
+  <meta name="description" content="Joguinhos e calculadoras para aprender Bitcoin brincando: nenhum pede dados pessoais, e nenhum pede as suas palavras.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="kids.css">
+  <style>
+    /* Só desta página: a lista "Ir direto para" e o link da missão no fim de cada seção (igual à página dos adultos). */
+    .atalhos-ferramentas { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .atalhos-ferramentas a {
+      display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0.35rem 0.9rem;
+      border-radius: 999px; border: 1px solid var(--borda-forte); background: var(--superficie);
+      color: var(--texto); font-weight: 800; text-decoration: none;
+    }
+    .atalhos-ferramentas a:hover { border-color: var(--laranja); }
+    .missao-relacionada { margin: 1rem 0 0; font-weight: 700; }
+    .missao-relacionada a { color: var(--destaque); }
+    .secao[id] { scroll-margin-top: calc(var(--altura-topo) + 0.5rem); }
+  </style>
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner" data-ouvir>
+        <p class="sobretitulo">Aprender brincando</p>
+        <h1>Ferramentas</h1>
+        <p class="intro">Joguinhos e calculadoras que funcionam aqui mesmo, no navegador. Nenhum pede dados pessoais, e nenhum pede as suas palavras.</p>
+        <nav aria-label="Ir direto para uma ferramenta">
+          <ul class="atalhos-ferramentas">
+            <li><a href="#minerador"><span aria-hidden="true">⛏️</span> Minerador</a></li>
+            <li><a href="#dado"><span aria-hidden="true">🎲</span> Dado</a></li>
+            <li><a href="#hash"><span aria-hidden="true">🔣</span> Impressão digital</a></li>
+            <li><a href="#golpe-ou-nao"><span aria-hidden="true">🕵️</span> Golpe ou não?</a></li>
+            <li><a href="#calculadora"><span aria-hidden="true">🧮</span> Satoshis</a></li>
+            <li><a href="#inflacao"><span aria-hidden="true">🍦</span> Sorvete que encolhe</a></li>
+            <li><a href="#oferta"><span aria-hidden="true">📈</span> 21 milhões</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section class="secao" aria-labelledby="t-comecar" style="padding-bottom:0">
+      <div class="conteiner conteiner-estreito">
+        <h2 id="t-comecar" class="sr-only">Antes de brincar</h2>
+        <div data-bitinho>
+          <p>Oi! Eu sou o Bitinho. Aqui você pode minerar, rolar dados e caçar golpes de mentirinha. Aperte os botões sem medo: nada do que você fizer aqui mexe no seu presente de verdade.</p>
+        </div>
+        <div class="pequenos">
+          <p class="caixa-titulo">Em uma frase</p>
+          <p>É tudo brincadeira para aprender: nenhum jogo pede as suas palavras, e o seu envelope continua guardado com seus pais.</p>
+        </div>
+        <p>Algumas ferramentas usam palavras de gente grande. Não tem problema: leia a explicação de cada uma aqui em cima, aperte <span aria-hidden="true">🔊</span> Ouvir ou peça ajuda para um adulto.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="minerador" aria-labelledby="t-minerador">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca" data-ouvir="o minerador">
+          <h2 id="t-minerador"><span aria-hidden="true">⛏️</span> Seja um minerador</h2>
+          <p>Os mineradores fazem trilhões de tentativas por segundo, como num sorteio gigante, até achar um código que começa com zeros. Quem acha primeiro fecha o bloco e ganha o prêmio.</p>
+          <p>Escolha quantos zeros o código precisa ter no começo (essa é a “dificuldade”) e aperte “Minerar”. Quanto mais zeros, mais tentativas!</p>
+        </div>
+        <div data-ferramenta="minerador" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/como-funciona.html"><span aria-hidden="true">⛓️</span> O caderno gigante</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" id="dado" aria-labelledby="t-dado">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca" data-ouvir="o dado">
+          <h2 id="t-dado"><span aria-hidden="true">🎲</span> O dado da sorte</h2>
+          <p>Um bom segredo é impossível de adivinhar. Para isso, ele nasce de muita, muita sorte. Role o dado e veja quanta sorte é preciso juntar.</p>
+          <p>Aqui nenhuma palavra é criada: é só uma brincadeira para mostrar por que ninguém consegue adivinhar o segredo de um cofre.</p>
+        </div>
+        <div data-ferramenta="dado" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/chaves-e-carteiras.html"><span aria-hidden="true">🔑</span> O cofre das 12 palavras</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="hash" aria-labelledby="t-hash">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca" data-ouvir="a impressão digital">
+          <h2 id="t-hash"><span aria-hidden="true">🔣</span> Laboratório da impressão digital</h2>
+          <p>O “hash” é a impressão digital de um texto. Escreva o nome do seu bichinho ou da sua comida favorita. Depois troque uma letrinha só e veja a impressão digital mudar inteirinha!</p>
+          <p>Escreva só frases de brincadeira. Palavras de carteira nunca se digitam em lugar nenhum.</p>
+        </div>
+        <div data-ferramenta="hash" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/como-funciona.html"><span aria-hidden="true">⛓️</span> O caderno gigante</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" id="golpe-ou-nao" aria-labelledby="t-golpe">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca" data-ouvir="o jogo do detetive">
+          <h2 id="t-golpe"><span aria-hidden="true">🕵️</span> Golpe ou não?</h2>
+          <p>Vire detetive! Leia cada situação e decida: é golpe ou é de verdade? Depois da resposta, veja as pistas que entregam o golpista.</p>
+        </div>
+        <div data-ferramenta="golpe-ou-nao" data-titulo="nao"></div>
+        <div class="pequenos">
+          <p class="caixa-titulo">Na vida real</p>
+          <p>Se alguém pedir suas palavras — no jogo, na internet ou pessoalmente — é golpe. Conte para um adulto de confiança.</p>
+        </div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/golpes.html"><span aria-hidden="true">🕵️</span> Detetive anti-golpe</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="calculadora" aria-labelledby="t-calculadora">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca" data-ouvir="a calculadora de satoshis">
+          <h2 id="t-calculadora"><span aria-hidden="true">🧮</span> Calculadora de satoshis</h2>
+          <p>Um bitcoin se divide em 100 milhões de pedacinhos, chamados satoshis (ou “sats”). Aperte os botões de sats e veja quanto isso dá em bitcoin e em reais.</p>
+        </div>
+        <div data-ferramenta="calculadora-sats" data-titulo="nao"></div>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Pergunte para um adulto</p>
+          <p>O valor em reais muda o tempo todo, porque o preço do bitcoin sobe e desce. Peça para um adulto ver com você quanto vale hoje. A quantidade de satoshis no seu cofre continua a mesma.</p>
+        </div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/bitcoin.html"><span aria-hidden="true">🟠</span> Bitcoin: o dinheiro da internet</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" id="inflacao" aria-labelledby="t-inflacao">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca" data-ouvir="o sorvete que encolhe">
+          <h2 id="t-inflacao"><span aria-hidden="true">🍦</span> O sorvete que encolhe</h2>
+          <p>Quando os preços sobem, o mesmo dinheiro compra menos. Isso se chama inflação. Escolha um valor e um ano, por exemplo o ano em que você nasceu, e veja quanto o dinheiro “derreteu” desde então.</p>
+        </div>
+        <div data-ferramenta="inflacao" data-titulo="nao"></div>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Pergunte para um adulto</p>
+          <p>Quanto custava um sorvete quando ele ou ela tinha a sua idade? E quanto custa hoje? Façam a conta juntos aqui em cima.</p>
+        </div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/dinheiro.html"><span aria-hidden="true">🪙</span> O que é dinheiro?</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="oferta" aria-labelledby="t-oferta">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca" data-ouvir="os 21 milhões">
+          <h2 id="t-oferta"><span aria-hidden="true">📈</span> Os 21 milhões</h2>
+          <p>Nunca vão existir mais de 21 milhões de bitcoins. O gráfico mostra quantos já nasceram e quantos ainda vão nascer, cada vez mais devagar, até lá por 2140.</p>
+          <p>A cada 4 anos, mais ou menos, o prêmio dos mineradores cai pela metade. Isso se chama “halving”.</p>
+        </div>
+        <div data-ferramenta="oferta" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/bitcoin.html"><span aria-hidden="true">🟠</span> Bitcoin: o dinheiro da internet</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" id="mais" aria-labelledby="t-mais">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-mais"><span aria-hidden="true">🚀</span> Quer mais?</h2>
+          <p>Livros, sites e ideias para explorar em família estão na última missão.</p>
+        </div>
+        <div class="acoes">
+          <a class="botao botao-secundario" href="missoes/continue-estudando.html">Continue explorando <span aria-hidden="true">→</span></a>
+          <a class="botao botao-secundario" href="glossario.html">Glossário</a>
+        </div>
+        <div class="convite-adultos">
+          <h3><span aria-hidden="true">🎓</span> Tem 13 anos ou mais?</h3>
+          <p>As ferramentas do site dos adultos têm mais coisas: o preço agora, como é feito um endereço e o simulador de taxas. Vá quando se sentir pronto.</p>
+          <p><a class="botao botao-secundario" href="../ferramentas.html">Ferramentas do site dos adultos <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS: dados kids (js/) → ferramentas e motor compartilhados (../js/) -->
+  <script src="js/dados.js"></script>
+  <script src="js/golpes-dados.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

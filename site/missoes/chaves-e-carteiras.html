@@ -1,0 +1,186 @@
+<!doctype html>
+<!--
+  MISSÃO 5 DE 10: Chaves, 12 palavras e carteiras (missoes/chaves-e-carteiras.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui:
+   - o "Resumo rápido" (lista logo no começo);
+   - o texto da missão, dentro de <article class="texto"> ... </article>.
+  O topo (emoji, título, tempo, XP), o índice "Nesta missão", o quiz, o botão
+  "Concluir missão" e os links anterior/próxima são montados sozinhos pelo
+  js/app.js a partir de js/dados.js e js/quizzes.js (slug: chaves-e-carteiras).
+  Os blocos (avisos, passos, tabela...) estão explicados em docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaves, 12 palavras e carteiras · btc2myfamily</title>
+  <meta name="description" content="Chave privada, seed, endereço e carteira: o que é cada coisa, e como as SUAS 12 palavras foram criadas jogando um dado.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="chaves-e-carteiras">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js (não precisa escrever nada aqui) -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO: as ideias principais da missão -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Quem tem a chave privada tem o bitcoin. As 12 palavras são a chave-mestra que gera todas as outras.</li>
+          <li>A carteira não guarda moedas: ela guarda chaves. As moedas moram na blockchain.</li>
+          <li>Ninguém adivinha 12 palavras sorteadas de verdade. O perigo real é alguém ver o papel ou te enganar.</li>
+          <li>As suas palavras nasceram de rolagens de um dado de 20 faces, num computador que nunca tocou a internet.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> do texto -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>No banco, quando você esquece a senha, vai até a agência, mostra o documento e pronto. No Bitcoin não tem agência, gerente nem botão “esqueci minha senha”. A regra é simples e meio brutal: <strong>quem tem a chave, tem o dinheiro</strong>.</p>
+        <p>Parece assustador, mas é justamente o que dá liberdade. Nesta missão você vai entender o que são essas chaves, o que as suas 12 palavras têm a ver com elas e como um dado de RPG ajudou a criar a sua carteira.</p>
+        <h2 id="tres-pecas-chave-privada-chave-publica-e-endereco"><span aria-hidden="true">🔐</span> Três peças: chave privada, chave pública e endereço</h2>
+        <p>Toda carteira de bitcoin se apoia em três peças, uma nascendo da outra:</p>
+        <ul>
+          <li><strong>Chave privada:</strong> um número gigantesco, sorteado ao acaso. É o segredo. Quem conhece esse número pode gastar os bitcoins ligados a ele.</li>
+          <li><strong>Chave pública:</strong> calculada a partir da chave privada. Serve para o resto da rede conferir que você assinou um pagamento.</li>
+          <li><strong>Endereço:</strong> um resumo da chave pública, escrito num formato fácil de copiar, como <code>bc1q...</code>. É isso que você passa para quem quer te mandar bitcoin.</li>
+        </ul>
+        <p>O segredo da coisa é que o caminho só tem mão única. Ir da chave privada para o endereço é rápido. Fazer o caminho de volta, descobrir a chave a partir do endereço, é impossível na prática, mesmo com todos os computadores do mundo. Lembra do liquidificador da missão <a href="como-funciona.html">Como funciona por dentro</a>? Vitamina não vira banana de novo.</p>
+        <h3 id="a-caixa-de-correio-transparente">A caixa de correio transparente</h3>
+        <p>Imagine uma caixa de correio <strong>de vidro</strong>, numa praça, com uma fenda e um cadeado.</p>
+        <ul>
+          <li>Todo mundo vê a caixa e quanto tem dentro (a blockchain é pública).</li>
+          <li>Qualquer pessoa pode colocar dinheiro pela fenda: o endereço.</li>
+          <li>Só quem tem a chave do cadeado consegue tirar: a chave privada.</li>
+        </ul>
+        <p>Quando você envia bitcoin, a carteira usa a chave privada para fazer uma <strong>assinatura digital</strong>: uma prova matemática de que você tem a chave, sem mostrar a chave. É como abrir o cadeado na frente de todo mundo sem que ninguém consiga copiar a sua chave.</p>
+        <h2 id="as-12-palavras-a-chave-mestra"><span aria-hidden="true">🌱</span> As 12 palavras: a chave-mestra</h2>
+        <p>Antigamente, cada chave privada era sorteada separadamente, e a pessoa precisava fazer cópia de segurança de todas, uma por uma. Um pesadelo.</p>
+        <p>Hoje as carteiras funcionam como uma árvore: de uma única semente (em inglês, <em>seed</em>) nascem praticamente infinitas chaves e endereços, sempre na mesma ordem. Essa semente é escrita como <strong>12 palavras</strong>.</p>
+        <p>Pense numa receita de bolo: com a mesma receita, sai sempre o mesmo bolo, em qualquer cozinha. Com as mesmas 12 palavras, qualquer aplicativo de carteira compatível recria exatamente as mesmas chaves e os mesmos endereços, inclusive os que você ainda nem usou. As carteiras seguem padrões públicos (o das carteiras <code>bc1q</code> se chama BIP84), e é por isso que as palavras funcionam em aplicativos diferentes.</p>
+        <h2 id="carteira-nao-guarda-moedas-guarda-chaves"><span aria-hidden="true">👛</span> Carteira não guarda moedas, guarda chaves</h2>
+        <p>Esta é a ideia mais importante da missão. Os seus bitcoins não ficam “dentro” do celular nem do papel. Eles estão registrados na blockchain, no endereço que só as suas chaves abrem. O aplicativo de carteira é um chaveiro com calculadora: guarda as chaves, mostra o saldo e assina pagamentos.</p>
+        <p>Daí saem três consequências práticas:</p>
+        <ul>
+          <li><strong>Perdeu o celular, mas tem as 12 palavras?</strong> Tudo certo. Basta instalar uma carteira confiável em outro aparelho e digitar as palavras: os bitcoins aparecem lá.</li>
+          <li><strong>Perdeu o celular e as 12 palavras?</strong> Acabou. Não existe suporte que recupere.</li>
+          <li><strong>Alguém viu as suas 12 palavras?</strong> Essa pessoa pode levar tudo, de qualquer lugar do mundo, sem nunca tocar no seu celular.</li>
+        </ul>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">A regra de ouro das 12 palavras</p>
+          <p>As 12 palavras nunca são fotografadas, digitadas em sites, mandadas por mensagem, ditas em ligação nem mostradas a ninguém. Este site <strong>nunca</strong> vai pedir as suas palavras. Quem pedir, seja “suporte”, “gerente” ou “parente com número novo”, é golpista. O único lugar onde você um dia vai digitá-las é dentro de um aplicativo de carteira confiável, baixado da loja oficial, quando decidir usar ou mover os seus sats (missão <a href="independencia.html">Independência</a>).</p>
+        </div>
+        <h2 id="chave-que-nao-e-sua-bitcoin-que-nao-e-seu"><span aria-hidden="true">🏦</span> Chave que não é sua, bitcoin que não é seu</h2>
+        <p>Existem dois jeitos de ter bitcoin:</p>
+        <ul>
+          <li><strong>Custódia:</strong> uma empresa, normalmente uma corretora, guarda as chaves por você. Esqueceu a senha? O suporte ajuda. Mas, se a empresa quebrar, for invadida ou bloquear a sua conta, você pode ficar sem nada.</li>
+          <li><strong>Autocustódia:</strong> você guarda as chaves. Nenhuma empresa consegue travar o seu dinheiro. Em troca, a responsabilidade é toda sua: sem as 12 palavras, não há suporte que resolva.</li>
+        </ul>
+        <p>Na custódia, o que você tem é uma <strong>promessa</strong>: um saldo na tela, como no banco. E promessa pode falhar. Em 2014, a Mt. Gox, que era a maior corretora de bitcoin do mundo, quebrou, e os clientes passaram anos sem acesso aos seus bitcoins (muitos nunca receberam tudo de volta). Em 2022, a FTX, uma das maiores da época, também quebrou e travou o dinheiro dos clientes.</p>
+        <p>Por isso existe um ditado na comunidade, que em português fica assim: <strong>chave que não é sua, bitcoin que não é seu</strong>. Corretora pode ser útil para comprar e vender (assunto da missão <a href="comprar-e-vender.html">Comprar e vender com segurança</a>), mas guardar bitcoin de verdade é na autocustódia. O seu presente já veio assim.</p>
+        <h2 id="carteira-quente-e-carteira-fria"><span aria-hidden="true">🌡️</span> Carteira quente e carteira fria</h2>
+        <ul>
+          <li><strong>Quente:</strong> as chaves ficam num aparelho conectado à internet, como um aplicativo no celular. É prática para valores pequenos e pagamentos do dia a dia, igual à carteira de bolso.</li>
+          <li><strong>Fria:</strong> as chaves nunca tocam a internet. Pode ser uma <em>hardware wallet</em>, um aparelhinho feito só para isso (alguns exemplos conhecidos: Trezor, Coldcard, BitBox02, Blockstream Jade, Foundation Passport e Ledger), ou um papel bem guardado. É o cofre.</li>
+        </ul>
+        <p>As suas palavras nasceram num computador desconectado e moram num papel: do jeito que foram criadas, nunca tocaram a internet. É o jeito mais frio que existe. Quando um dia você digitar essas palavras num aplicativo de celular, aquela carteira passa a ser quente. Nada de errado nisso, desde que você saiba a diferença.</p>
+        <h2 id="como-funcionam-as-12-palavras"><span aria-hidden="true">🔤</span> Como funcionam as 12 palavras</h2>
+        <p>As palavras seguem um padrão público chamado <strong>BIP39</strong>. Ele tem uma lista oficial de <strong>2.048 palavras</strong> em inglês, e cada palavra representa um número de 0 a 2.047.</p>
+        <p>Cada palavra carrega 11 bits (bit é um 0 ou 1, como cara ou coroa), então 12 palavras somam 132 bits: <strong>128 bits de pura sorte</strong> e mais 4 que funcionam como os <strong>dígitos verificadores do CPF</strong>, calculados a partir do resto para pegar erro. Por isso a última palavra não é livre, e 12 palavras escolhidas a esmo quase nunca formam uma carteira válida (só 1 combinação em cada 16 passa no teste).</p>
+        <p>Mais três detalhes úteis:</p>
+        <ul>
+          <li><strong>As 4 primeiras letras bastam.</strong> Na lista em inglês, não existem duas palavras que comecem com as mesmas 4 letras. Se a letra de alguma palavra no seu cartão estiver difícil de ler, as 4 primeiras já identificam qual é. Mas, na hora de digitar num aplicativo, escreva sempre a palavra inteira e em minúsculas: algumas ferramentas recusam abreviações e letras maiúsculas.</li>
+          <li><strong>A ordem importa.</strong> As mesmas palavras em outra ordem formam outra carteira.</li>
+          <li><strong>Por que em inglês?</strong> Existem listas oficiais em outros idiomas, mas a maioria dos aplicativos só aceita a lista em inglês. E atenção: “traduzir” as palavras geraria outra carteira, vazia. Elas ficam como estão.</li>
+        </ul>
+        <h3 id="o-tamanho-do-sorteio">O tamanho do sorteio</h3>
+        <ul class="numeros">
+          <li><strong>2.048</strong> palavras na lista oficial BIP39</li>
+          <li class="verde"><strong>128 bits</strong> de sorte por trás de 12 palavras</li>
+          <li class="azul"><strong>2¹²⁸</strong> combinações possíveis: cerca de 340 undecilhões</li>
+        </ul>
+        <p>340 undecilhões é um 34 seguido de 37 zeros. Para sentir o tamanho: se cada uma das 8 bilhões de pessoas do planeta testasse 1 bilhão de combinações por segundo, testar todas levaria cerca de <strong>1,35 trilhão de anos</strong>. Isso é umas 100 vezes a idade do universo.</p>
+        <p>Ou seja: ninguém vai “chutar” as suas palavras. O risco de verdade nunca é a matemática; é alguém ver o papel, achar uma foto ou te convencer a contar.</p>
+        <h2 id="como-as-suas-12-palavras-foram-criadas"><span aria-hidden="true">🎲</span> Como as SUAS 12 palavras foram criadas</h2>
+        <p>Agora a parte divertida. Para garantir que as suas palavras fossem realmente aleatórias e nunca tivessem passado pela internet, <span data-nome-presenteador>Nuan</span> fez uma pequena cerimônia para cada carteira:</p>
+        <ol class="passos">
+          <li><strong>Um notebook velho, desconectado para sempre</strong> Um computador antigo, com o Wi-Fi desligado, que nunca mais se conecta à internet. Ele roda um sistema que liga a partir de um pendrive e não grava nada no disco. O que acontece nele, fica nele.</li>
+          <li><strong>Um dado de 20 faces, umas 40 vezes</strong> Em vez de confiar no sorteio de um programa, a sorte veio de um dado de RPG, rolado na mão. Cada resultado vira um símbolo da tabela abaixo.</li>
+          <li><strong>32 símbolos hexadecimais = 128 bits</strong> Cada símbolo vale 4 bits. Com 32 símbolos, chegamos aos 128 bits de sorte que viram 12 palavras.</li>
+          <li><strong>Ferramenta aberta, conferida por uma segunda</strong> Os 32 símbolos do dado foram digitados direto, como entropia, na ferramenta de código aberto de Ian Coleman (versão 0.5.6, com a assinatura digital do autor conferida), que roda no navegador sem internet. O botão de sorteio do computador nunca foi usado. Depois, um segundo programa independente recebeu os mesmos símbolos e precisou chegar às mesmas 12 palavras e ao mesmo endereço. Bateu, está certo.</li>
+          <li><strong>Escritas à mão, sem impressora e sem foto</strong> Impressora pode guardar cópia na memória e na fila de impressão; foto costuma ir parar na nuvem. Papel e caneta não vazam. No fim, veio o teste mais importante: as palavras, lidas do próprio cartão, foram digitadas de novo nos dois programas e recriaram o mesmo endereço. A folha com as rolagens foi destruída depois.</li>
+        </ol>
+        <h3 id="do-dado-para-os-simbolos">Do dado para os símbolos</h3>
+        <p>Hexadecimal é um jeito de escrever números com 16 símbolos: os algarismos de 0 a 9 e as letras de A a F. O dado tem 20 faces, então a conversão é assim:</p>
+        <div class="tabela">
+          <table>
+            <caption>Resultado do dado e o símbolo que ele vira</caption>
+            <thead><tr><th scope="col">Resultado do dado</th><th scope="col">Vira o símbolo</th></tr></thead>
+            <tbody>
+              <tr><td>1 a 9</td><td>1 a 9 (igual)</td></tr>
+              <tr><td>10</td><td>0</td></tr>
+              <tr><td>11, 12, 13, 14, 15, 16</td><td>A, B, C, D, E, F</td></tr>
+              <tr><td>17, 18, 19, 20</td><td>Não vale: rola de novo</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Por que jogar fora o 17, 18, 19 e 20? Se eles virassem algum símbolo, esse símbolo sairia com o dobro de frequência, e a sorte ficaria viciada. Descartando, cada um dos 16 símbolos tem exatamente a mesma chance. Como 1 em cada 5 rolagens é descartada, para juntar 32 símbolos são necessárias umas 40 rolagens.</p>
+        <p>Experimente: role o dado virtual abaixo e veja os símbolos se juntando. É só para aprender; nunca use uma carteira criada num site.</p>
+        <div data-ferramenta="dado"></div>
+        <h2 id="por-que-ninguem-deve-inventar-as-palavras"><span aria-hidden="true">🧠</span> Por que ninguém deve inventar as palavras</h2>
+        <p>Gente é péssima em sorteio. Quando alguém tenta “inventar” algo aleatório, escolhe a palavra favorita, a data do aniversário, o nome do cachorro, um verso de música. Existem robôs que testam milhões dessas escolhas o tempo todo. Carteiras criadas com frases inventadas já foram esvaziadas minutos depois de receber dinheiro.</p>
+        <p>Mesmo computador e celular já tiveram sorteios defeituosos no passado. Um dado físico é simples, dá para conferir na mão e não tem programa escondido. E, de quebra, ainda tem o dígito verificador: palavras inventadas quase nunca passam nele.</p>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">A “palavra extra” (passphrase): um assunto para depois</p>
+          <p>Existe um recurso avançado chamado <em>passphrase</em> (às vezes apelidado de “13ª” ou “25ª palavra”): uma senha extra que, somada às 12 palavras, cria uma carteira completamente diferente. É poderosa, mas, se for esquecida, o dinheiro se perde para sempre. <strong>A sua carteira não tem passphrase.</strong> Se algum aplicativo perguntar por “passphrase” ou “senha extra” ao restaurar, deixe em branco. Estude o assunto com calma antes de pensar em usar.</p>
+        </div>
+        <h2 id="uma-conversa-honesta"><span aria-hidden="true">🤝</span> Uma conversa honesta</h2>
+        <p><span data-nome-presenteador>Nuan</span> viu as suas palavras enquanto criava a carteira: não tinha como ser diferente. Por isso a missão <a href="independencia.html">Independência</a> ensina a criar uma carteira novinha, que só você conhece, e passar os seus sats para lá. Não é desconfiança: é o passo que torna o dinheiro 100% seu, e é exatamente isso que o presente quer.</p>
+        <h2 id="resumo-da-missao">Resumo da missão</h2>
+        <ul>
+          <li><strong>Chave privada</strong> é o segredo; <strong>endereço</strong> é público e pode ser compartilhado. O caminho só tem mão única.</li>
+          <li>As <strong>12 palavras</strong> são a chave-mestra: geram todas as chaves e endereços da carteira.</li>
+          <li>A carteira <strong>guarda chaves, não moedas</strong>. Com as palavras, você recupera tudo em qualquer aplicativo compatível.</li>
+          <li><strong>Chave que não é sua, bitcoin que não é seu.</strong> O seu presente é autocustódia.</li>
+          <li>12 palavras sorteadas de verdade são impossíveis de adivinhar. O perigo é alguém ver ou te enganar.</li>
+          <li>As suas nasceram de um dado de 20 faces, offline, conferidas por dois programas e escritas à mão.</li>
+          <li>Ninguém pede as suas palavras. Quem pedir é golpista.</li>
+        </ul>
+      </article>
+
+      <!-- QUIZ: montado pelo js/app.js a partir de js/quizzes.js -->
+      <div class="secao-quiz">
+        <div data-quiz="chaves-e-carteiras"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: fica travado até a pessoa passar no quiz -->
+      <div data-concluir="chaves-e-carteiras"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

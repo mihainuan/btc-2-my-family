@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  ABRIU O ENVELOPE? (presente.html): página curta para quem acabou de receber o kit.
+  O que dá para editar: os textos. O nome de quem deu o presente vem do js/app.js
+  (NOME_DE_QUEM_DEU) e aparece onde estiver <span data-nome-presenteador>.
+  Abrir esta página dá a conquista "Presente aberto" (por causa do data-pagina="presente").
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abriu o envelope? Comece aqui · btc2myfamily</title>
+  <meta name="description" content="Acabou de ganhar o seu presente? Veja o que tem no envelope, a regra mais importante de todas e os primeiros passos, com calma.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="" data-pagina="presente">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner conteiner-estreito">
+        <p class="sobretitulo">Primeiros passos</p>
+        <h1>Abriu o envelope? Comece aqui</h1>
+        <p class="intro">Respira: não tem pressa nenhuma. O seu bitcoin está seguro enquanto o cartão-cofre estiver bem guardado. Siga os passos abaixo, um de cada vez.</p>
+      </div>
+    </header>
+
+    <div class="conteiner conteiner-estreito prosa" style="padding-block:2.5rem 4rem">
+      <section aria-labelledby="titulo-envelope">
+        <h2 id="titulo-envelope">O que tem no envelope</h2>
+        <div class="envelope">
+          <div class="cartao">
+            <span class="cartao-icone" aria-hidden="true">💌</span>
+            <h3>Cartão de boas-vindas</h3>
+            <p>Tem o seu nome, as 3 regras de ouro e um QR code que abre este site. Serve só para você chegar aqui e começar a aprender.</p>
+            <p class="selo selo-verde">Não abre a carteira</p>
+          </div>
+          <div class="cartao cartao-destaque">
+            <span class="cartao-icone" aria-hidden="true">🔐</span>
+            <h3>Cartão-cofre (envelope lacrado)</h3>
+            <p>Tem as <strong>12 palavras</strong> escritas à mão, o endereço que começa com <code>bc1q</code> e a data. As palavras <strong>são</strong> o seu dinheiro.</p>
+            <p class="selo selo-laranja">Guarde com a sua vida</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="alerta-forte" aria-labelledby="titulo-alerta" style="margin-top:2.5rem">
+        <p class="sobretitulo" style="color:inherit"><span aria-hidden="true">🛑</span> A regra mais importante</p>
+        <h2 id="titulo-alerta">Quem tem as 12 palavras tem o dinheiro. Por isso, nunca:</h2>
+        <ul class="lista-nao">
+          <li>Fotografar ou fazer print</li>
+          <li>Digitar em site, formulário ou app (a única exceção, um dia, é a missão Independência)</li>
+          <li>Mandar por WhatsApp, e-mail ou SMS</li>
+          <li>Mostrar para alguém, mesmo que pareça “suporte”</li>
+          <li>Guardar na nuvem, no bloco de notas ou na galeria</li>
+        </ul>
+        <p style="margin:0"><strong>Este site nunca vai pedir suas 12 palavras. Ninguém legítimo pede.</strong> Se alguém pedir as palavras, em qualquer situação, é golpe: pare a conversa e fale pessoalmente com <span data-nome-presenteador>quem te deu o presente</span>.</p>
+      </section>
+
+      <section aria-labelledby="titulo-regras" style="margin-top:2.5rem">
+        <h2 id="titulo-regras">As 3 regras de ouro</h2>
+        <p>As mesmas do seu cartão de boas-vindas. Vale decorar:</p>
+        <!-- as regras vêm de js/dados.js (B2M_REGRAS_DE_OURO): mude lá, não aqui -->
+        <ol class="regras regras-empilhadas" data-regras-de-ouro></ol>
+      </section>
+
+      <section aria-labelledby="titulo-passos">
+        <h2 id="titulo-passos">Seus primeiros passos</h2>
+        <p>Um por vez, no seu tempo. Os dois primeiros são os que importam hoje.</p>
+        <ol class="passos">
+          <li><strong>Guarde o cartão-cofre</strong> Guarde o envelope num saquinho plástico, em lugar seco e escondido. Se for abrir para ver o cartão, faça isso num lugar reservado, sem câmera nem celular apontado para ele, e guarde de novo logo em seguida.</li>
+          <li><strong>Faça a missão 1 (10 minutos)</strong> A <a href="missoes/seu-presente.html">missão do presente</a> explica o que você ganhou, as 3 regras de ouro e onde guardar as suas 12 palavras.</li>
+          <li><strong>Seu progresso fica salvo sozinho</strong> Não precisa de login nem de senha. As missões, os quizzes, o XP e as conquistas ficam guardados neste navegador. Dá para ver tudo em <a href="progresso.html">Meu progresso</a>.</li>
+          <li><strong>Confira o seu saldo (sem digitar palavras)</strong> Abra o <a href="https://mempool.space" rel="noopener noreferrer">mempool.space</a> e digite na busca <strong>só o endereço</strong> do cartão-cofre que começa com <code>bc1q</code>. O endereço é público, como uma chave PIX: dá para ver o saldo, mas não dá para mexer nele. Se quiser, copie só o endereço num papel à parte (as palavras, nunca) ou peça para <span data-nome-presenteador>quem te deu o presente</span> te mostrar o saldo.</li>
+          <li><strong>Quando estiver pronto: independência</strong> Depois de estudar um pouco, faça a missão <a href="missoes/independencia.html">Sua independência começa aqui</a>: você cria uma carteira nova, que só você conhece, e passa os seus sats para lá.</li>
+        </ol>
+      </section>
+
+      <div class="caixa-aviso" style="margin-top:2.5rem">
+        <p><span aria-hidden="true">❤️</span> Ficou com dúvida? Pergunte pessoalmente para <span data-nome-presenteador>quem te deu o presente</span>. Não tem pergunta boba, e é sempre melhor perguntar do que arriscar.</p>
+      </div>
+      <div class="acoes">
+        <a class="botao botao-grande" href="missoes/seu-presente.html">Começar a missão 1 <span aria-hidden="true">→</span></a>
+        <a class="botao botao-secundario" href="glossario.html">Abrir o glossário</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="js/dados.js"></script>
+  <script src="js/ferramentas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  PRIVACIDADE (privacidade.html): o que o site guarda e o que não guarda.
+  Se um dia o site passar a usar algum serviço novo, atualize esta página
+  e a data no final.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidade · btc2myfamily</title>
+  <meta name="description" content="O btc2myfamily não tem servidor, login, cookies nem rastreadores. O seu progresso fica só no seu navegador.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner conteiner-estreito">
+        <p class="sobretitulo">Sem letras miúdas</p>
+        <h1>Privacidade</h1>
+        <p class="intro">Resumo: este site não tem servidor, nem login, nem cookies, nem rastreadores. Ninguém recebe nada sobre você. O seu progresso fica só no seu navegador.</p>
+      </div>
+    </header>
+
+    <article class="conteiner conteiner-estreito texto" style="padding-block:2.5rem 4rem">
+      <div class="grade-2">
+        <div class="cartao">
+          <h2 style="font-size:1.35rem;margin:0 0 0.75rem">Fica no seu navegador</h2>
+          <ul class="lista-sim">
+            <li>Missões concluídas, notas dos quizzes, XP e conquistas</li>
+            <li>O nome (ou apelido) e o emoji que você escolher</li>
+            <li>A preferência de tema (claro ou escuro)</li>
+          </ul>
+        </div>
+        <div class="cartao">
+          <h2 style="font-size:1.35rem;margin:0 0 0.75rem">Nunca, em lugar nenhum</h2>
+          <ul class="lista-nao">
+            <li>As suas 12 palavras, chaves ou qualquer dado da carteira</li>
+            <li>Quanto você tem de bitcoin ou o seu endereço</li>
+            <li>E-mail, telefone, CPF ou senha</li>
+            <li>Histórico de navegação para anúncios ou “métricas”</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Onde fica o seu progresso</h2>
+      <p>Tudo o que aparece em <a href="progresso.html">Meu progresso</a> é guardado no próprio navegador, num cantinho chamado <strong>armazenamento local</strong> (o nome técnico é <code>localStorage</code>). Esses dados não saem do seu aparelho: não existe servidor recebendo nada, então nem <span data-nome-presenteador>quem te deu o presente</span> consegue ver.</p>
+      <p>Por isso, se você trocar de celular, usar outro navegador, abrir numa aba anônima ou limpar os dados de navegação, o progresso recomeça do zero. Para apagar tudo na hora, use o botão <strong>Apagar meu progresso</strong>, no fim da página <a href="progresso.html">Meu progresso</a>.</p>
+
+      <h2>Cookies e rastreadores</h2>
+      <p>Nenhum. Nada de Google Analytics, pixel de rede social, anúncios ou coisa parecida. As fontes e as imagens ficam aqui mesmo, então nem para carregar a página o seu navegador conversa com outras empresas.</p>
+
+      <h2>O preço do bitcoin</h2>
+      <p>Algumas páginas mostram o preço do bitcoin em reais. Para isso, o <strong>seu navegador</strong> pergunta o preço direto ao <strong>CoinGecko</strong>, um serviço público de cotações. Nessa consulta, o CoinGecko fica sabendo o que qualquer site fica sabendo numa visita comum (como o endereço IP do seu aparelho), mas não recebe nada do seu progresso nem da sua carteira. Se o serviço estiver fora do ar, o site continua funcionando, só sem o preço.</p>
+
+      <h2>Links para outros sites</h2>
+      <p>Quando você clica num link para outro site (como o mempool.space), passa a valer a política de privacidade dele. Lembre: ao digitar o seu endereço num site desses, ele fica sabendo que alguém se interessou por aquele endereço. Não é perigoso para o seu dinheiro, mas é bom saber.</p>
+
+      <h2>Onde o site fica hospedado</h2>
+      <p>Como qualquer site na internet, o serviço que hospeda estes arquivos pode registrar dados técnicos das visitas (como o endereço IP), por pouco tempo, para segurança e para corrigir erros. Esses registros não incluem nada do seu progresso, que fica só no seu aparelho.</p>
+
+      <p class="revisado" style="text-align:left">Atualizado em <time datetime="2026-12-22">22 de dezembro de 2026</time>.</p>
+    </article>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="js/dados.js"></script>
+  <script src="js/ferramentas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

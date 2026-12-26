@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- FERRAMENTAS: página com todas as ferramentas interativas. Dá para editar os
+     títulos e as frases de cada seção. A ferramenta em si é a <div data-ferramenta="...">
+     (quem desenha é o js/ferramentas.js). Para tirar uma ferramenta, apague a <section> dela
+     e o link correspondente na lista "Ir direto para". -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferramentas · btc2myfamily</title>
+  <meta name="description" content="Calculadora de sats, inflação, hash, mini-minerador, dado da entropia, jogo “Golpe ou não?”, anatomia de endereço, taxas e os 21 milhões. Tudo no navegador.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <style>
+    /* Só desta página: a lista "Ir direto para" e o link da missão no fim de cada seção. */
+    .atalhos-ferramentas { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .atalhos-ferramentas a {
+      display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0.35rem 0.9rem;
+      border-radius: 999px; border: 1px solid var(--borda-forte); background: var(--superficie);
+      color: var(--texto); font-weight: 800; text-decoration: none;
+    }
+    .atalhos-ferramentas a:hover { border-color: var(--laranja); }
+    .missao-relacionada { margin: 1rem 0 0; font-weight: 700; }
+    .missao-relacionada a { color: var(--destaque); }
+    .secao[id] { scroll-margin-top: calc(var(--altura-topo) + 0.5rem); }
+  </style>
+</head>
+<body data-raiz="" data-menu="ferramentas">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner">
+        <p class="sobretitulo">Ferramentas</p>
+        <h1>Mexa, teste, brinque</h1>
+        <p class="intro">Calculadoras e joguinhos para entender o bitcoin na prática. Tudo roda aqui no seu navegador: nada do que você digita sai do aparelho.</p>
+        <nav aria-label="Ir direto para uma ferramenta">
+          <ul class="atalhos-ferramentas">
+            <li><a href="#calculadora"><span aria-hidden="true">🧮</span> Calculadora</a></li>
+            <li><a href="#preco"><span aria-hidden="true">₿</span> Preço</a></li>
+            <li><a href="#inflacao"><span aria-hidden="true">🫠</span> Inflação</a></li>
+            <li><a href="#hash"><span aria-hidden="true">🔣</span> Hash</a></li>
+            <li><a href="#minerador"><span aria-hidden="true">⛏️</span> Minerador</a></li>
+            <li><a href="#dado"><span aria-hidden="true">🎲</span> Dado</a></li>
+            <li><a href="#golpe-ou-nao"><span aria-hidden="true">🛡️</span> Golpe ou não?</a></li>
+            <li><a href="#endereco"><span aria-hidden="true">🔍</span> Endereço</a></li>
+            <li><a href="#taxas"><span aria-hidden="true">🧾</span> Taxas</a></li>
+            <li><a href="#oferta"><span aria-hidden="true">📈</span> 21 milhões</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section class="secao" id="calculadora" aria-labelledby="t-calculadora">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-calculadora"><span aria-hidden="true">🧮</span> Calculadora de sats</h2>
+          <p>Quanto vale o seu presente? Converta sats, bitcoin e reais, e descubra quantos sats R$ 1 compra.</p>
+        </div>
+        <div data-ferramenta="calculadora-sats" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/bitcoin.html">Bitcoin: o dinheiro que ninguém controla</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" id="preco" aria-labelledby="t-preco">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-preco"><span aria-hidden="true">₿</span> Preço agora</h2>
+          <p>O preço de 1 bitcoin em reais, quando há internet. Ele sobe e desce muito: pense em anos, não em dias.</p>
+        </div>
+        <div data-ferramenta="preco"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/comprar-e-vender.html">Comprar e vender no Brasil</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="inflacao" aria-labelledby="t-inflacao">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-inflacao"><span aria-hidden="true">🫠</span> Calculadora da inflação</h2>
+          <p>Quanto R$ 100 daquele ano valem hoje? Veja o poder de compra do dinheiro parado derreter, com a inflação oficial (IPCA).</p>
+        </div>
+        <div data-ferramenta="inflacao" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/dinheiro.html">Por que o dinheiro derrete</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" id="hash" aria-labelledby="t-hash">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-hash"><span aria-hidden="true">🔣</span> Laboratório de hash</h2>
+          <p>O hash é a “impressão digital” de um texto. Mude uma única letra e veja o resultado virar outro por completo.</p>
+        </div>
+        <div data-ferramenta="hash" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/como-funciona.html">Como funciona por dentro</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="minerador" aria-labelledby="t-minerador">
+      <div class="conteiner">
+        <div class="secao-cabeca">
+          <h2 id="t-minerador"><span aria-hidden="true">⛏️</span> Mini-minerador</h2>
+          <p>Mineradores competem para achar um número que faça o hash do bloco começar com zeros. Minere um bloco de brinquedo aqui mesmo.</p>
+        </div>
+        <div data-ferramenta="minerador" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/como-funciona.html">Como funciona por dentro</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" id="dado" aria-labelledby="t-dado">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-dado"><span aria-hidden="true">🎲</span> Dado da entropia</h2>
+          <p>Veja como um dado de 20 faces junta os 128 bits de sorte que estão por trás das 12 palavras. É só uma simulação para aprender.</p>
+        </div>
+        <div data-ferramenta="dado" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/chaves-e-carteiras.html">Chaves, 12 palavras e carteiras</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="golpe-ou-nao" aria-labelledby="t-golpe">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-golpe"><span aria-hidden="true">🛡️</span> Golpe ou não?</h2>
+          <p>Mensagens parecidas com as de verdade. Treine o faro: é golpe ou parece legítimo?</p>
+        </div>
+        <div data-ferramenta="golpe-ou-nao" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/golpes.html">Golpes: como não cair em nenhum</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" id="endereco" aria-labelledby="t-endereco">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-endereco"><span aria-hidden="true">🔍</span> Anatomia de um endereço</h2>
+          <p>Um endereço bitcoin parece uma sopa de letras, mas cada pedaço tem uma função. Toque nos pedaços para descobrir.</p>
+        </div>
+        <div data-ferramenta="endereco" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/enviar-e-receber.html">Enviar e receber sem medo</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="taxas" aria-labelledby="t-taxas">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-taxas"><span aria-hidden="true">🧾</span> Simulador de taxas</h2>
+          <p>Quanto custa enviar bitcoin, e por que mandar para 7 pessoas numa transação só sai bem mais barato.</p>
+        </div>
+        <div data-ferramenta="taxas" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/enviar-e-receber.html">Enviar e receber sem medo</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" id="oferta" aria-labelledby="t-oferta">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca">
+          <h2 id="t-oferta"><span aria-hidden="true">📈</span> Os 21 milhões e o halving</h2>
+          <p>Nunca vão existir mais de 21 milhões de bitcoins. Veja quantos já foram criados e quando a criação cai pela metade de novo.</p>
+        </div>
+        <div data-ferramenta="oferta" data-titulo="nao"></div>
+        <p class="missao-relacionada">Aprenda mais na missão <a href="missoes/bitcoin.html">Bitcoin: o dinheiro que ninguém controla</a>.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="mais" aria-labelledby="t-mais">
+      <div class="conteiner">
+        <div class="secao-cabeca">
+          <h2 id="t-mais"><span aria-hidden="true">🧰</span> Ferramentas lá fora</h2>
+          <p>Sites confiáveis para quando você quiser ir além. Abrem em outra aba.</p>
+        </div>
+        <div data-recursos data-tipo="ferramenta"></div>
+        <div class="acoes">
+          <a class="botao botao-secundario" href="missoes/continue-estudando.html">Mais livros, sites e vídeos <span aria-hidden="true">→</span></a>
+          <a class="botao botao-secundario" href="imprimir/index.html">Cartões para imprimir</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="js/dados.js"></script>
+  <script src="js/golpes-dados.js"></script>
+  <script src="js/recursos-dados.js"></script>
+  <script src="js/ferramentas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

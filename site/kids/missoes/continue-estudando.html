@@ -1,0 +1,152 @@
+<!doctype html>
+<!--
+  MISSÃO KIDS 10: CONTINUE EXPLORANDO (kids/missoes/continue-estudando.html)
+  ------------------------------------------------------------------
+  Esta missão NÃO tem quiz: o botão "Concluir missão" já vem liberado.
+  O texto da missão está dentro de <article class="texto">: pode editar à vontade.
+  A lista de livros, vídeos e sites vem de kids/js/recursos-dados.js
+  (<div data-recursos></div> mostra todos os recursos kids).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continue explorando · btc2myfamily kids</title>
+  <meta name="description" content="Missão kids: ideias para continuar aprendendo sobre Bitcoin, com livros, joguinhos do site e boas perguntas para conversar em família.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="continue-estudando">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+
+      <div class="resumo-rapido" data-ouvir="o resumo">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Você terminou a jornada. Agora dá para continuar no seu ritmo.</li>
+          <li>Livros, joguinhos do site e conversas em família são ótimos próximos passos.</li>
+          <li>Curiosidade, desconfiança saudável e paciência são superpoderes para a vida toda.</li>
+        </ul>
+      </div>
+
+      <nav class="indice" data-indice></nav>
+
+      <article class="texto">
+        <!-- 👶 EM UMA FRASE: a ideia da missão para os pequenos -->
+        <div class="pequenos" data-ouvir="a frase da missão">
+          <p class="caixa-titulo">Em uma frase</p>
+          <p>Quem pergunta “por quê?” aprende sempre mais. A aventura continua!</p>
+        </div>
+
+        <h2><span aria-hidden="true">🎉</span> Você chegou até aqui!</h2>
+        <div data-bitinho>
+          <p>Parabéns, explorador! Você já sabe mais sobre dinheiro do que muita gente grande.</p>
+        </div>
+        <p>É como num videogame: você passou do primeiro mundo. Agora abrem mundos novos.</p>
+        <p>Olha só tudo o que você já aprendeu:</p>
+        <ul class="lista-sim">
+          <li>Por que o <a href="dinheiro.html">sorvete encolhe</a> quando o dinheiro perde valor.</li>
+          <li>Que nunca vão existir mais de 21 milhões de bitcoins.</li>
+          <li>Como funciona o <a href="como-funciona.html">caderno gigante</a> que todo mundo confere.</li>
+          <li>Por que as <a href="chaves-e-carteiras.html">12 palavras</a> são o segredo do cofre.</li>
+          <li>Como um <a href="golpes.html">detetive anti-golpe</a> percebe os truques.</li>
+        </ul>
+        <p>Ficou alguma dúvida? Sem problema. Pode voltar a qualquer missão quando quiser.</p>
+
+        <h2><span aria-hidden="true">🗺️</span> Três jeitos de continuar</h2>
+        <p>Aprender é como subir uma escada: um degrau de cada vez. Escolha o seu degrau.</p>
+        <ol class="passos">
+          <li><strong>Explorador</strong> Brinque de novo com os <a href="../ferramentas.html">joguinhos do site</a> e procure palavras novas no <a href="../glossario.html">glossário</a>.</li>
+          <li><strong>Pesquisador</strong> Leia um livro ou veja um vídeo da lista abaixo, sempre com um adulto por perto.</li>
+          <li><strong>Professor</strong> Explique o que aprendeu para um amigo, um primo ou os avós. Quem ensina aprende duas vezes!</li>
+        </ol>
+
+        <h2><span aria-hidden="true">📚</span> Livros, vídeos e sites</h2>
+        <p>Aqui tem ideias para continuar aprendendo. Alguns estão em inglês: peça ajuda para um adulto.</p>
+        <div data-recursos></div>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Cuidado</p>
+          <p>Livro, vídeo ou curso sério nunca pede as suas palavras. Também nunca pede para “conectar a carteira” para aprender. Se pedir, é golpe: chame um adulto de confiança.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🧠</span> Três superpoderes para a vida</h2>
+        <div class="grade-3">
+          <div class="cartao">
+            <h3><span aria-hidden="true">🔎</span> Curiosidade</h3>
+            <p>Pergunte “por quê?” sempre. Por que o dinheiro perde valor? Por que 21 milhões? Quem pergunta aprende.</p>
+          </div>
+          <div class="cartao">
+            <h3><span aria-hidden="true">🧐</span> Desconfiança saudável</h3>
+            <p>No Bitcoin, o lema é “não confie, verifique”. É como conferir o troco da cantina antes de sair.</p>
+          </div>
+          <div class="cartao">
+            <h3><span aria-hidden="true">🌱</span> Paciência</h3>
+            <p>Uma árvore cresce devagar. O bitcoin também é para guardar por muitos anos, até você crescer.</p>
+          </div>
+        </div>
+        <p>Esses superpoderes servem para tudo: para a escola, para a internet e para a vida.</p>
+
+        <div class="desafio-maiores">
+          <p class="caixa-titulo">Desafio dos maiores (12+)</p>
+          <p>Em 2008, uma pessoa (ou grupo) chamada Satoshi Nakamoto escreveu o texto que criou o Bitcoin. Ele tem só 9 páginas e se chama <em>whitepaper</em>.</p>
+          <p>Existe uma tradução em português no site bitcoin.org. Leia a introdução com um adulto. Que problema o Satoshi queria resolver?</p>
+        </div>
+
+        <div class="convite-adultos">
+          <h3><span aria-hidden="true">🎓</span> Tem 13 anos ou mais?</h3>
+          <p>Quando se sentir pronto(a), explore o site dos adultos. As missões são as mesmas, com mais detalhes.</p>
+          <p><a class="botao botao-secundario" href="../../index.html">Conhecer o site dos adultos <span aria-hidden="true">→</span></a></p>
+        </div>
+
+        <h2><span aria-hidden="true">💬</span> Conversas em família</h2>
+        <p>As melhores ideias aparecem numa boa conversa. Que tal levar estas perguntas para o jantar?</p>
+        <ul>
+          <li>Se você inventasse um dinheiro, quais seriam as regras?</li>
+          <li>O que é melhor: gastar agora ou guardar para depois? Por quê?</li>
+          <li>Quanto custava um sorvete quando os adultos da casa eram crianças?</li>
+          <li>Se alguém pedir um segredo seu, para quem você conta?</li>
+          <li>O que você quer aprender agora que terminou as missões?</li>
+        </ul>
+
+        <div class="para-fazer-junto">
+          <p class="caixa-titulo">Para fazer junto</p>
+          <p><strong>O pote das perguntas.</strong> Escrevam perguntas em papeizinhos e coloquem num pote. Em cada jantar, alguém sorteia uma e todo mundo responde.</p>
+          <p>Vale pergunta sobre dinheiro, sobre o Bitcoin ou sobre qualquer “por quê?”.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🧡</span> Uma palavra final</h2>
+        <p>Este presente nunca foi só sobre algumas moedinhas. Foi um convite para entender como o dinheiro funciona.</p>
+        <p>E para ter, um dia, um dinheiro que você mesmo guarda e que ninguém pode congelar ou imprimir mais.</p>
+        <p>Ficou com dúvida? Pergunte para seus pais ou para quem te deu o presente. Pessoalmente, com calma, como deve ser.</p>
+        <p>Boas aventuras, e bem-vindo ao clube de quem pergunta “por quê?”!</p>
+      </article>
+
+      <!-- Esta missão não tem quiz. CONCLUIR MISSÃO: já fica liberado -->
+      <div data-concluir="continue-estudando"></div>
+
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 22/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude): dados kids → recursos kids → ferramentas → motor -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/recursos-dados.js"></script>
+  <script src="../../js/ferramentas.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

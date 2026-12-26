@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Folha de financiamento · btc2myfamily</title>
+<style>
+:root {
+  --ink: #111;
+  --muted: #555;
+  --line: #8a8a8a;
+  --faint: #c9c9c9;
+  --accent: #e8860c;
+  --sans: system-ui, "DejaVu Sans", "Liberation Sans", "Segoe UI", Arial, sans-serif;
+  --serif: "DejaVu Serif", "Liberation Serif", Georgia, "Times New Roman", serif;
+  --mono: "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #e6e4df; color: var(--ink); font: 10pt/1.35 var(--sans); }
+.page {
+  width: 210mm; height: 297mm; margin: 8mm auto; padding: 12mm 12mm 10mm;
+  background: #fff; box-shadow: 0 1mm 4mm rgba(0,0,0,.18); overflow: hidden;
+  position: relative; display: flex; flex-direction: column;
+}
+.page.landscape { width: 297mm; height: 210mm; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: .01em; }
+p { margin: 0; }
+.kicker { font: 700 7.5pt/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.brand { font: 700 8pt/1 var(--sans); letter-spacing: .06em; color: var(--muted); }
+.brand b { color: var(--accent); }
+.footer { margin-top: auto; padding-top: 2mm; border-top: .3mm solid var(--faint);
+  display: flex; justify-content: space-between; font-size: 7pt; color: var(--muted); }
+.box { border: .35mm solid var(--line); border-radius: 1.2mm; }
+.warn { border: .8mm solid var(--ink); border-radius: 1.5mm; padding: 2.2mm 3mm; display: flex; gap: 3mm; align-items: center; }
+.warn .icon { font: 700 16pt/1 var(--sans); width: 9mm; height: 9mm; border: .7mm solid var(--ink);
+  border-radius: 50%; display: grid; place-items: center; flex: none; }
+.check { list-style: none; margin: 0; padding: 0; }
+.check li { position: relative; padding-left: 7mm; margin: 0 0 1.6mm; }
+.check li::before { content: ""; position: absolute; left: 0; top: .2mm; width: 3.6mm; height: 3.6mm;
+  border: .35mm solid var(--ink); border-radius: .6mm; }
+.line { display: inline-block; border-bottom: .3mm solid var(--ink); min-width: 40mm; height: 5mm; vertical-align: bottom; }
+.cells { display: flex; }
+.cell { width: 6mm; height: 7mm; border: .3mm solid var(--line); margin-left: -.3mm; display: grid; place-items: center;
+  font: 600 10pt/1 var(--mono); }
+.cell:first-child { margin-left: 0; }
+.cell.pre { color: #777; }
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: none; }
+  /* 0,4 mm a menos que a folha: evita uma página em branco extra por arredondamento. */
+  .page { margin: 0; box-shadow: none; break-after: page; height: 296.6mm; }
+  .page.landscape { height: 209.6mm; }
+  .page:last-child { break-after: auto; }
+  .no-print { display: none !important; }
+}
+@page { size: A4 landscape; margin: 0; }
+.page.landscape { padding: 10mm 10mm 8mm; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: .5mm solid var(--ink); padding-bottom: 2.5mm; }
+.head h1 { font-size: 19pt; }
+.head > p { font-size: 8.5pt; color: var(--muted); max-width: 120mm; text-align: right; }
+table.fund { width: 100%; border-collapse: collapse; margin-top: 3mm; table-layout: fixed; }
+table.fund th { font: 700 7pt/1.15 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+  text-align: left; padding: 0 1.5mm 1.2mm; border-bottom: .4mm solid var(--ink); }
+table.fund td { border-bottom: .3mm solid var(--line); padding: 2.6mm 1.5mm; vertical-align: middle; }
+table.fund td.n { font: 700 12pt/1 var(--serif); text-align: center; }
+table.fund .cells .cell { width: 4mm; height: 8mm; font-size: 9pt; font-weight: 400; }
+table.fund .cells .cell:nth-child(4n+1):not(:first-child) { margin-left: .5mm; }
+.ck { display: flex; justify-content: center; }
+.ck span { width: 5mm; height: 5mm; border: .4mm solid var(--ink); border-radius: .8mm; display: inline-block; }
+.amt { border-bottom: .3mm solid var(--ink); height: 6mm; }
+.bottom { display: grid; grid-template-columns: 1.05fr 1fr; gap: 6mm; margin-top: 3.5mm; font-size: 8.4pt; }
+.fields { display: grid; grid-template-columns: auto 1fr; gap: 2.4mm 2mm; align-items: end; }
+.fields .line { min-width: 0; width: 100%; }
+.txid .cells .cell { width: 3.55mm; height: 5.8mm; font-size: 7.5pt; }
+.txid .cells .cell:nth-child(8n+1):not(:first-child) { margin-left: .6mm; }
+.txid { display: grid; gap: 1mm; margin-top: 1.5mm; }
+.math { border: .35mm solid var(--line); border-radius: 1.2mm; padding: 2mm 3mm; }
+.math h2 { font-size: 10pt; margin-bottom: 1.2mm; }
+.math p + p { margin-top: 1mm; }
+.math .mono { font-size: 8pt; }
+.check li { margin-bottom: 1mm; }
+
+/* Quadro "Quantas carteiras?": só na tela; não sai na impressão (.no-print). */
+.qtd { width: 297mm; max-width: calc(100% - 16px); margin: 8mm auto 0; padding: 3mm 4mm; background: #fff;
+  border: .6mm solid var(--ink); border-radius: 2mm; box-shadow: 0 1mm 4mm rgba(0,0,0,.18); font: 11pt/1.45 var(--sans); }
+.qtd-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 2mm 4mm; }
+.qtd label { font-weight: 700; font-size: 13pt; }
+.qtd input { width: 22mm; font: 700 14pt/1.2 var(--sans); padding: 1mm 2mm; border: .5mm solid var(--ink); border-radius: 1.2mm; }
+.qtd input:focus-visible { outline: .8mm solid #8a4b00; outline-offset: .6mm; }
+.qtd-dica { margin-top: 1.5mm; font-size: 9.5pt; color: var(--muted); }
+.qtd code { font-family: var(--mono); font-size: .92em; background: #ebe8e2; padding: 0 1mm; border-radius: .8mm; white-space: nowrap; }
+.amt .ac { float: right; font: 700 6.5pt/6mm var(--sans); letter-spacing: .12em; color: #666; }
+</style>
+</head>
+<body>
+<div class="no-print qtd" id="qtd">
+  <p class="qtd-linha"><label for="qtd-n">Quantas carteiras?</label>
+  <input id="qtd-n" type="number" min="1" max="20" step="1" value="7" inputmode="numeric" aria-describedby="qtd-aviso qtd-dica">
+  <span id="qtd-aviso" role="status"></span></p>
+  <p id="qtd-dica" class="qtd-dica">De 1 a 20 (padrão: 11). As páginas abaixo se refazem na hora e este quadro não sai na
+  impressão. Também dá para abrir com <code>?n=11</code> no fim do endereço; a última escolha fica lembrada neste navegador. Até 7 carteiras cabe tudo em 1 página; acima disso a tabela continua em mais páginas.</p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var MAX = 20, PADRAO = 11, CHAVE = 'btc2myfamily-cerimonia-n';
+  function valido(v) { v = Number(v); return (v % 1 === 0 && v >= 1 && v <= MAX) ? v : 0; }
+  function inicial() {
+    var m = /[?&]n=([0-9]+)/.exec(location.search), v = m ? valido(m[1]) : 0;
+    if (!v) { try { v = valido(localStorage.getItem(CHAVE)); } catch (e) { v = 0; } }
+    return v || PADRAO;
+  }
+  function cada(raiz, sel, fn) { var l = raiz.querySelectorAll(sel); for (var i = 0; i < l.length; i++) fn(l[i]); }
+  function milhar(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  /* Troca os números de carteira: [data-wn] = total, [data-wi] = esta carteira,
+     [data-pl="singular|plural com {n}"] = frase que muda com o total. */
+  function preencher(raiz, n, i) {
+    cada(raiz, '[data-wn]', function (el) { el.textContent = n; });
+    if (i) cada(raiz, '[data-wi]', function (el) { el.textContent = i; });
+    cada(raiz, '[data-pl]', function (el) {
+      var p = el.getAttribute('data-pl').split('|');
+      el.textContent = (n === 1 ? p[0] : p[1]).replace('{n}', n);
+    });
+  }
+  function removerPaginas() { cada(document, 'article.page', function (el) { el.parentNode.removeChild(el); }); }
+  document.addEventListener('DOMContentLoaded', function () {
+    var campo = document.getElementById('qtd-n'), aviso = document.getElementById('qtd-aviso');
+    var gerar = PAGINA();
+    function aplicar(n, salvar) {
+      aviso.textContent = gerar(n);
+      if (salvar) { try { localStorage.setItem(CHAVE, String(n)); } catch (e) { /* sem armazenamento: tudo bem */ } }
+    }
+    var n = inicial();
+    campo.value = n;
+    aplicar(n, false);
+    campo.addEventListener('input', function () { var v = valido(campo.value); if (v) aplicar(v, true); });
+    campo.addEventListener('change', function () {
+      if (valido(campo.value)) return;
+      var v = Math.round(Number(campo.value)) || PADRAO;
+      campo.value = Math.min(MAX, Math.max(1, v));
+      aplicar(Number(campo.value), true);
+    });
+  });
+  function PAGINA() {
+    var molde = document.querySelector('article.page').cloneNode(true);
+    var linha = molde.querySelector('tbody tr').cloneNode(true);
+    /* Medido em A4 deitada: 7 linhas cabem com o quadro de baixo; 11 sem ele. */
+    var COM_QUADRO = 7, SEM_QUADRO = 11;
+    return function (n) {
+      removerPaginas();
+      /* Enche as primeiras páginas (sem o quadro); a última leva o resto + o quadro de baixo. */
+      var linhas = [], resto = n;
+      while (resto > COM_QUADRO) { var t = Math.min(SEM_QUADRO, resto); linhas.push(t); resto -= t; }
+      linhas.push(resto);
+      var P = linhas.length;
+      var vb = Math.ceil(10.5 + 68 + 31 * (n + 1));
+      var calc = { saidas: n + 1, vb: milhar(vb), f5: milhar(vb * 5), f20: milhar(vb * 20) };
+      var frag = document.createDocumentFragment(), num = 1;
+      for (var pg = 0; pg < P; pg++) {
+        var p = molde.cloneNode(true), corpo = p.querySelector('tbody');
+        preencher(p, n);
+        cada(p, '[data-calc]', function (el) { el.textContent = calc[el.getAttribute('data-calc')]; });
+        corpo.textContent = '';
+        for (var r = 0; r < linhas[pg]; r++) {
+          var tr = linha.cloneNode(true);
+          tr.querySelector('td.n').textContent = num++;
+          corpo.appendChild(tr);
+        }
+        if (!linhas[pg]) { var tb = p.querySelector('table.fund'); tb.parentNode.removeChild(tb); }
+        p.querySelector('[data-pag]').textContent = P > 1 ? ' · página ' + (pg + 1) + ' de ' + P : '';
+        p.setAttribute('aria-label', 'Folha de financiamento' + (P > 1 ? ', página ' + (pg + 1) + ' de ' + P : ''));
+        if (pg < P - 1) {
+          var q = p.querySelector('.bottom'); q.parentNode.removeChild(q);
+          p.querySelector('[data-rodape]').textContent = 'A/C: circule A (adulto) ou C (criança) · Continua na página ' + (pg + 2) + ' →';
+        }
+        frag.appendChild(p);
+      }
+      document.body.appendChild(frag);
+      return n + (n === 1 ? ' linha' : ' linhas') + ' = ' + P + (P === 1 ? ' página' : ' páginas') + ' A4 deitada' +
+        ' · lote: 1 entrada e ' + (n + 1) + ' saídas ≈ ' + calc.vb + ' vB.';
+    };
+  }
+})();
+</script>
+
+<article class="page landscape" aria-label="Folha de financiamento">
+  <header class="head">
+    <div><p class="kicker">Folha de financiamento · 22–23/12<span data-pag></span></p><h1><span data-pl="O endereço e a transação|Os {n} endereços e a transação em lote">Os 7 endereços e a transação em lote</span></h1></div>
+    <p>Esta folha só tem endereços (públicos): pode sair da sala da cerimônia e ir para o computador online.
+    Mesmo assim, guarde-a com cuidado: ela liga os endereços aos nomes.</p>
+  </header>
+  <table class="fund">
+    <colgroup><col style="width:9mm"><col style="width:34mm"><col style="width:177mm"><col style="width:25mm"><col style="width:16mm"><col style="width:16mm"></colgroup>
+    <thead><tr><th>Nº</th><th>Nome · A/C</th><th>Endereço m/84'/0'/0'/0/0 (42 caracteres, copiado do cartão)</th><th>Valor (sats)</th><th style="text-align:center">Conferido 2x</th><th style="text-align:center">Chegou (mempool)</th></tr></thead>
+    <tbody><tr>
+      <td class="n">1</td>
+      <td><div class="amt"><span class="ac" aria-hidden="true">A C</span></div></td>
+      <td><div class="cells"><span class="cell pre">b</span><span class="cell pre">c</span><span class="cell pre">1</span><span class="cell pre">q</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div></td>
+      <td><div class="amt"></div></td>
+      <td><div class="ck"><span></span></div></td>
+      <td><div class="ck"><span></span></div></td>
+    </tr><tr>
+      <td class="n">2</td>
+      <td><div class="amt"><span class="ac" aria-hidden="true">A C</span></div></td>
+      <td><div class="cells"><span class="cell pre">b</span><span class="cell pre">c</span><span class="cell pre">1</span><span class="cell pre">q</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div></td>
+      <td><div class="amt"></div></td>
+      <td><div class="ck"><span></span></div></td>
+      <td><div class="ck"><span></span></div></td>
+    </tr><tr>
+      <td class="n">3</td>
+      <td><div class="amt"><span class="ac" aria-hidden="true">A C</span></div></td>
+      <td><div class="cells"><span class="cell pre">b</span><span class="cell pre">c</span><span class="cell pre">1</span><span class="cell pre">q</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div></td>
+      <td><div class="amt"></div></td>
+      <td><div class="ck"><span></span></div></td>
+      <td><div class="ck"><span></span></div></td>
+    </tr><tr>
+      <td class="n">4</td>
+      <td><div class="amt"><span class="ac" aria-hidden="true">A C</span></div></td>
+      <td><div class="cells"><span class="cell pre">b</span><span class="cell pre">c</span><span class="cell pre">1</span><span class="cell pre">q</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div></td>
+      <td><div class="amt"></div></td>
+      <td><div class="ck"><span></span></div></td>
+      <td><div class="ck"><span></span></div></td>
+    </tr><tr>
+      <td class="n">5</td>
+      <td><div class="amt"><span class="ac" aria-hidden="true">A C</span></div></td>
+      <td><div class="cells"><span class="cell pre">b</span><span class="cell pre">c</span><span class="cell pre">1</span><span class="cell pre">q</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div></td>
+      <td><div class="amt"></div></td>
+      <td><div class="ck"><span></span></div></td>
+      <td><div class="ck"><span></span></div></td>
+    </tr><tr>
+      <td class="n">6</td>
+      <td><div class="amt"><span class="ac" aria-hidden="true">A C</span></div></td>
+      <td><div class="cells"><span class="cell pre">b</span><span class="cell pre">c</span><span class="cell pre">1</span><span class="cell pre">q</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div></td>
+      <td><div class="amt"></div></td>
+      <td><div class="ck"><span></span></div></td>
+      <td><div class="ck"><span></span></div></td>
+    </tr><tr>
+      <td class="n">7</td>
+      <td><div class="amt"><span class="ac" aria-hidden="true">A C</span></div></td>
+      <td><div class="cells"><span class="cell pre">b</span><span class="cell pre">c</span><span class="cell pre">1</span><span class="cell pre">q</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div></td>
+      <td><div class="amt"></div></td>
+      <td><div class="ck"><span></span></div></td>
+      <td><div class="ck"><span></span></div></td>
+    </tr></tbody>
+  </table>
+  <div class="bottom">
+    <div>
+      <div class="fields">
+        <span>Saque da corretora → sua carteira (valor, data):</span><span class="line"></span>
+        <span>Taxa escolhida (sat/vB, no mempool.space):</span><span class="line"></span>
+        <span>Total <span data-pl="do presente|dos {n} presentes">dos 7 presentes</span> (sats):</span><span class="line"></span>
+        <span>Taxa da transação (sats) · tamanho (vB):</span><span class="line"></span>
+        <span>Data e hora do envio · RBF ligado?</span><span class="line"></span>
+      </div>
+      <div class="txid"><span>txid (64 caracteres hex):</span><div class="cells"><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span></div><div class="cells"><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span><span class=cell></span></div></div>
+    </div>
+    <div class="math">
+      <h2>Conta rápida da taxa (SegWit nativo, bc1q)</h2>
+      <p class="mono">tamanho ≈ 10,5 + 68 × entradas + 31 × saídas (vB)</p>
+      <p>1 entrada e <span data-calc="saidas">8</span> saídas (<span data-pl="1 presente|{n} presentes">7 presentes</span> + o troco) ≈ <b><span data-calc="vb">327</span> vB</b>. A 5 sat/vB ≈ <span data-calc="f5">1.635</span> sats; a 20 sat/vB ≈ <span data-calc="f20">6.540</span> sats.</p>
+      <ul class="check" style="margin-top:2mm">
+        <li>Confira cada endereço caractere por caractere (no mínimo os 6 primeiros e os 6 últimos) antes de assinar.</li>
+        <li>Envie primeiro do saque para a SUA carteira e só depois faça UMA transação com <span data-pl="a saída do presente|as {n} saídas">as 7 saídas</span>.</li>
+        <li>Depois de confirmada, procure cada endereço no mempool.space e marque “Chegou”.</li>
+      </ul>
+    </div>
+  </div>
+  <footer class="footer"><span class="brand"><b>btc2</b>myfamily · financiamento das carteiras</span><span data-rodape>A/C: circule A (adulto) ou C (criança: o envelope vai para os pais) · Guia: docs/CERIMONIA.md, seção “Financiamento”</span></footer>
+</article>
+</body>
+</html>

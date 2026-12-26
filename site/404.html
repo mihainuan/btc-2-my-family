@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  PÁGINA NÃO ENCONTRADA (404.html)
+  Netlify, Cloudflare Pages e GitHub Pages mostram este arquivo para QUALQUER
+  endereço que não existe, em qualquer "profundidade" (ex.: /a/b/c). Por isso,
+  o script abaixo coloca um <base href="/"> quando o site está online: assim os
+  links relativos (estilo.css, index.html...) sempre apontam para a raiz do site.
+  - Abrindo o arquivo direto no computador (file://), nada muda.
+  - No GitHub Pages "de projeto" (usuario.github.io/nome-do-repo/), a raiz é
+    descoberta sozinha. Se o site estiver em outra subpasta, troque RAIZ_DO_SITE.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var RAIZ_DO_SITE = '/'; // mude só se o site morar numa subpasta, ex.: '/btc2myfamily/'
+      if (location.protocol === 'file:') return;
+      if (/\.github\.io$/.test(location.hostname)) {
+        var pasta = location.pathname.split('/')[1];
+        if (pasta && pasta.indexOf('.') === -1) RAIZ_DO_SITE = '/' + pasta + '/';
+      }
+      var base = document.createElement('base');
+      base.href = RAIZ_DO_SITE;
+      document.head.appendChild(base);
+    })();
+  </script>
+  <title>Página não encontrada · btc2myfamily</title>
+  <meta name="description" content="Essa página não existe (ou mudou de lugar).">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="" data-menu="nenhum">
+  <!-- aqui o "pular" usa um script porque o <base> mudaria o destino do #conteudo -->
+  <a class="pular" href="#conteudo" onclick="document.getElementById('conteudo').focus();return false;">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="conteiner conteiner-estreito pagina-404">
+      <span class="dado" aria-hidden="true">🎲</span>
+      <p class="sobretitulo">Erro 404</p>
+      <h1>Ih, tirou 1 no dado!</h1>
+      <p class="intro" style="margin-inline:auto">Essa página não existe ou mudou de lugar. Não se preocupe: o seu bitcoin não tem nada a ver com isso e continua exatamente onde estava.</p>
+      <div class="acoes centro">
+        <a class="botao" href="index.html">Voltar para o início</a>
+        <a class="botao botao-secundario" href="jornada.html">Ver as missões</a>
+        <a class="botao botao-secundario" href="glossario.html">Abrir o glossário</a>
+        <a class="botao botao-secundario" href="kids/index.html"><span aria-hidden="true">🧒</span> Versão kids</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<!--
+  MISSÃO 4 · "Como funciona por dentro" (missoes/como-funciona.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui:
+   - o "Resumo rápido" (lista logo abaixo do topo);
+   - o texto da missão, dentro de <article class="texto"> ... </article>,
+     incluindo a tabela dos halvings.
+  Ferramentas dentro do texto (feitas pelo js/ferramentas.js):
+   - <div data-ferramenta="hash"></div>         → brincar com hash;
+   - <div data-ferramenta="minerador" data-dificuldade="3"></div>
+     → mini-minerador (3 = quantos zeros ele começa pedindo);
+   - <div data-ferramenta="halving"></div>      → contagem para o próximo halving.
+  O topo, o índice, o quiz, o botão "Concluir missão" e os links
+  anterior/próxima são montados sozinhos pelo js/app.js (não mexa neles).
+  Blocos (avisos, passos, tabelas...): veja docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como funciona por dentro · btc2myfamily</title>
+  <meta name="description" content="Blocos, hashes, mineradores, nós e o halving, explicados sem matemática chata (e com um mini-minerador para você brincar).">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="como-funciona">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>A blockchain é um caderno de contas público, copiado e conferido por milhares de computadores.</li>
+          <li>Mineradores disputam uma loteria paga com energia para escrever a próxima página, a cada 10 minutos em média.</li>
+          <li>Os nós conferem todas as regras: trapacear custaria uma fortuna e, mesmo assim, seria rejeitado.</li>
+          <li>Mais ou menos a cada 4 anos, o halving corta pela metade a criação de bitcoins novos, até o limite de 21 milhões.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>O Bitcoin não tem sede, presidente nem um servidor central que alguém possa desligar. Mesmo assim, desde 2009 ele funciona dia e noite, sem feriado, registrando quem pagou quem. E as regras valem igual para todo mundo, do maior minerador do planeta a você.</p>
+        <p>Como isso é possível? Com três ideias espertas trabalhando juntas: um caderno que todo mundo confere, uma “impressão digital” matemática e uma loteria paga com energia. Bora abrir o capô.</p>
+
+        <h2 id="um-caderno-de-contas-que-todo-mundo-confere"><span aria-hidden="true">📒</span> Um caderno de contas que todo mundo confere</h2>
+        <p>Imagine um caderno onde a família anota tudo: “a tia pagou R$ 50 ao sobrinho”, “o avô emprestou R$ 200 à neta”. Agora imagine que <strong>cada pessoa da família tem uma cópia idêntica</strong> desse caderno. Quando alguém escreve uma linha nova, todo mundo confere se ela faz sentido e copia.</p>
+        <p>Se alguém tentar apagar uma dívida só na própria cópia, não adianta nada: as outras cópias mostram a verdade, e a versão adulterada é ignorada.</p>
+        <p>Essa é a ideia da <strong>blockchain</strong>: um livro-caixa público com todas as transações de bitcoin desde 2009. Ele não mora num computador só, e sim em milhares, espalhados pelo mundo, que guardam cópias completas e conferem cada linha nova.</p>
+        <p>Detalhe importante: o caderno mostra <strong>endereços e valores, não nomes</strong>. É como um extrato em que, no lugar de “Maria”, aparece um código. Mas tudo é público e fica lá para sempre, por isso a privacidade merece cuidado (você vai ver como na missão <a href="enviar-e-receber.html">Enviar e receber sem medo</a>).</p>
+
+        <h2 id="hash-a-impressao-digital-dos-dados"><span aria-hidden="true">🔍</span> Hash: a impressão digital dos dados</h2>
+        <p>Para esse caderno ser à prova de rasura, o Bitcoin usa uma ferramenta matemática chamada <strong>hash</strong> (a função usada se chama SHA-256). Ela pega qualquer coisa, de uma palavra a um livro inteiro, e devolve uma sequência de 64 caracteres, sempre do mesmo tamanho.</p>
+        <p>Pense num liquidificador: banana, leite e aveia viram vitamina num instante, mas ninguém consegue “desbater” a vitamina e devolver a banana inteira. O hash funciona parecido e tem quatro superpoderes:</p>
+        <ul>
+          <li><strong>Sempre igual:</strong> a mesma entrada gera sempre o mesmo hash.</li>
+          <li><strong>Efeito avalanche:</strong> mudou uma vírgula, o hash muda por completo.</li>
+          <li><strong>Mão única:</strong> não existe conta de trás para frente que revele o que entrou.</li>
+          <li><strong>Impressão digital:</strong> achar dois conteúdos diferentes com o mesmo hash é, na prática, impossível.</li>
+        </ul>
+        <p>Teste você mesmo: digite seu nome, veja o hash e depois troque uma única letra.</p>
+        <div data-ferramenta="hash"></div>
+
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Pode brincar, mas sem segredos</p>
+          <p>Não digite nada secreto aqui. E as suas 12 palavras não se digitam em site nenhum, nunca, nem neste.</p>
+        </div>
+
+        <h2 id="blocos-encadeados"><span aria-hidden="true">🧱</span> Blocos encadeados: mexeu em um, quebrou todos</h2>
+        <p>As transações não entram no caderno uma por uma. Elas são agrupadas em <strong>blocos</strong>, como páginas. Sai uma página nova a cada 10 minutos, em média.</p>
+        <p>O pulo do gato: <strong>cada bloco carrega o hash do bloco anterior</strong>. É como se cada página começasse com a impressão digital da página de trás. Daí o nome <em>blockchain</em>, “corrente de blocos”.</p>
+        <p>Agora imagine um trapaceiro que quer mudar uma transação antiga, lá no bloco 500. Ao mexer nele, o hash do bloco 500 muda. Só que o bloco 501 guardava o hash antigo, então não encaixa mais. Nem o 502, nem o 503... <strong>Mexeu em um bloco, quebrou todos os que vieram depois</strong>, e qualquer computador da rede percebe na hora.</p>
+
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">O primeiro bloco de todos</p>
+          <p>O bloco número zero, chamado de “bloco gênese”, nasceu em 3 de janeiro de 2009. Dentro dele, Satoshi Nakamoto deixou a manchete do jornal britânico <em>The Times</em> daquele dia: <span lang="en">“Chancellor on brink of second bailout for banks”</span> (algo como “ministro das Finanças à beira de um segundo resgate aos bancos”).</p>
+        </div>
+
+        <h2 id="mineracao-uma-loteria-paga-com-energia"><span aria-hidden="true">⛏️</span> Mineração: uma loteria paga com energia</h2>
+        <p>Se o Bitcoin não tem dono, quem escreve a próxima página? Os <strong>mineradores</strong>: computadores que competem pelo direito de montar o próximo bloco.</p>
+        <p>Funciona assim: o minerador junta transações que estão esperando, monta um bloco candidato e precisa achar um número (chamado <em>nonce</em>) que, junto com o bloco, gere um hash começando com vários zeros. Não existe atalho: o jeito é chutar um número, calcular o hash, ver se deu e chutar de novo. Trilhões de vezes por segundo, numa única máquina moderna.</p>
+        <p>É uma loteria em que <strong>cada tentativa é um bilhete, e cada bilhete custa eletricidade</strong>. Quem acerta primeiro anuncia o bloco e leva o prêmio: bitcoins novos (hoje, 3,125 BTC por bloco) mais as taxas das transações que colocou ali. Esse sistema se chama <strong>prova de trabalho</strong>: o hash cheio de zeros prova que muito trabalho foi feito.</p>
+        <p>E o melhor: <strong>é difícil achar, mas facílimo conferir</strong>. Achar o número certo exige uma quantidade astronômica de tentativas; conferir que ele está certo leva uma fração de segundo, em qualquer computador. É como cadeado de segredo: descobrir a combinação dá um trabalhão, mas ver que abriu é instantâneo.</p>
+        <p>Experimente minerar! Comece com 3 zeros e depois tente 4 ou 5. Repare como cada zero a mais faz a busca demorar muito mais.</p>
+        <div data-ferramenta="minerador" data-dificuldade="3"></div>
+        <p>Os mineradores de verdade usam máquinas especializadas, que só sabem fazer isso, e o desafio deles é bem mais difícil: hoje, os hashes dos blocos começam com uns 19 ou 20 zeros.</p>
+
+        <h2 id="dificuldade-o-termostato-dos-10-minutos"><span aria-hidden="true">⏱️</span> Dificuldade: o termostato dos 10 minutos</h2>
+        <p>E se entrar muito mais minerador na disputa? Os blocos sairiam cada vez mais rápido, e bitcoins novos seriam criados antes da hora. Para isso não acontecer, o Bitcoin tem um termostato automático.</p>
+        <p>A cada <strong>2.016 blocos</strong> (umas duas semanas), todos os computadores da rede olham quanto tempo os últimos blocos levaram. Saíram rápido demais? A dificuldade sobe. Devagar demais? Ela desce. Resultado: <strong>um bloco a cada 10 minutos, em média</strong>, tenha a rede mil máquinas ou milhões.</p>
+        <p>Ninguém aperta esse botão. A regra está no código que todo mundo roda.</p>
+        <p>Ah, e os 10 minutos são uma média: às vezes saem dois blocos em poucos minutos, às vezes o próximo demora meia hora ou mais. É estatística, igual esperar ônibus.</p>
+
+        <h2 id="nos-nao-confie-verifique"><span aria-hidden="true">✅</span> Nós: não confie, verifique</h2>
+        <p>Minerar dá poder para <strong>propor</strong> blocos, não para mudar as regras. Quem garante as regras são os <strong>nós</strong> (<em lang="en">nodes</em>): computadores que rodam um programa do Bitcoin, guardam a própria cópia da blockchain e conferem tudo, bloco por bloco:</p>
+        <ul>
+          <li>A assinatura de cada transação é válida? Ou seja: quem gastou tinha mesmo a chave?</li>
+          <li>Alguém está tentando gastar a mesma moeda duas vezes?</li>
+          <li>O minerador pegou só o prêmio permitido, nem um satoshi a mais?</li>
+          <li>A prova de trabalho (aqueles zeros) confere?</li>
+        </ul>
+        <p>Se um bloco quebra qualquer regra, os nós simplesmente o rejeitam, e o minerador gastou energia à toa. É por isso que nem os mineradores conseguem, por exemplo, criar mais bitcoins do que o previsto.</p>
+        <p>Qualquer pessoa pode rodar um nó, até num computador modesto: só precisa de espaço em disco, porque a blockchain inteira já passa de meio terabyte. Com um nó, você não precisa confiar em ninguém para saber se um pagamento é real. Daí o lema da comunidade: <strong>não confie, verifique</strong>.</p>
+
+        <h2 id="por-que-ninguem-consegue-trapacear"><span aria-hidden="true">🛡️</span> Por que ninguém consegue trapacear</h2>
+        <p>Dinheiro digital tem um problema clássico: arquivo digital se copia. O que impede alguém de pagar o padeiro e o açougueiro com a mesma moeda? Esse truque se chama <strong>gasto duplo</strong>.</p>
+        <p>A blockchain resolve isso com ordem e testemunhas: de duas transações que tentam gastar a mesma moeda, só uma pode entrar. A que entrar num bloco primeiro vale, e a outra passa a ser inválida para todos os nós.</p>
+        <p>“E se um trapaceiro refizer o caderno?” Para apagar um pagamento já registrado, ele teria que refazer aquele bloco e todos os que vieram depois, e ainda ultrapassar o resto da rede, que continua minerando. Na prática, precisaria de mais poder de mineração do que todos os outros mineradores do mundo juntos. É o famoso <strong>ataque de 51%</strong>.</p>
+        <p>E mesmo quem tivesse esse poder todo:</p>
+        <ul>
+          <li>teria gastado uma fortuna em máquinas e energia;</li>
+          <li><strong>não</strong> conseguiria roubar bitcoins de ninguém, porque não tem as chaves de ninguém;</li>
+          <li><strong>não</strong> conseguiria criar bitcoins do nada, porque os nós rejeitariam;</li>
+          <li>no máximo, desfaria pagamentos recentes feitos por ele mesmo ou atrasaria transações dos outros, e ainda derrubaria a confiança na rede (e o valor das próprias máquinas).</li>
+        </ul>
+        <p>Por isso, cada bloco minerado depois de uma transação conta como uma <strong>confirmação</strong>. Quanto mais confirmações, mais impossível desfazer. Para valores altos, o costume é esperar 6 (cerca de 1 hora).</p>
+
+        <h2 id="halving-o-corte-com-data-marcada"><span aria-hidden="true">✂️</span> Halving: o corte com data marcada</h2>
+        <p>Bitcoins novos só nascem de um jeito: como prêmio para quem minera um bloco. E esse prêmio cai pela metade a cada <strong>210 mil blocos</strong> (uns 4 anos). É o <strong>halving</strong> (“cortar pela metade”, em inglês).</p>
+        <div class="tabela">
+          <table>
+            <caption>O prêmio por bloco em cada halving</caption>
+            <thead>
+              <tr><th scope="col">Ano</th><th scope="col">Bloco</th><th scope="col">Prêmio por bloco</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2009</td><td>0</td><td>50 BTC</td></tr>
+              <tr><td>2012</td><td>210.000</td><td>25 BTC</td></tr>
+              <tr><td>2016</td><td>420.000</td><td>12,5 BTC</td></tr>
+              <tr><td>2020</td><td>630.000</td><td>6,25 BTC</td></tr>
+              <tr><td>2024</td><td>840.000</td><td>3,125 BTC</td></tr>
+              <tr><td>por volta de 2028</td><td>1.050.000</td><td>1,5625 BTC</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Somando todos os prêmios, a conta fecha em pouco menos de <strong>21 milhões de bitcoins</strong>. Mais de 20 milhões (mais de 95%) já foram criados, e os últimos pedacinhos devem sair por volta de 2140. Ninguém muda esse cronograma sozinho: ele faz parte das regras que cada nó confere.</p>
+        <p>Compare com o real, que não tem limite de quantidade: a oferta de dinheiro depende de decisões do Banco Central e do crédito dos bancos. A missão <a href="dinheiro.html">Por que o dinheiro derrete</a> conta essa história.</p>
+        <div data-ferramenta="halving"></div>
+
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">Halving não é promessa de preço</p>
+          <p>Você vai ouvir que “depois do halving o preço sobe”. Cuidado: o halving reduz a criação de moedas novas, mas o preço depende de muitas outras coisas. O bitcoin já caiu mais de 70% várias vezes na história (e depois se recuperou), mas o passado não garante o futuro.</p>
+        </div>
+
+        <p>E quando o prêmio ficar minúsculo? A renda dos mineradores vai depender cada vez mais das taxas das transações. Se isso vai bastar para manter a rede segura daqui a muitas décadas é uma discussão séria, e ainda em aberto, entre especialistas.</p>
+
+        <h2 id="e-a-energia-vamos-falar-serio"><span aria-hidden="true">🔌</span> E a energia? Vamos falar sério</h2>
+        <p>Sim: a mineração consome muita eletricidade, um total comparável ao de alguns países inteiros. Isso não é um defeito escondido; é o próprio mecanismo de segurança. A energia gasta é o que torna caríssimo reescrever a história: para trapacear, alguém teria que gastar ainda mais energia do que a rede inteira.</p>
+        <p>Agora, os outros lados da história:</p>
+        <ul>
+          <li>Minerador vive de margem apertada, então caça a energia mais barata do planeta, muitas vezes energia que seria desperdiçada: sobra de hidrelétrica na época das chuvas, gás que seria queimado à toa em poços de petróleo, usinas solares e eólicas longe de quem consome.</li>
+          <li>Como as máquinas ligam e desligam rapidinho, em alguns lugares a mineração já ajuda a equilibrar a rede elétrica, desligando quando a cidade mais precisa de energia.</li>
+          <li>Vários estudos apontam uma fatia crescente de energia renovável na mineração, mas os números variam bastante e são discutidos.</li>
+          <li>Ao mesmo tempo, a crítica é legítima: onde a energia vem de carvão ou gás, o impacto ambiental é real, e há comunidades que reclamam do barulho e da pressão sobre a rede elétrica.</li>
+        </ul>
+        <p>Desconfie de quem diz que o Bitcoin vai “destruir o planeta” e de quem jura que ele é “100% verde”. A verdade está nos detalhes, e agora você sabe o suficiente para entrar nessa conversa.</p>
+
+        <h2 id="resumo-da-missao"><span aria-hidden="true">📝</span> Resumo da missão</h2>
+        <ul>
+          <li><strong>Blockchain:</strong> um caderno de contas público, com milhares de cópias conferidas o tempo todo.</li>
+          <li><strong>Hash:</strong> a impressão digital dos dados. Mudou uma vírgula, mudou tudo.</li>
+          <li><strong>Blocos encadeados:</strong> cada bloco guarda o hash do anterior; mexer no passado quebra a corrente.</li>
+          <li><strong>Mineração:</strong> uma loteria paga com energia; difícil de ganhar, fácil de conferir.</li>
+          <li><strong>Dificuldade:</strong> se ajusta sozinha a cada 2.016 blocos para manter a média de 10 minutos.</li>
+          <li><strong>Nós:</strong> conferem todas as regras. Não confie, verifique.</li>
+          <li><strong>Halving:</strong> mais ou menos a cada 4 anos, o prêmio cai pela metade, até o limite de 21 milhões.</li>
+        </ul>
+        <p>Quer ir mais fundo? O documento original do Bitcoin, o <em>whitepaper</em> que Satoshi Nakamoto publicou em 2008, tem só 9 páginas e existe <a href="https://bitcoin.org/files/bitcoin-paper/bitcoin_pt_br.pdf" rel="noopener">em português</a>. Depois desta missão, muita coisa ali vai fazer sentido.</p>
+      </article>
+
+      <!-- QUIZ da missão (perguntas em js/quizzes.js) -->
+      <div class="secao-quiz">
+        <div data-quiz="como-funciona"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: destrava depois de passar no quiz -->
+      <div data-concluir="como-funciona"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

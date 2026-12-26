@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  MEU PROGRESSO DA VERSÃO KIDS (kids/progresso.html)
+  O painel inteiro é montado pelo js/app.js (bloco data-painel). O progresso
+  kids fica guardado neste aparelho com a chave "b2m-kids-progresso-v1",
+  separado do progresso dos adultos. Esta página não precisa de arquivo de quiz.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu progresso · btc2myfamily kids</title>
+  <meta name="description" content="Seu nível, seu XP e as suas conquistas na versão kids do btc2myfamily. Fica guardado só neste aparelho.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner conteiner-estreito" data-ouvir>
+        <p class="sobretitulo">Só seu</p>
+        <h1>Meu progresso</h1>
+        <p class="intro">Seu nível, seu XP e as suas conquistas. Fica guardado só neste aparelho: sem login e sem ninguém espiando.</p>
+      </div>
+    </header>
+    <div class="conteiner conteiner-estreito" style="padding-block:2rem 4rem">
+      <div data-painel></div>
+      <noscript><p class="caixa-aviso">Para ver o seu progresso, o JavaScript do navegador precisa estar ligado.</p></noscript>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS: dados kids (js/) → ferramentas e motor compartilhados (../js/) -->
+  <script src="js/dados.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

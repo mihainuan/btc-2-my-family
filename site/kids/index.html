@@ -1,0 +1,148 @@
+<!doctype html>
+<!--
+  PÁGINA INICIAL DA VERSÃO KIDS (kids/index.html)
+  O que dá para editar aqui: os textos entre as tags. As missões e as 3 regras
+  de ouro vêm de kids/js/dados.js. O mascote aparece onde houver data-bitinho.
+  Guia: docs/COMO-USAR-KIDS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>btc2myfamily kids · Você ganhou bitcoin!</title>
+  <meta name="description" content="Você ganhou bitcoin! Missões curtas, quizzes e joguinhos para crianças e adolescentes de 6 a 14 anos aprenderem o que é Bitcoin e como ele fica guardado com segurança.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Você ganhou bitcoin! Versão kids">
+  <meta property="og:description" content="Missões curtas, quizzes e joguinhos para aprender Bitcoin em família.">
+  <meta property="og:image" content="https://btc2myfamily.io/img/og.png">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ===== HERÓI ===== -->
+    <section class="heroi heroi-kids" aria-labelledby="titulo-heroi">
+      <div class="conteiner heroi-grade">
+        <div data-ouvir="o começo da página">
+          <p class="selo selo-branco"><span aria-hidden="true">🎄</span> Presente de Natal 2026</p>
+          <h1 id="titulo-heroi" style="margin-top:1.25rem">Você ganhou <span class="rabisco">bitcoin</span>!</h1>
+          <p class="intro">Um presente diferente: um pedacinho do dinheiro da internet. Aqui você descobre, brincando, o que é o Bitcoin e como ele fica guardado em segurança.</p>
+          <div class="acoes">
+            <a class="botao botao-grande" href="missoes/seu-presente.html">Começar a missão 1 <span aria-hidden="true">→</span></a>
+            <a class="botao botao-secundario botao-grande" href="presente.html"><span aria-hidden="true">✉️</span> Abriu o presente?</a>
+          </div>
+          <p class="nota-seguranca"><span aria-hidden="true">🛡️</span> Este site nunca vai pedir suas 12 palavras. Se alguém pedir, chame um adulto.</p>
+        </div>
+        <!-- o mascote Bitinho (desenhado pelo js/app.js) -->
+        <div class="heroi-bitinho" data-bitinho></div>
+      </div>
+    </section>
+
+    <!-- ===== O BITINHO SE APRESENTA ===== -->
+    <section class="secao" aria-labelledby="titulo-oi" style="padding-bottom:1rem">
+      <div class="conteiner conteiner-estreito">
+        <h2 id="titulo-oi" class="sr-only">Oi, eu sou o Bitinho</h2>
+        <div data-bitinho>
+          <p><strong>Oi! Eu sou o Bitinho.</strong> Sou uma moedinha de bitcoin e vou te acompanhar nas missões.</p>
+          <p>O seu bitcoin está guardado num cofre especial. <strong>O cofre é seu, mas o envelope com o segredo fica guardado com seus pais ou responsáveis</strong> até você crescer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMO USAR, POR IDADE ===== -->
+    <section class="secao" aria-labelledby="titulo-idades" style="padding-top:1.5rem">
+      <div class="conteiner">
+        <div class="secao-cabeca" data-ouvir>
+          <p class="sobretitulo">Para todas as idades</p>
+          <h2 id="titulo-idades">Como usar este site</h2>
+          <p>Cada um no seu ritmo. Veja o jeito que combina com você.</p>
+        </div>
+        <ul class="idades">
+          <li class="cartao idade">
+            <span class="cartao-icone" aria-hidden="true">🧸</span>
+            <span class="idade-faixa">6 e 7 anos</span>
+            <h3>Tem 6 ou 7 anos?</h3>
+            <p>Peça para um adulto ler junto ou aperte <strong>🔊 Ouvir</strong>: o site lê em voz alta para você.</p>
+            <p class="campo-dica">Se o botão Ouvir não aparecer, o aparelho não tem voz em português. Aí é só ler junto com alguém.</p>
+          </li>
+          <li class="cartao idade">
+            <span class="cartao-icone" aria-hidden="true">📖</span>
+            <span class="idade-faixa">8 a 11 anos</span>
+            <h3>Já lê sozinho?</h3>
+            <p>Faça uma missão por vez. Cada uma leva uns 7 minutos e tem um quiz no final que vale XP.</p>
+          </li>
+          <li class="cartao idade">
+            <span class="cartao-icone" aria-hidden="true">🚀</span>
+            <span class="idade-faixa">12 anos ou mais</span>
+            <h3>Quer ir mais fundo?</h3>
+            <p>Procure as caixas <strong>Desafio dos maiores (12+)</strong>: cada missão tem uma ideia a mais só para você.</p>
+          </li>
+          <li class="cartao idade cartao-link">
+            <span class="cartao-icone" aria-hidden="true">🎓</span>
+            <span class="idade-faixa">13 e 14 anos</span>
+            <h3><a class="esticado" href="../index.html">Tem 13 ou mais? Experimente o site completo</a></h3>
+            <p>Quando se sentir pronto(a), o site dos adultos tem as mesmas missões, com mais detalhes.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== AS 3 REGRAS DE OURO (o texto vem de kids/js/dados.js) ===== -->
+    <section class="secao secao-tingida" id="regras" aria-labelledby="titulo-regras">
+      <div class="conteiner" data-ouvir="as 3 regras de ouro">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Antes de tudo</p>
+          <h2 id="titulo-regras">As 3 regras de ouro</h2>
+          <p>Se você lembrar de uma coisa só deste site, que sejam estas três.</p>
+        </div>
+        <ol data-regras-de-ouro></ol>
+        <p style="margin-top:2rem">Quer entender o porquê de cada uma? <a href="missoes/seu-presente.html">A missão 1 explica em uns 6 minutos.</a></p>
+      </div>
+    </section>
+
+    <!-- ===== AS MISSÕES (a grade é montada pelo js/app.js) ===== -->
+    <section class="secao" id="missoes" aria-labelledby="titulo-missoes">
+      <div class="conteiner">
+        <div class="secao-cabeca">
+          <p class="sobretitulo"><span data-total="missoes">10</span> missões curtas</p>
+          <h2 id="titulo-missoes">Suas missões</h2>
+          <p>Do “o que é dinheiro?” até “um dia o cofre vai ser só meu”. Cada missão vale XP, e quase todas têm um quiz no final.</p>
+        </div>
+        <div data-missoes></div>
+        <div class="acoes"><a class="botao botao-secundario" href="jornada.html">Ver o mapa das missões <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ===== CHAMADA FINAL ===== -->
+    <section class="secao" aria-labelledby="titulo-final" style="padding-top:0">
+      <div class="conteiner">
+        <div class="chamada-final">
+          <span class="grande-emoji" aria-hidden="true">🎁</span>
+          <h2 id="titulo-final">Bora começar a aventura?</h2>
+          <p>A primeira missão é a mais importante de todas. Depois, siga no seu ritmo. Os adultos têm uma página só para eles.</p>
+          <div class="acoes centro">
+            <a class="botao botao-grande" href="missoes/seu-presente.html">Começar agora <span aria-hidden="true">→</span></a>
+            <a class="botao botao-secundario botao-grande" href="pais.html"><span aria-hidden="true">👨‍👩‍👧</span> Para os pais</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS: dados kids (js/) → ferramentas e motor compartilhados (../js/) -->
+  <script src="js/dados.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

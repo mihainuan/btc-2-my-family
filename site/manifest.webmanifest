@@ -1,0 +1,16 @@
+{
+  "name": "btc2myfamily",
+  "short_name": "btc2myfamily",
+  "description": "Você ganhou bitcoin de presente! Missões curtas, quizzes e ferramentas para a família aprender com calma.",
+  "lang": "pt-BR",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf3",
+  "theme_color": "#f7931a",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

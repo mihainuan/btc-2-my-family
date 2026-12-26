@@ -1,0 +1,163 @@
+<!doctype html>
+<!--
+  MISSÃO 8: INDEPENDÊNCIA (missoes/independencia.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui: o "Resumo rápido" e o texto dentro de
+  <article class="texto"> (o passo a passo fica na lista <ol class="passos">).
+  O topo, o índice, o quiz, o botão "Concluir missão" e os links
+  anterior/próxima são montados pelo js/app.js. As perguntas do quiz
+  ficam em js/quizzes.js. Blocos: veja docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+  ATENÇÃO: nunca crie nesta página um campo que aceite as 12 palavras.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sua independência começa aqui · btc2myfamily</title>
+  <meta name="description" content="O passo mais importante: criar a sua própria carteira, fazer backup e assumir o controle de verdade.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="independencia">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js (não precisa escrever nada aqui) -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Quem criou a carteira do presente viu as palavras; ela só fica 100% sua quando você muda os sats para uma carteira criada por você.</li>
+          <li>O caminho: instalar um app confiável, criar uma carteira nova, conferir o backup e mandar tudo para ela.</li>
+          <li>O cartão-cofre é digitado uma única vez, dentro do app de carteira, no seu aparelho: é a única exceção à regra de ouro. Nunca em site ou mensagem.</li>
+          <li>Depois: backup em papel bem guardado, teste de restauração, plano de herança e paciência de longo prazo.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> do texto -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>Você chegou à missão mais importante da jornada. Até aqui, você aprendeu o que é dinheiro, como o Bitcoin funciona, o que são chaves e como não cair em golpe. Agora é hora de transformar o presente em algo <strong>completamente seu</strong>.</p>
+        <p>O combinado é fazer isto <strong>pessoalmente, junto com <span data-nome-presenteador>Nuan</span></strong>, nas primeiras semanas de janeiro. Não precisa ter pressa no dia: faça com calma, seguindo o passo a passo. Só não deixe para muito depois, porque enquanto você não fizer, o presente ainda é “meio” compartilhado.</p>
+
+        <h2 id="por-que-mudar-de-carteira"><span aria-hidden="true">🔑</span> Por que mudar de carteira?</h2>
+        <p>A carteira do presente foi criada com muito cuidado: num notebook antigo que nunca toca a internet, com a sorte de umas 40 rolagens de um dado de 20 faces e conferida com um segundo programa independente. As palavras foram escritas à mão, sem impressora e sem fotos.</p>
+        <p>Mesmo assim, tem um detalhe impossível de evitar: <strong><span data-nome-presenteador>Nuan</span> viu as suas palavras</strong> enquanto criava a carteira. Não é desconfiança de ninguém. É só matemática: quem conhece as palavras controla o dinheiro.</p>
+        <p>Enquanto os sats estiverem na carteira do presente, existem duas pessoas no mundo que conhecem as palavras. Quando você cria uma carteira nova e manda tudo para ela, passa a existir <strong>só uma: você</strong>. É aí que o presente vira, de verdade, independência.</p>
+
+        <h2 id="o-que-voce-vai-precisar"><span aria-hidden="true">🧰</span> O que você vai precisar</h2>
+        <ul>
+          <li>Um <strong>celular ou computador</strong> seu, atualizado e sem programas estranhos.</li>
+          <li>Um <strong>aplicativo de carteira</strong> conhecido, de código aberto, baixado da loja oficial ou do site oficial.</li>
+          <li><strong>Papel e caneta</strong> (de preferência caneta esferográfica, que não borra com água).</li>
+          <li>O seu <strong>cartão-cofre</strong>, ainda lacrado ou bem guardado.</li>
+          <li>Uns <strong>30 minutos de calma</strong>, sem pressa e sem plateia: nada de videochamada aberta, câmera apontada para a mesa ou alguém olhando por cima do ombro.</li>
+          <li>De preferência, <strong><span data-nome-presenteador>Nuan</span> do seu lado</strong> para ajudar com os botões. Na hora em que as suas palavras <strong>novas</strong> aparecerem na tela, quem está ajudando vira o rosto: essas, só você pode ver.</li>
+        </ul>
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">A única exceção à regra de ouro</p>
+          <p>A primeira regra de ouro diz: nunca digite as suas 12 palavras em lugar nenhum. Esta missão é a <strong>única exceção</strong>, e por um motivo: para tirar os sats da carteira do presente, as palavras do cartão-cofre precisam ser digitadas <strong>uma única vez</strong>, dentro de um app de carteira confiável, no seu próprio aparelho. Logo depois, os sats vão para palavras novas e aquele cartão deixa de guardar dinheiro. Em site, mensagem, ligação ou formulário, continua valendo o “nunca”.</p>
+        </div>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Cada app é de um jeito</p>
+          <p>Os nomes dos botões mudam de um aplicativo para outro (“Adicionar carteira”, “Importar”, “Restaurar”, “Enviar tudo”, “Máximo”…). O caminho, porém, é sempre o mesmo. Se travar em algum ponto, pare e peça ajuda <strong>pessoalmente</strong>.</p>
+        </div>
+
+        <h2 id="passo-a-passo"><span aria-hidden="true">🗺️</span> Passo a passo</h2>
+        <ol class="passos">
+          <li><strong>Instale uma carteira confiável</strong> Exemplos conhecidos (não é recomendação nem patrocínio): no celular, <strong>BlueWallet</strong> ou o app da <strong>Blockstream</strong> (antigo “Blockstream Green”); no computador, <strong>Sparrow Wallet</strong>. Baixe pela loja oficial (Google Play ou App Store) ou pelo site oficial do projeto, confira o nome exato e o desenvolvedor e desconfie de anúncios e de versões com nome parecido. Carteiras só de Lightning, como a Phoenix, não servem para este passo: elas não abrem as 12 palavras do cartão.</li>
+          <li><strong>Crie uma carteira NOVA e anote as palavras novas</strong> No app, escolha <strong>Criar carteira</strong> (não “importar”) e, se ele perguntar, prefira a carteira simples, de uma chave só (às vezes chamada de “Singlesig” ou “HD SegWit”). Dê a ela um nome fácil, como <strong>“Minha”</strong>. O app vai mostrar 12 (ou 24) palavras <strong>novas</strong>. Escreva todas, na ordem, no papel, com letra caprichada. Nada de foto, print, bloco de notas ou nuvem. Essas palavras são o seu novo cofre, e só você as vê.</li>
+          <li><strong>Confira o backup</strong> O app vai pedir para você confirmar algumas palavras. Melhor ainda: faça um <strong>teste de restauração</strong> agora, enquanto a carteira está vazia. Anote o começo e o fim do primeiro endereço de recebimento, apague a carteira do app, restaure usando o seu papel e veja se o mesmo endereço aparece. Se apareceu, o seu backup funciona.</li>
+          <li><strong>Abra a carteira do presente dentro do app</strong> No mesmo app, escolha <strong>Adicionar carteira → Importar/Restaurar</strong> e dê a ela outro nome, como <strong>“Presente”</strong>. Digite as 12 palavras do cartão-cofre, na ordem, em inglês e <strong>em letras minúsculas</strong> (no cartão elas estão em MAIÚSCULAS só para facilitar a leitura). O app costuma sugerir a palavra depois das primeiras letras: confira se a sugestão é exatamente a palavra do cartão. Este é o <strong>único</strong> lugar legítimo para digitá-las: dentro do app de carteira, no seu aparelho.
+            <p>Se o app perguntar o tipo de carteira, escolha <strong>Native SegWit (bc1q)</strong>, o padrão BIP84, caminho <code>m/84'/0'/0'</code>; vários apps descobrem isso sozinhos. Se ele oferecer uma “passphrase” ou “senha extra”, deixe <strong>em branco</strong>: o presente não usa. Por fim, confira se o saldo mostrado no app bate com o saldo do endereço do cartão no mempool.space.</p>
+          </li>
+          <li><strong>Envie TUDO para a sua carteira nova</strong> Abra a carteira <strong>“Minha”</strong> (a nova), toque em <strong>Receber</strong> e copie o endereço (no app da Blockstream, escolha receber em <strong>Bitcoin</strong>, não em Liquid). Atenção para não pegar, sem querer, um endereço da carteira do presente: com as duas no mesmo app, os nomes ajudam a não confundir. Depois abra a carteira <strong>“Presente”</strong>, toque em <strong>Enviar</strong>, cole o endereço e use a opção <strong>Enviar tudo</strong> (ou “Máximo”). Confira os <strong>primeiros e os últimos caracteres</strong> do endereço colado. Escolha uma taxa normal: nem a mais cara, nem a mais barata possível. Na tela de revisão, confirme que o destino é o endereço da “Minha” antes de enviar.</li>
+          <li><strong>Espere a confirmação</strong> Em média, um bloco sai a cada 10 minutos, mas pode demorar mais. Acompanhe no mempool.space: o endereço antigo vai ficar com saldo zero, e a carteira nova vai mostrar os seus sats. Pronto: agora só você manda neles.</li>
+          <li><strong>Guarde o cartão novo e aposente o antigo</strong> Guarde o papel com as palavras novas num lugar seguro (veja a próxima seção). Remova a carteira do presente do app, porque ela está vazia. O cartão-cofre antigo pode ser destruído (picado em pedacinhos) ou guardado como lembrança, sabendo que ele não guarda mais nada. Nunca mais receba dinheiro nos endereços dele.</li>
+        </ol>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Se algo parecer errado, pare</p>
+          <p>Se o saldo aparecer zerado depois de importar, <strong>não entre em pânico</strong> e não digite as palavras em mais lugar nenhum. Normalmente é só o tipo de carteira (o app procurou endereços de outro formato). Confira o saldo pelo endereço do cartão no mempool.space e peça ajuda <strong>pessoalmente</strong> para <span data-nome-presenteador>Nuan</span>. Nunca mande foto do cartão nem as palavras por mensagem, nem para quem te deu o presente.</p>
+        </div>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Taxas e valores pequenos</p>
+          <p>Se o presente for de poucos sats, a taxa pesa mais. Antes de enviar, dê uma olhada no mempool.space: quando a rede está calma, a taxa fica bem mais baixa. Não tem pressa nenhuma; dá para esperar um dia mais tranquilo.</p>
+        </div>
+
+        <h2 id="backup-o-seu-seguro-contra-o-azar"><span aria-hidden="true">📜</span> Backup: o seu seguro contra o azar</h2>
+        <p>Agora o seu dinheiro depende de um pedaço de papel. Vale caprichar:</p>
+        <ul>
+          <li><strong>Papel bem guardado:</strong> longe de umidade, sol e curiosos. Um envelope num lugar que só você conhece já é um ótimo começo.</li>
+          <li><strong>Duas cópias, em dois lugares diferentes</strong>, protegem contra incêndio, enchente ou mudança de casa. Mas lembre: cada cópia é uma chave completa, então os dois lugares precisam ser seguros.</li>
+          <li><strong>Placas de metal:</strong> existem placas de aço onde você grava ou monta as palavras, resistentes a fogo e água. Boa ideia para valores maiores.</li>
+          <li><strong>Nunca na nuvem:</strong> nada de foto, e-mail para si mesmo, WhatsApp “só comigo” ou arquivo no computador.</li>
+          <li><strong>Teste de vez em quando:</strong> uma vez por ano, confira se o papel está legível e se você sabe onde está.</li>
+        </ul>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Só as 4 primeiras letras importam</p>
+          <p>Na lista oficial de palavras, as 4 primeiras letras de cada palavra já a identificam. Se um dia a tinta borrar no fim de uma palavra, ainda dá para recuperá-la. Por isso, capriche principalmente no começo de cada uma.</p>
+        </div>
+
+        <h2 id="e-se-acontecer-alguma-coisa-comigo"><span aria-hidden="true">🕊️</span> E se acontecer alguma coisa comigo?</h2>
+        <p>Ninguém gosta de pensar nisso, mas bitcoin sem plano de herança pode se perder para sempre. Algumas ideias:</p>
+        <ul>
+          <li><strong>Escreva uma carta de instruções</strong>: que você tem bitcoin, qual app usa, onde está o backup e quem pode ajudar a família a recuperar. A carta explica o caminho; ela não precisa conter as palavras.</li>
+          <li><strong>Não coloque as palavras num testamento.</strong> Testamentos podem se tornar públicos no inventário, e muita gente vai lê-los.</li>
+          <li><strong>Converse com alguém de confiança</strong> sobre o plano, mesmo sem dar detalhes. A melhor herança é alguém que sabe que o tesouro existe e onde procurar o mapa.</li>
+        </ul>
+
+        <h2 id="mentalidade-de-longo-prazo"><span aria-hidden="true">🌱</span> Mentalidade de longo prazo</h2>
+        <p>Ser dono do próprio dinheiro também é ser dono das próprias decisões. Algumas que costumam envelhecer bem:</p>
+        <ul>
+          <li><strong>O bitcoin é volátil.</strong> Já caiu mais de 70% várias vezes e depois se recuperou, mas o passado não garante o futuro. Se o preço despencar, respire: você não precisa fazer nada.</li>
+          <li><strong>Sem alavancagem, sem dívida.</strong> Nunca aposte dinheiro emprestado.</li>
+          <li><strong>Se quiser juntar mais, faça DCA:</strong> pouco, sempre, com dinheiro que pode esperar anos (veja a missão <a href="comprar-e-vender.html">Comprar e vender</a>).</li>
+          <li><strong>Discrição:</strong> quanto menos gente souber quanto você tem, melhor.</li>
+          <li><strong>Continue aprendendo.</strong> A última missão, <a href="continue-estudando.html">Continue estudando</a>, tem um mapa de próximos passos.</li>
+        </ul>
+
+        <h2 id="na-pratica"><span aria-hidden="true">✅</span> Na prática</h2>
+        <ul>
+          <li>O presente só fica 100% seu quando você cria uma carteira <strong>nova</strong> e manda tudo para ela.</li>
+          <li>Use um app conhecido, de código aberto, baixado da fonte oficial.</li>
+          <li>Escreva as palavras novas no papel, longe dos olhos de todo mundo, confira o backup e faça um teste de restauração com a carteira vazia.</li>
+          <li>As palavras do cartão-cofre são digitadas <strong>uma única vez</strong>, em minúsculas, <strong>dentro do app de carteira</strong>. Nunca em site, mensagem ou ligação.</li>
+          <li>Confira o endereço no começo e no fim, envie tudo e espere a confirmação.</li>
+          <li>Dúvida? Pergunte <strong>pessoalmente</strong> para <span data-nome-presenteador>Nuan</span>, que vai adorar ajudar. Só nunca mande as palavras por mensagem, para ninguém.</li>
+        </ul>
+      </article>
+
+      <!-- QUIZ: montado pelo js/app.js a partir de js/quizzes.js -->
+      <div class="secao-quiz">
+        <div data-quiz="independencia"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: fica travado até a pessoa passar no quiz -->
+      <div data-concluir="independencia"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

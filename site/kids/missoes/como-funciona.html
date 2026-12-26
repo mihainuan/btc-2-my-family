@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  MISSÃO KIDS 4: "O caderno gigante" (kids/missoes/como-funciona.html)
+  Dá para editar: o "Em uma frase", o resumo rápido e o texto dentro de <article class="texto">.
+  O quiz desta missão fica em kids/js/quizzes.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O caderno gigante · btc2myfamily kids</title>
+  <meta name="description" content="Missão 4 para crianças: a blockchain como um caderno que todo mundo confere, o hash, os blocos e os mineradores.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="como-funciona">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <div class="resumo-rapido" data-ouvir="o resumo">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>A blockchain é um caderno com todas as transações de bitcoin desde 2009.</li>
+          <li>As páginas desse caderno se chamam blocos. Sai uma nova a cada 10 minutos, em média.</li>
+          <li>Os mineradores disputam para escrever a próxima página.</li>
+        </ul>
+      </div>
+
+      <nav class="indice" data-indice></nav>
+
+      <article class="texto">
+        <div class="pequenos" data-ouvir="a frase">
+          <p class="caixa-titulo">Em uma frase</p>
+          <p>O Bitcoin anota tudo num caderno gigante que milhares de computadores copiam e conferem.</p>
+        </div>
+
+        <h2><span aria-hidden="true">📒</span> O caderno da turma</h2>
+        <div data-bitinho>
+          <p>Se o Bitcoin não tem dono, quem anota quanto cada um tem? Vem que eu te conto!</p>
+        </div>
+        <p>Imagine que a sua turma anota todas as trocas de figurinha num caderno.</p>
+        <p>“Ana deu 3 figurinhas para o Léo.” “Léo deu 2 figurinhas para a Bia.”</p>
+        <p>Agora imagine que <strong>cada aluno tem uma cópia</strong> desse caderno. Todo mundo anota as mesmas coisas.</p>
+        <p>Se alguém apagar uma linha só no seu caderno, não adianta. As outras cópias mostram a verdade.</p>
+        <p>O Bitcoin funciona assim. O caderno dele se chama <a href="../glossario.html#blockchain"><strong>blockchain</strong></a>. Ele tem todas as transações desde 2009, e milhares de computadores guardam uma cópia.</p>
+        <p>Um detalhe: o caderno não mostra nomes. Ele mostra códigos, chamados endereços, e quanto foi enviado.</p>
+
+        <h2><span aria-hidden="true">🔍</span> A impressão digital</h2>
+        <p>Para ninguém rasurar o caderno, o Bitcoin usa um truque chamado <a href="../glossario.html#hash"><strong>hash</strong></a>.</p>
+        <p>O hash é como uma <strong>impressão digital</strong> de um texto. Cada texto tem a sua.</p>
+        <p>Se você trocar uma letrinha só, a impressão digital muda inteira!</p>
+        <p>E não dá para fazer o caminho de volta. É como uma vitamina de banana: dá para bater, mas não dá para “desbater”.</p>
+        <p>Teste aqui. Escreva o nome do seu bicho ou do seu desenho favorito. Depois troque uma letra e veja o que acontece:</p>
+        <div data-ferramenta="hash"></div>
+
+        <h2><span aria-hidden="true">🧱</span> Blocos: as páginas do caderno</h2>
+        <p>As transações não entram no caderno uma por uma. Elas são juntadas em páginas, chamadas <a href="../glossario.html#bloco"><strong>blocos</strong></a>.</p>
+        <p>Sai uma página nova a cada <strong>10 minutos, em média</strong>. Às vezes demora mais, às vezes menos.</p>
+        <p>E tem um segredo: cada página começa com a impressão digital da página anterior.</p>
+        <p>É como uma corrente. Se alguém mexer numa página antiga, a impressão digital dela muda. Aí a corrente inteira “quebra”, e todo mundo percebe.</p>
+        <p>Por isso o nome é <em>blockchain</em>: em inglês, quer dizer “corrente de blocos”.</p>
+        <ul class="numeros">
+          <li><strong>2009</strong> foi o ano do primeiro bloco</li>
+          <li class="verde"><strong>~10 min</strong> é o tempo médio entre um bloco e outro</li>
+          <li class="azul"><strong>milhares</strong> de computadores guardam uma cópia do caderno</li>
+        </ul>
+
+        <h2><span aria-hidden="true">⛏️</span> Os mineradores</h2>
+        <p>Quem escreve a próxima página? Os <a href="../glossario.html#mineracao"><strong>mineradores</strong></a>.</p>
+        <p>Eles são computadores que disputam um jogo de adivinhação. Precisam achar, no chute, um número especial.</p>
+        <p>É como brincar de “Onde está o Wally?”. Achar o Wally dá um trabalhão. Mas, depois que alguém acha, todo mundo confere num segundo.</p>
+        <p>O minerador que acha primeiro escreve a página. Como prêmio, ganha bitcoins novos e as taxas das transações.</p>
+        <p>Esse jogo gasta muita energia elétrica. É esse trabalho que deixa o caderno tão difícil de trapacear.</p>
+        <p>Experimente minerar! Comece com 1 zero e depois tente com mais zeros. Repare como fica mais difícil:</p>
+        <div data-ferramenta="minerador"></div>
+
+        <div class="desafio-maiores">
+          <p class="caixa-titulo">Desafio dos maiores (12+)</p>
+          <p>E se entrarem muitos mineradores novos? Os blocos sairiam rápido demais.</p>
+          <p>Para isso, o Bitcoin tem um termostato. A cada 2.016 blocos, mais ou menos duas semanas, a rede confere o ritmo. Se os blocos saíram rápido, o desafio fica mais difícil. Se saíram devagar, fica mais fácil.</p>
+          <p>Pergunta para pensar: por que é bom que as páginas saiam num ritmo previsível?</p>
+        </div>
+        <p><span aria-hidden="true">🎓</span> Tem 13 anos ou mais? Quando se sentir pronto(a), veja a <a href="../../missoes/como-funciona.html">missão completa no site dos adultos</a>.</p>
+
+        <div class="para-fazer-junto">
+          <p class="caixa-titulo">Para fazer junto</p>
+          <p><strong>O caderno da família.</strong> Cada pessoa pega um papel. Alguém fala uma troca, por exemplo: “Vovó deu 3 balas para o Lucas”. Todos anotam igual.</p>
+          <p>Depois de três trocas, uma pessoa muda o próprio papel em segredo. Comparem os papéis: dá para descobrir quem mudou?</p>
+        </div>
+      </article>
+
+      <div class="secao-quiz">
+        <div data-quiz="como-funciona"></div>
+      </div>
+
+      <div data-concluir="como-funciona"></div>
+
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 22/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../../js/ferramentas.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

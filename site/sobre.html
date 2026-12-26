@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+  SOBRE (sobre.html): por que o projeto existe, como as carteiras foram feitas,
+  o que o site faz e o que nunca faz. Edite os textos à vontade.
+  O nome de quem deu o presente aparece onde estiver <span data-nome-presenteador>
+  (o valor fica em js/app.js, NOME_DE_QUEM_DEU).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre o projeto · btc2myfamily</title>
+  <meta name="description" content="Por que este site existe, como cada carteira foi criada (dado de 20 faces, notebook sem internet, palavras escritas à mão) e o que o site faz e não faz.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner conteiner-estreito">
+        <p class="sobretitulo">Sobre o projeto</p>
+        <h1>Um presente que vem com manual</h1>
+        <p class="intro">Por que este site existe, como a sua carteira foi feita e o que acontece (e o que nunca acontece) por aqui.</p>
+      </div>
+    </header>
+
+    <article class="conteiner conteiner-estreito texto" style="padding-block:2.5rem 4rem">
+      <p>Dar bitcoin de presente é fácil. Difícil é a pessoa que ganhou entender o que tem nas mãos, guardar direito e não cair em golpe. Um cartão com 12 palavras sem explicação nenhuma é quase um presente de grego.</p>
+      <p>Por isso, junto com o presente, <span data-nome-presenteador>quem te deu o presente</span> fez este cantinho da família: missões curtas, quizzes, ferramentas para brincar e um glossário, tudo em português, sem pressa e sem ninguém tentando vender nada. A ideia não é transformar ninguém em especialista, e sim que cada um entenda o básico de dinheiro, de Bitcoin e de segurança, e decida por conta própria o que fazer com o seu.</p>
+
+      <h2>Como a sua carteira foi feita</h2>
+      <p>Nenhum celular, nenhuma corretora e nenhuma nuvem participaram. Cada carteira foi criada numa pequena cerimônia, sem pressa, assim:</p>
+      <ol class="passos">
+        <li><strong>Um notebook velho, sem internet</strong> Um computador antigo, com Wi-Fi desligado e sem cabo de rede: o que acontece nele não tem como sair de lá pela internet.</li>
+        <li><strong>Um dado de 20 faces numa bandeja</strong> A sorte de cada carteira veio de umas 40 rolagens de um d20, o dado de RPG. Cada resultado de 1 a 16 virou um dígito hexadecimal; 17 a 20 eram descartados e o dado rolava de novo. Com 32 dígitos aceitos, temos 128 bits de sorte pura: ninguém, nem um supercomputador, consegue adivinhar.</li>
+        <li><strong>Uma ferramenta aberta, conferida antes</strong> Os dígitos viraram 12 palavras na ferramenta de código aberto de Ian Coleman (BIP39), versão 0.5.6. Antes de levar o arquivo para o notebook, a assinatura digital e a “impressão digital” (hash) dele foram conferidas, para garantir que era o arquivo original.</li>
+        <li><strong>Uma segunda opinião</strong> Um outro programa, independente e também offline, refez a conta a partir dos mesmos dados e chegou às mesmas palavras e ao mesmo endereço. Se uma ferramenta tivesse algum defeito, a outra denunciaria.</li>
+        <li><strong>Papel e caneta</strong> As palavras, o primeiro endereço <code>bc1q…</code> e a data foram escritos à mão no cartão-cofre e lacrados no envelope. Sem foto, sem impressora, sem cópia digital.</li>
+        <li><strong>Os sats chegaram</strong> Só depois disso tudo os sats foram enviados para o endereço do cartão. Você pode conferir o saldo quando quiser, digitando o endereço no mempool.space.</li>
+      </ol>
+
+      <div class="aviso aviso-importante">
+        <p class="aviso-titulo">Por que a missão Independência existe</p>
+        <p>Por mais cuidadosa que tenha sido a cerimônia, <span data-nome-presenteador>quem te deu o presente</span> viu as suas palavras na hora de escrever o cartão. Não tinha como ser diferente. Por isso, o passo mais importante da jornada é a <a href="missoes/independencia.html">missão Independência</a>: você cria uma carteira nova, que só você conhece, e passa os sats para lá. Não é desconfiança: é assim que o dinheiro fica 100% seu.</p>
+      </div>
+      <p>Quer ver como um dado vira palavras, passo a passo? Está na missão <a href="missoes/chaves-e-carteiras.html">Chaves, 12 palavras e carteiras</a>.</p>
+
+      <h2>O que este site faz (e o que nunca faz)</h2>
+      <div class="grade-2">
+        <div class="cartao">
+          <h3><span aria-hidden="true">✅</span> Faz</h3>
+          <ul class="lista-sim">
+            <li>Ensina, no seu ritmo, o que é Bitcoin e como usar com segurança</li>
+            <li>Guarda o seu progresso (missões, quizzes, XP, nome e emoji) só no seu navegador</li>
+            <li>Mostra o preço do bitcoin, buscado pelo seu próprio navegador num serviço público</li>
+            <li>Tem calculadoras e joguinhos que rodam no seu navegador</li>
+          </ul>
+        </div>
+        <div class="cartao">
+          <h3><span aria-hidden="true">🚫</span> Nunca faz</h3>
+          <ul class="lista-nao">
+            <li>Pedir, guardar ou ver as suas 12 palavras ou chaves</li>
+            <li>Mexer no seu bitcoin (aqui não existe carteira)</li>
+            <li>Pedir login, senha, e-mail ou telefone</li>
+            <li>Vender nada, mostrar anúncio ou usar rastreador</li>
+            <li>Dar recomendação de investimento</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Não confie: verifique</h2>
+      <p>No mundo Bitcoin existe um lema: <em>“don't trust, verify”</em>, ou seja, não confie, verifique. Ele vale para tudo, inclusive para este site e para quem te deu o presente.</p>
+      <ul>
+        <li>O Bitcoin e a ferramenta de Ian Coleman são <strong>código aberto</strong>: qualquer pessoa do mundo pode ler, conferir e apontar problemas.</li>
+        <li>Este site é feito só de arquivos simples (HTML, CSS e JavaScript), escritos para serem lidos. Quer ver? Peça para <span data-nome-presenteador>quem te deu o presente</span>.</li>
+        <li>O preço do bitcoin vem de um serviço público, sempre com o horário da última atualização. Na dúvida, confira em outra fonte.</li>
+      </ul>
+
+      <h2>Obrigado</h2>
+      <p>A Satoshi Nakamoto e a todo mundo que mantém o Bitcoin funcionando; a Ian Coleman, pela ferramenta BIP39; ao projeto mempool.space; e às fontes livres Bricolage Grotesque, Nunito e JetBrains Mono (licença OFL), que ficam hospedadas aqui mesmo, sem depender de ninguém.</p>
+
+      <div class="acoes">
+        <a class="botao" href="missoes/seu-presente.html">Começar pela missão 1 <span aria-hidden="true">→</span></a>
+        <a class="botao botao-secundario" href="privacidade.html">Ler sobre privacidade</a>
+      </div>
+    </article>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="js/dados.js"></script>
+  <script src="js/ferramentas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

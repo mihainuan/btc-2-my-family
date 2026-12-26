@@ -1,0 +1,4 @@
+# Site da família: pode aparecer em buscadores, mas não precisa.
+# Para ESCONDER dos buscadores, troque "Allow: /" por "Disallow: /".
+User-agent: *
+Allow: /

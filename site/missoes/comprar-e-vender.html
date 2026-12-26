@@ -1,0 +1,196 @@
+<!doctype html>
+<!--
+  MISSÃO 7 DE 10: Comprar e vender no Brasil (missoes/comprar-e-vender.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui:
+   - o "Resumo rápido" (lista logo no começo);
+   - o texto da missão, dentro de <article class="texto"> ... </article>.
+  O topo (emoji, título, tempo, XP), o índice "Nesta missão", o quiz, o botão
+  "Concluir missão" e os links anterior/próxima são montados sozinhos pelo
+  js/app.js a partir de js/dados.js e js/quizzes.js (slug: comprar-e-vender).
+  Os blocos (avisos, passos, tabela...) estão explicados em docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprar e vender no Brasil · btc2myfamily</title>
+  <meta name="description" content="Onde e como comprar e vender, por que sacar para a sua própria carteira e o básico sobre impostos.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="comprar-e-vender">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js (não precisa escrever nada aqui) -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO: as ideias principais da missão -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Dá para comprar bitcoin com PIX em corretoras, bancos e apps; compare segurança, taxas e se ela deixa sacar.</li>
+          <li>Comprou? Saque para a sua própria carteira, na rede Bitcoin, testando primeiro com um valor pequeno.</li>
+          <li>Comprar pouco e sempre (DCA), sem dívida e sem alavancagem, é o jeito mais tranquilo de começar.</li>
+          <li>Vendas de até R$ 35 mil por mês têm o lucro isento (regras de 2026, que podem mudar): confira na Receita.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> do texto -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>Um dia você pode querer juntar mais alguns sats, ou precisar transformar parte deles em reais para pagar alguma coisa. As duas coisas são possíveis, legais no Brasil e mais simples do que parecem. Mas, como em toda feira, tem barraca honesta e tem barraca que vende gato por lebre.</p>
+        <p>Esta missão não é recomendação de investimento. É um mapa: onde comprar, como sacar com segurança, como vender e o que <strong>evitar</strong> a todo custo.</p>
+        <h2 id="onde-da-para-comprar"><span aria-hidden="true">🛒</span> Onde dá para comprar</h2>
+        <p>Existem vários caminhos. Nenhum é perfeito: cada um troca um pouco de praticidade por um pouco de controle.</p>
+        <h3 id="corretoras-brasileiras-exchanges">Corretoras brasileiras (exchanges)</h3>
+        <p>São empresas que compram e vendem bitcoin para você. Você manda reais por PIX, compra com um toque e pode sacar para a sua carteira.</p>
+        <ul>
+          <li><strong>A favor:</strong> PIX na hora, atendimento em português, regras brasileiras, imposto mais simples.</li>
+          <li><strong>Contra:</strong> pedem documentos (o tal KYC, “conheça seu cliente”), cobram taxas e, enquanto o bitcoin fica lá, quem tem as chaves é a empresa.</li>
+        </ul>
+        <h3 id="corretoras-internacionais">Corretoras internacionais</h3>
+        <p>Algumas aceitam PIX e têm app em português, mas a sede fica fora do país.</p>
+        <ul>
+          <li><strong>A favor:</strong> muitas opções e taxas às vezes menores.</li>
+          <li><strong>Contra:</strong> se der problema, você depende de regras e tribunais de outro país, e a parte do imposto pode ficar mais complicada.</li>
+        </ul>
+        <h3 id="bancos-e-fintechs">Bancos e fintechs</h3>
+        <p>Vários bancos digitais e tradicionais já vendem bitcoin dentro do próprio app.</p>
+        <ul>
+          <li><strong>A favor:</strong> você já tem a conta, é só tocar em “comprar”.</li>
+          <li><strong>Contra:</strong> costuma ter spread alto (já já explico) e <strong>nem todos deixam sacar</strong> o bitcoin para a sua carteira. Se não dá para sacar, você tem um “bitcoin de vitrine”: só pode vender de volta para o próprio banco.</li>
+        </ul>
+        <h3 id="apps-de-compra-recorrente">Apps de compra recorrente</h3>
+        <p>Existem aplicativos focados só em bitcoin que compram automaticamente um valor fixo por semana ou por mês e, em alguns casos, já mandam direto para a sua carteira. Ótimos para quem quer constância sem pensar muito.</p>
+        <h3 id="p2p-de-pessoa-para-pessoa">P2P (de pessoa para pessoa)</h3>
+        <p>Você compra direto de outra pessoa, às vezes por plataformas que seguram o bitcoin como garantia até o PIX cair.</p>
+        <ul>
+          <li><strong>A favor:</strong> mais privacidade e nenhuma empresa no meio.</li>
+          <li><strong>Contra:</strong> mais risco de golpe e mais coisa para entender. Existe até a “triangulação”, em que o golpista te paga com dinheiro roubado de outra pessoa. Deixe o P2P para quando tiver mais experiência.</li>
+        </ul>
+        <div class="aviso aviso-exemplo">
+          <p class="aviso-titulo">Exemplos conhecidos, não é recomendação</p>
+          <p>No Brasil, nomes como Mercado Bitcoin, Foxbit e Bitso são corretoras conhecidas, e alguns bancos digitais também vendem bitcoin. Citar um nome aqui <strong>não é indicação</strong>: empresas mudam, são compradas e, às vezes, quebram. Use os critérios abaixo para avaliar qualquer uma.</p>
+        </div>
+        <h2 id="como-escolher-onde-comprar"><span aria-hidden="true">🔍</span> Como escolher onde comprar</h2>
+        <p>Antes de mandar o primeiro PIX, passe a empresa por este pente-fino:</p>
+        <ul>
+          <li><strong>Está regularizada?</strong> Desde fevereiro de 2026 valem as regras do Banco Central para as empresas de criptoativos (Resoluções BCB 519, 520 e 521, de novembro de 2025). Prefira empresas autorizadas pelo Banco Central ou com pedido de autorização em andamento. Isso não é garantia de nada, mas é o mínimo.</li>
+          <li><strong>Tem histórico?</strong> Quanto tempo está no mercado? Já travou saques? Pesquise o nome junto com “reclamação” e “saque travado”.</li>
+          <li><strong>Deixa sacar bitcoin de verdade?</strong> Procure a opção “sacar” ou “transferir” na rede Bitcoin (e, de preferência, também na Lightning).</li>
+          <li><strong>Tem verificação em duas etapas (2FA) por aplicativo autenticador?</strong> Código por SMS é fraco (veja a missão <a href="golpes.html">Golpes</a>); prefira um app autenticador.</li>
+          <li><strong>Quanto custa de verdade?</strong> Some a taxa de compra, a taxa de saque e o <strong>spread</strong>.</li>
+        </ul>
+        <h3 id="spread-a-taxa-escondida">Spread: a taxa escondida</h3>
+        <p>Spread é a diferença entre o preço que a empresa cobra para te vender e o preço que ela paga para comprar de você. É como a casa de câmbio do aeroporto: o anúncio diz “sem taxa”, mas o dólar sai bem mais caro.</p>
+        <p>Compare o preço que aparece no app com o preço de mercado:</p>
+        <div data-ferramenta="preco" data-variante="compacto"></div>
+        <p>Se o app cobra 3% a mais que o mercado, você já começa 3% para trás.</p>
+        <h2 id="comprar-e-sacar-para-a-sua-carteira"><span aria-hidden="true">📲</span> Comprar e sacar para a sua carteira</h2>
+        <p>O bitcoin só é realmente seu quando está numa carteira cujas palavras só você conhece. “Chave que não é sua, bitcoin que não é seu.” Então o caminho completo é: comprar e, logo depois, sacar.</p>
+        <ol class="passos">
+          <li><strong>Compre só bitcoin</strong> Na corretora, escolha <strong>BTC (Bitcoin)</strong>. Ignore as outras moedas, os “tokens do momento” e os botões coloridos de “ganhe mais”.</li>
+          <li><strong>Pegue um endereço de recebimento na SUA carteira</strong> Abra o app da sua carteira, toque em <strong>Receber</strong> e copie o endereço (começa com bc1q... ou bc1p...). Não use um endereço antigo do histórico nem um que alguém te mandou.</li>
+          <li><strong>Na corretora, vá em Sacar e escolha a rede Bitcoin</strong> Muitas corretoras mostram uma lista de redes (Bitcoin, Lightning, BEP20, ERC20...). Para um endereço bc1..., a rede é <strong>Bitcoin</strong>. Rede errada pode significar dinheiro perdido.</li>
+          <li><strong>Confira o endereço colado</strong> Compare os <strong>primeiros e os últimos 5 ou 6 caracteres</strong> com os do seu app. Existe vírus que troca o endereço copiado por outro, só na hora de colar.</li>
+          <li><strong>Teste com um valor pequeno</strong> Na primeira vez, mande pouco. Veja chegar na sua carteira. Só depois mande o resto. Custa uma taxa a mais, mas compra muita tranquilidade.</li>
+          <li><strong>Acompanhe a confirmação</strong> A transação aparece primeiro como “pendente” e é confirmada em um bloco, em média uns 10 minutos (às vezes mais). Você pode acompanhar no mempool.space.</li>
+        </ol>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Nenhuma corretora precisa das suas 12 palavras</p>
+          <p>Para te mandar bitcoin, a corretora só precisa do seu <strong>endereço</strong>. Se algum site, app ou “atendente” pedir as suas palavras para “liberar o saque” ou “validar a carteira”, é golpe. Sem exceção.</p>
+        </div>
+        <h2 id="dca-pouco-sempre-e-sem-drama"><span aria-hidden="true">🐢</span> DCA: pouco, sempre e sem drama</h2>
+        <p>Ninguém sabe se o preço vai subir ou cair amanhã. Nem o especialista da TV, nem o influenciador de óculos escuros.</p>
+        <p>O <strong>DCA</strong> (do inglês <em>dollar-cost averaging</em>, ou “preço médio”) é uma forma de não precisar adivinhar: você compra <strong>o mesmo valor em datas fixas</strong>, por exemplo R$ 50 todo dia 10, faça chuva ou faça sol.</p>
+        <ul>
+          <li>Quando o preço cai, os mesmos R$ 50 compram <strong>mais</strong> sats.</li>
+          <li>Quando o preço sobe, compram <strong>menos</strong>.</li>
+          <li>No fim, você paga um preço médio e dorme melhor.</li>
+        </ul>
+        <p>DCA <strong>não garante lucro</strong>. O bitcoin é muito volátil: já caiu mais de 70% várias vezes na história e depois se recuperou, mas o passado não garante o futuro. Por isso, a regra de ouro é usar só um dinheiro que pode ficar parado por anos sem te fazer falta.</p>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Junte e saque de vez em quando</p>
+          <p>Cada saque paga taxa da rede. Se você compra pouco toda semana, vale deixar acumular na corretora por algumas semanas e sacar tudo de uma vez para a sua carteira. Só não deixe acumular demais lá.</p>
+        </div>
+        <h2 id="e-para-vender"><span aria-hidden="true">💸</span> E para vender?</h2>
+        <p>Vender é o caminho de volta:</p>
+        <ol>
+          <li>No app da corretora, toque em <strong>Depositar</strong> e escolha <strong>Bitcoin</strong>. Ela mostra um endereço.</li>
+          <li>Na sua carteira, envie o valor que quer vender para esse endereço (conferindo começo e fim).</li>
+          <li>Espere as confirmações que a corretora exigir.</li>
+          <li>Venda por reais e <strong>saque por PIX</strong> para uma conta no seu nome.</li>
+        </ol>
+        <p>Não precisa vender tudo: dá para vender só um pedaço, até alguns milhares de sats.</p>
+        <h2 id="imposto-o-basico-sem-susto"><span aria-hidden="true">🧾</span> Imposto: o básico, sem susto</h2>
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">Regras vigentes em 2026: elas mudam</p>
+          <p>O que está abaixo é um resumo simplificado das regras em vigor no fim de 2026. Imposto muda com frequência e cada caso tem detalhes. Antes de decidir qualquer coisa, confira no site da Receita Federal ou converse com um contador.</p>
+        </div>
+        <ul>
+          <li><strong>Declaração anual (IRPF):</strong> se o custo de aquisição do seu bitcoin somar <strong>R$ 5.000 ou mais</strong>, ele entra em “Bens e Direitos”, grupo 08 (Criptoativos), código 01 (Bitcoin), pelo <strong>valor que você pagou</strong>, não pelo preço de hoje.</li>
+          <li><strong>Venda com lucro:</strong> se o total de vendas de criptoativos no mês for de <strong>até R$ 35 mil</strong>, o lucro é isento. Passou disso, o lucro paga de 15% a 22,5%, por DARF, até o último dia útil do mês seguinte.</li>
+          <li><strong>Sem corretora brasileira</strong> (corretora estrangeira, P2P): quando o total do mês passa de R$ 35 mil, é preciso informar a Receita todo mês (a declaração chamada DeCripto). Corretora estrangeira ainda pode cair em outras regras.</li>
+          <li><strong>Mandar de uma carteira sua para outra carteira sua não é venda.</strong></li>
+          <li>Guarde comprovantes de compra e venda (datas e valores). No futuro, você vai agradecer.</li>
+        </ul>
+        <p>E o presente que você ganhou? Doação tem regras próprias. Existe o <strong>ITCMD</strong>, um imposto <strong>estadual</strong> sobre doações: cada estado tem as suas regras e o seu limite de isenção, e muitos isentam valores pequenos. E, se você já faz a declaração do Imposto de Renda, a doação recebida também costuma aparecer nela. Para um presente pequeno, isso raramente pesa, mas vale conferir as regras do seu estado ou perguntar a um contador.</p>
+        <h2 id="o-que-evitar"><span aria-hidden="true">🚫</span> O que evitar</h2>
+        <p>Esta é a parte mais importante da missão. A maioria das pessoas que perdem dinheiro com bitcoin não perdeu por causa do bitcoin, e sim por causa de um destes:</p>
+        <ul>
+          <li><strong>Alavancagem e “futuros”:</strong> é apostar com dinheiro emprestado. Um movimento pequeno contra você e a corretora vende tudo sozinha (“liquidação”). É a forma mais rápida de zerar uma conta.</li>
+          <li><strong>Produtos de “rendimento”:</strong> se alguém te paga juros sobre o seu bitcoin, é porque está <strong>emprestando</strong> o seu bitcoin para outra pessoa. Em 2022, várias empresas desse tipo quebraram e travaram o dinheiro dos clientes.</li>
+          <li><strong>Altcoins e memecoins:</strong> milhares de “criptomoedas” novas aparecem todo ano, e a imensa maioria some. Este site é sobre bitcoin, e só bitcoin.</li>
+          <li><strong>Dicas de influenciador:</strong> quem te diz “compra agora que vai explodir” muitas vezes já comprou antes e quer vender para você.</li>
+          <li><strong>Comprar no cartão de crédito ou com empréstimo:</strong> se o preço cair, você fica com a dívida e com o prejuízo.</li>
+          <li><strong>Dinheiro que você vai precisar logo:</strong> reserva de emergência, aluguel, faculdade do ano que vem. Se precisar vender numa queda, o prejuízo vira real.</li>
+        </ul>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Por que a pressa é inimiga</p>
+          <p>O bitcoin funciona há mais de 17 anos sem parar. Ele não vai fugir de você na semana que vem. Quem tem pressa vira presa fácil de golpista e de anúncio de “última chance”.</p>
+        </div>
+        <h2 id="na-pratica"><span aria-hidden="true">✅</span> Na prática</h2>
+        <ul>
+          <li>Para comprar: escolha uma empresa regularizada, com histórico, 2FA por aplicativo e que <strong>deixe sacar</strong> bitcoin.</li>
+          <li>Compre só bitcoin, saque para a sua carteira na <strong>rede Bitcoin</strong>, confira o endereço e teste com um valor pequeno.</li>
+          <li>Se quiser juntar mais, faça DCA: pouco, sempre, sem dívida e com dinheiro que pode esperar.</li>
+          <li>Para vender: envie da sua carteira para a corretora, venda e receba por PIX.</li>
+          <li>Imposto: até R$ 35 mil de vendas no mês, lucro isento; declare se o custo passar de R$ 5.000. Confira as regras na Receita ou com um contador.</li>
+          <li>E nunca, jamais, passe suas 12 palavras para ninguém. A próxima missão, <a href="golpes.html">Golpes</a>, mostra por quê.</li>
+        </ul>
+      </article>
+
+      <!-- QUIZ: montado pelo js/app.js a partir de js/quizzes.js -->
+      <div class="secao-quiz">
+        <div data-quiz="comprar-e-vender"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: fica travado até a pessoa passar no quiz -->
+      <div data-concluir="comprar-e-vender"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

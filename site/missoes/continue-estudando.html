@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  MISSÃO 9: CONTINUE ESTUDANDO (missoes/continue-estudando.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui: o "Resumo rápido" e o texto dentro de
+  <article class="texto">. As listas de livros, sites e vídeos NÃO ficam
+  aqui: elas vêm de js/recursos-dados.js (cada <div data-recursos
+  data-nivel="..."> mostra os recursos daquele nível). Esta missão não
+  tem quiz: o botão "Concluir missão" já fica liberado.
+  O topo, o índice e os links anterior/próxima são montados pelo js/app.js.
+  Blocos: veja docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continue estudando · btc2myfamily</title>
+  <meta name="description" content="Livros, sites, vídeos e ferramentas para continuar aprendendo sobre Bitcoin no seu ritmo.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="continue-estudando">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js (não precisa escrever nada aqui) -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Você terminou a jornada básica. Agora dá para seguir no seu ritmo: iniciante, intermediário, avançado.</li>
+          <li>Ótimos próximos passos: ler o whitepaper em português, acompanhar transações no mempool.space e ensinar alguém.</li>
+          <li>Desconfie de quem promete lucro e de quem tem pressa. No Bitcoin, o lema é: não confie, verifique.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> do texto -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>Parabéns! Se você chegou até aqui, já sabe mais sobre dinheiro e Bitcoin do que a maioria das pessoas. Sabe por que o real perdeu tantos zeros, como os blocos são minerados, o que são as 12 palavras e como fugir de golpe.</p>
+        <p>Mas a jornada não acaba aqui. O Bitcoin é um daqueles assuntos em que cada resposta abre três perguntas novas: tem história, matemática, economia, tecnologia e até filosofia. Esta missão é um mapa para você continuar, no seu ritmo.</p>
+
+        <h2 id="um-caminho-em-tres-etapas"><span aria-hidden="true">🧭</span> Um caminho em três etapas</h2>
+        <p>Não existe ordem obrigatória, mas este caminho costuma funcionar bem:</p>
+        <ul>
+          <li><strong>Iniciante:</strong> entender bem o que você já viu aqui, com outras palavras e outros exemplos. Repetir é aprender.</li>
+          <li><strong>Intermediário:</strong> ler as fontes originais (como o whitepaper), entender a economia por trás do dinheiro e começar a usar ferramentas como o mempool.space.</li>
+          <li><strong>Avançado:</strong> mergulhar na parte técnica: como as transações são montadas, como a Lightning funciona por dentro, como rodar o seu próprio nó.</li>
+        </ul>
+        <p>Ninguém precisa chegar ao avançado para usar bitcoin com segurança. Muita gente vive muito bem no iniciante, sabendo guardar as palavras e fugir de golpe. O resto é curiosidade, e curiosidade é ótima.</p>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Muito material está em inglês</p>
+          <p>Boa parte do melhor conteúdo sobre Bitcoin está em inglês. Se não for o seu forte, sem problema: comece pelos itens em português, use a tradução automática do navegador e peça ajuda para quem fala. Cada recurso abaixo mostra o idioma.</p>
+        </div>
+
+        <h2 id="para-comecar"><span aria-hidden="true">🌱</span> Para começar</h2>
+        <p>Recursos tranquilos, para quem quer reforçar a base:</p>
+        <!-- Lista de recursos do nível "iniciante": vem de js/recursos-dados.js -->
+        <div data-recursos data-nivel="iniciante"></div>
+
+        <h2 id="para-ir-mais-fundo"><span aria-hidden="true">📖</span> Para ir mais fundo</h2>
+        <p>Aqui entram os livros sobre a história do dinheiro, o texto original do Bitcoin e ferramentas para “ver” a rede funcionando:</p>
+        <!-- Lista de recursos do nível "intermediario": vem de js/recursos-dados.js -->
+        <div data-recursos data-nivel="intermediario"></div>
+
+        <h2 id="para-os-curiosos-de-carteirinha"><span aria-hidden="true">🔬</span> Para os curiosos de carteirinha</h2>
+        <p>Material técnico, quase todo em inglês. Ideal para quem gostou das missões sobre hash, mineração e chaves e quer entender cada engrenagem:</p>
+        <!-- Lista de recursos do nível "avancado": vem de js/recursos-dados.js -->
+        <div data-recursos data-nivel="avancado"></div>
+
+        <h2 id="proximos-passos-praticos"><span aria-hidden="true">🚶</span> Próximos passos práticos</h2>
+        <p>Ler é ótimo, mas a gente aprende mesmo fazendo. Algumas ideias, da mais simples à mais ousada:</p>
+        <ol class="passos">
+          <li><strong>Leia o whitepaper em português</strong> São só 9 páginas, escritas por Satoshi Nakamoto em 2008. Algumas partes são técnicas, mas a introdução e a conclusão são bem acessíveis. Está no site bitcoin.org, na versão em português do Brasil.</li>
+          <li><strong>Acompanhe uma transação no mempool.space</strong> Da próxima vez que alguém te mandar sats (ou você mandar), cole o código da transação no mempool.space e acompanhe: ela entra na fila, um minerador a coloca num bloco, e as confirmações vão subindo. É a teoria virando realidade.</li>
+          <li><strong>Faça a missão Independência</strong> Se ainda não fez, este é o passo mais importante de todos: mover os seus sats para uma carteira que só você conhece. Está tudo explicado na missão <a href="independencia.html">Independência</a>.</li>
+          <li><strong>Experimente a Lightning com valores pequenos</strong> Instale uma carteira Lightning, receba alguns sats e mande um pagamento de teste para alguém da família. Pagamentos instantâneos e baratos são uma experiência curiosa. Comece com pouco: é um mundo com regras próprias.</li>
+          <li><strong>Um dia, rode o seu próprio nó</strong> Um nó é um computador que confere todas as regras do Bitcoin sozinho, sem confiar em ninguém. Não é obrigatório, mas é o nível máximo de “não confie, verifique”. Dá para fazer com um computador simples e um disco com bastante espaço (a blockchain inteira já ocupa centenas de gigabytes).</li>
+          <li><strong>Ensine alguém</strong> Explicar para outra pessoa é a melhor forma de descobrir o que você ainda não entendeu. Conte a história do Real, mostre o jogo dos golpes, explique por que ninguém pode pedir as 12 palavras. Você vira a pessoa de confiança da sua turma.</li>
+        </ol>
+
+        <h2 id="tres-atitudes-para-levar-para-a-vida"><span aria-hidden="true">🧠</span> Três atitudes para levar para a vida</h2>
+
+        <h3 id="curiosidade">Curiosidade</h3>
+        <p>Pergunte “por quê?” sempre. Por que o dinheiro perde valor? Por que um bloco a cada 10 minutos? Por que 21 milhões? Quem pergunta aprende, e quem aprende fica mais difícil de enganar.</p>
+
+        <h3 id="ceticismo-saudavel">Ceticismo saudável</h3>
+        <p>O lema da comunidade Bitcoin é <strong>“não confie, verifique”</strong>. Vale para tudo: para o que você lê na internet, para o que o influenciador fala, para o que o amigo garante e até para o que está escrito neste site. Confira em mais de uma fonte, desconfie de quem promete lucro e de quem tem pressa.</p>
+
+        <h3 id="paciencia">Paciência</h3>
+        <p>O Bitcoin foi feito para o longo prazo. O preço sobe e desce (e às vezes despenca mais de 70%), as manchetes vão e vêm, e quem tem paciência para aprender com calma costuma tomar decisões melhores do que quem corre atrás da novidade do dia.</p>
+
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">Uma última vez, porque nunca é demais</p>
+          <p>Ninguém legítimo pede as suas 12 palavras. Nem suporte, nem corretora, nem este site, nem a família por mensagem. Livros, vídeos e cursos sérios <strong>nunca</strong> vão pedir as suas palavras ou que você “conecte a carteira” para aprender.</p>
+        </div>
+
+        <h2 id="uma-palavra-final"><span aria-hidden="true">🎁</span> Uma palavra final</h2>
+        <p>Este presente nunca foi só sobre alguns sats. Foi um convite para você entender como o dinheiro funciona e ter, se quiser, um pedacinho de dinheiro que ninguém pode congelar, imprimir à vontade ou tirar de você.</p>
+        <p>Qualquer dúvida, a qualquer momento, chame <span data-nome-presenteador>Nuan</span> para um café e uma boa conversa. Pessoalmente, como deve ser.</p>
+        <p>Bons estudos, e boas-vindas ao clube de quem pergunta “por quê?”. <span aria-hidden="true">🧡</span></p>
+      </article>
+
+      <!-- Esta missão não tem quiz. CONCLUIR MISSÃO: já fica liberado -->
+      <div data-concluir="continue-estudando"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → recursos → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/recursos-dados.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

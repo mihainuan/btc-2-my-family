@@ -1,0 +1,184 @@
+<!doctype html>
+<!--
+  MISSÃO 7: GOLPES (missoes/golpes.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui: o "Resumo rápido" e o texto dentro de
+  <article class="texto">. O topo, o índice, o quiz, o botão "Concluir
+  missão" e os links anterior/próxima são montados pelo js/app.js.
+  O jogo "Golpe ou não?" vem de js/ferramentas.js, e as situações dele
+  ficam em js/golpes-dados.js. As perguntas do quiz ficam em js/quizzes.js.
+  Blocos (avisos, passos, tabelas...): veja docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golpes: como não cair em nenhum · btc2myfamily</title>
+  <meta name="description" content="Os golpes mais comuns com bitcoin no Brasil, os sinais de alerta e um jogo para treinar o seu faro.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="golpes">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js (não precisa escrever nada aqui) -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Regra de ouro: quem pede as suas 12 palavras é golpista. Sempre. Este site nunca vai pedir.</li>
+          <li>Lucro garantido, pressa, sigilo e “suporte” que te chama primeiro são os sinais clássicos de golpe.</li>
+          <li>Use app autenticador (não SMS), baixe apps só da loja oficial e confira endereços antes de enviar.</li>
+          <li>Caiu em um golpe? Pare, não mande mais nada, avise a família e registre um B.O.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> do texto -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>O bitcoin em si é muito difícil de quebrar: nem governos nem os maiores computadores do mundo conseguem adivinhar as suas 12 palavras. Por isso, o golpista nem tenta. Ele vai atrás do elo mais fácil da corrente: <strong>você</strong>.</p>
+        <p>A boa notícia é que quase todo golpe segue o mesmo roteiro. Depois que você aprende a reconhecer o roteiro, fica difícil cair. Esta missão é um treino de “olho clínico”.</p>
+
+        <h2 id="a-regra-de-ouro"><span aria-hidden="true">🥇</span> A regra de ouro</h2>
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">Ninguém legítimo pede as suas 12 palavras</p>
+          <p>Nem suporte, nem corretora, nem banco, nem polícia, nem “técnico”, nem este site, nem a pessoa que te deu o presente por mensagem. <strong>Quem pede as palavras é golpista.</strong> Sempre.</p>
+        </div>
+        <p>As 12 palavras <strong>são</strong> o dinheiro. Quem tem as palavras pode levar tudo em minutos, de qualquer lugar do mundo, e não existe estorno nem gerente para ligar.</p>
+        <p>Por isso, elas nunca são fotografadas, digitadas em sites, mandadas por mensagem, ditas numa ligação nem mostradas a ninguém. O único lugar onde você um dia vai digitá-las é dentro de um aplicativo de carteira confiável, baixado da loja oficial, quando decidir mover os seus sats (a missão <a href="independencia.html">Independência</a> ensina esse passo).</p>
+
+        <h2 id="os-golpes-mais-comuns"><span aria-hidden="true">🎣</span> Os golpes mais comuns</h2>
+
+        <h3 id="suporte-que-te-chama-primeiro">“Suporte” que te chama primeiro</h3>
+        <p>Você posta uma dúvida no Instagram ou num grupo de Telegram e, em segundos, aparece um “Suporte Oficial ✅” no privado, supereducado, pronto para ajudar. Ele pede para você “sincronizar a carteira” num site ou mandar as palavras para “validar”.</p>
+        <p>Suporte de verdade <strong>não chama ninguém no privado</strong>. E nenhum suporte precisa das suas palavras.</p>
+
+        <h3 id="investimento-garantido-e-piramides">“Investimento garantido” e pirâmides</h3>
+        <p>Promessa de 5%, 10% ao mês “com robô de trade”, “arbitragem” ou “mineração em nuvem”. Para pagar os primeiros, o esquema usa o dinheiro dos que entram depois, até o dia em que para de entrar gente e tudo desaba.</p>
+        <p>O Brasil tem exemplos famosos. Segundo a polícia e a imprensa, a GAS Consultoria, de Cabo Frio (RJ), do chamado “Faraó dos Bitcoins”, prometia cerca de 10% ao mês e deixou milhares de pessoas no prejuízo; o dono foi preso em 2021. A Braiscompany, de Campina Grande (PB), prometia rendimentos mensais fixos e entrou em colapso no início de 2023.</p>
+        <p>Lembre: nenhum investimento honesto garante 10% ao mês. Nem o bitcoin garante nada.</p>
+
+        <h3 id="mande-1-e-receba-2">“Mande 1 e receba 2”</h3>
+        <p>Uma live no YouTube com um empresário famoso (na verdade, um vídeo antigo ou um <em>deepfake</em> feito com inteligência artificial) anuncia: “mande qualquer valor para este endereço e eu devolvo o dobro”. Ninguém devolve nada. Quem é rico de verdade não distribui dinheiro para desconhecidos na internet.</p>
+
+        <h3 id="sites-apps-e-anuncios-falsos">Sites, apps e anúncios falsos</h3>
+        <p>Você pesquisa o nome da sua carteira e o primeiro resultado é um <strong>anúncio</strong> com um site quase igual ao original. Ou a loja de apps mostra três versões do mesmo aplicativo, uma delas falsa, com nome parecido e poucas avaliações.</p>
+        <ul>
+          <li>Baixe apps <strong>só pela loja oficial</strong> e confira o nome exato e o desenvolvedor.</li>
+          <li>Digite o endereço do site você mesmo ou use um favorito salvo. Desconfie de anúncios patrocinados.</li>
+          <li>Qualquer app ou site que pede as 12 palavras logo de cara para “conectar” ou “verificar” é armadilha.</li>
+        </ul>
+
+        <h3 id="airdrops-e-tokens-gratis">Airdrops e “tokens grátis”</h3>
+        <p>“Parabéns! Você tem 0,5 BTC para resgatar.” Para “resgatar”, é só conectar a carteira ou digitar as palavras. Ninguém te dá dinheiro de graça na internet: o presente é a isca.</p>
+
+        <h3 id="romance-e-abate-do-porco">Romance e “abate do porco”</h3>
+        <p>Alguém lindo e simpático puxa conversa por “engano” no WhatsApp ou num app de namoro. Vira amizade, vira romance, e um dia a pessoa mostra como “ficou rica” numa plataforma de investimentos. Você começa com pouco, vê o saldo crescer na tela… e, quando tenta sacar, aparecem “taxas” e “impostos” sem fim. O saldo nunca existiu. Esse golpe tem até nome em inglês: <em>pig butchering</em> (o porco é engordado antes do abate).</p>
+
+        <h3 id="recuperamos-suas-criptomoedas">“Recuperamos suas criptomoedas”</h3>
+        <p>Depois de cair num golpe, a vítima recebe a oferta de um “escritório especializado” ou um “hacker do bem” que promete recuperar o dinheiro mediante uma taxa adiantada. É o <strong>segundo</strong> golpe. Transações em bitcoin não têm volta, e quem promete reverter está mentindo.</p>
+
+        <h3 id="troca-de-chip-sim-swap">Troca de chip (SIM swap)</h3>
+        <p>O golpista convence a operadora a transferir o seu número para um chip dele. A partir daí, recebe todos os seus códigos por SMS e entra nas suas contas.</p>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Proteja suas contas</p>
+          <p>Use um <strong>aplicativo autenticador</strong> para a verificação em duas etapas, em vez de SMS. Coloque um PIN no chip do celular e senhas diferentes em cada serviço (um gerenciador de senhas ajuda muito).</p>
+        </div>
+
+        <h3 id="oi-mae-troquei-de-numero">“Oi, mãe, troquei de número”</h3>
+        <p>Clássico brasileiro: um “parente” com foto de perfil conhecida diz que trocou de número e precisa de um PIX urgente, ou de uns sats, ou “daquelas palavras do presente”. <strong>Ligue para o número antigo</strong> ou pergunte algo que só a pessoa saberia. E lembre: ninguém da família precisa das suas palavras, nem quem te deu o presente.</p>
+
+        <h3 id="virus-que-troca-o-endereco">Vírus que troca o endereço</h3>
+        <p>Alguns programas maliciosos ficam vigiando a área de transferência do celular ou do computador. Quando você copia um endereço de bitcoin, eles trocam por um endereço do golpista na hora de colar. Por isso, <strong>sempre confira os primeiros e os últimos caracteres</strong> do endereço depois de colar.</p>
+
+        <h3 id="carteira-de-hardware-que-chega-pronta">Carteira de hardware que chega “pronta”</h3>
+        <p>Carteiras físicas (aqueles aparelhos parecidos com um pendrive) são ótimas, mas devem ser compradas <strong>direto do fabricante</strong>. Se a sua chegar com um cartão já preenchido com 12 ou 24 palavras, dizendo “use estas”, é golpe: quem mandou o cartão tem uma cópia. Uma carteira de verdade sempre gera palavras <strong>novas</strong> na sua frente.</p>
+        <p>Percebeu a semelhança com o seu presente? O seu cartão-cofre também foi preenchido por outra pessoa. A diferença é que foi alguém da família, que você conhece, e que te contou isso abertamente. Mesmo assim, a regra é a mesma: palavras que outra pessoa viu não são 100% suas. É exatamente por isso que existe a missão <a href="independencia.html">Independência</a>.</p>
+
+        <h3 id="o-golpe-mais-antigo-falar-demais">O golpe mais antigo: falar demais</h3>
+        <p>Nem todo perigo vem da internet. Contar para todo mundo quanto você tem em bitcoin pode atrair gente mal-intencionada, inclusive pessoalmente. Discrição é uma camada de segurança. “Tenho um pouquinho, estou aprendendo” é uma ótima resposta.</p>
+
+        <h2 id="treino-golpe-ou-nao"><span aria-hidden="true">🕵️</span> Treino: golpe ou não?</h2>
+        <p>Agora é com você. Leia cada situação e decida. Algumas são golpe, outras são completamente normais: o objetivo é treinar o olhar, não ficar com medo de tudo.</p>
+        <!-- Jogo "Golpe ou não?": montado pelo js/ferramentas.js com as situações de js/golpes-dados.js -->
+        <div data-ferramenta="golpe-ou-nao"></div>
+
+        <h2 id="os-sinais-de-alerta"><span aria-hidden="true">🚩</span> Os sinais de alerta</h2>
+        <p>Se aparecer <strong>um</strong> destes, pare e pense. Se aparecerem dois, pode apostar que é golpe:</p>
+        <ul>
+          <li>Pede as suas <strong>12 palavras</strong>, uma foto do cartão ou um “código de acesso” da carteira.</li>
+          <li>Promete <strong>lucro garantido</strong>, alto ou rápido (“10% ao mês”, “o dobro em 24 horas”).</li>
+          <li>Tem <strong>pressa</strong>: “só hoje”, “últimas vagas”, “sua conta vai ser bloqueada”.</li>
+          <li>Pede <strong>sigilo</strong>: “não conte para ninguém”, “seu gerente não pode saber”.</li>
+          <li>O contato veio <strong>de lá para cá</strong>: ninguém de suporte começa conversa no privado.</li>
+          <li>Link encurtado, site com nome “quase igual” ou app com nome estranho.</li>
+          <li>Pede para instalar um programa de “acesso remoto” para “te ajudar”.</li>
+          <li>Usa um <strong>famoso</strong> (ou um parente) que não confirma nada por outro canal.</li>
+        </ul>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Por que golpista adora pressa</p>
+          <p>Pressa desliga a parte do cérebro que desconfia. Todo golpe tenta te fazer agir <strong>antes</strong> de pensar. Por isso, a melhor defesa é simples: “vou pensar e te respondo amanhã”. Golpe não sobrevive a uma noite de sono e a uma conversa com alguém de confiança.</p>
+        </div>
+
+        <h2 id="cai-num-golpe-e-agora"><span aria-hidden="true">🆘</span> Caí num golpe. E agora?</h2>
+        <p>Acontece com gente inteligente, todos os dias. Vergonha não ajuda; agir rápido ajuda.</p>
+        <ol>
+          <li><strong>Pare.</strong> Não mande mais nada, nem para “liberar” ou “recuperar” o que já foi.</li>
+          <li><strong>Se as palavras vazaram</strong>, considere a carteira comprometida. Se ainda houver saldo, mova para uma carteira <strong>nova</strong> imediatamente (veja a missão <a href="independencia.html">Independência</a>) ou peça ajuda pessoalmente a alguém de confiança.</li>
+          <li><strong>Troque senhas</strong> e ative o app autenticador nas contas envolvidas. Se instalou algum programa a pedido do golpista, desinstale e procure ajuda para limpar o aparelho.</li>
+          <li><strong>Avise a família.</strong> O golpista costuma tentar com os parentes também.</li>
+          <li><strong>Registre um boletim de ocorrência</strong> (muitos estados aceitam B.O. pela internet) e guarde prints das conversas, endereços e comprovantes.</li>
+          <li><strong>Denuncie o perfil</strong> na rede social ou no app, e avise a corretora, se uma estiver envolvida.</li>
+          <li><strong>Desconfie de quem oferecer recuperação.</strong> É o golpe número dois.</li>
+        </ol>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Seja realista</p>
+          <p>Transações em bitcoin <strong>não podem ser desfeitas</strong>. Não há banco central, gerente ou juiz capaz de apertar “estornar”. Em alguns casos a polícia consegue identificar os golpistas, mas recuperar o valor é raro. A melhor proteção é a prevenção.</p>
+        </div>
+
+        <h2 id="resumo-da-missao"><span aria-hidden="true">🎯</span> Resumo da missão</h2>
+        <ul>
+          <li>Quem pede as 12 palavras é golpista. Sem exceção, sem “mas”.</li>
+          <li>Lucro garantido, pressa, sigilo e contato que veio de lá para cá são os sinais clássicos.</li>
+          <li>Apps só da loja oficial; sites digitados por você; endereço sempre conferido no começo e no fim.</li>
+          <li>App autenticador em vez de SMS; discrição sobre quanto você tem.</li>
+          <li>Na dúvida, pergunte <strong>pessoalmente</strong> para <span data-nome-presenteador>Nuan</span> ou para alguém de confiança. Uma conversa calma vale mais que qualquer “oportunidade”.</li>
+        </ul>
+      </article>
+
+      <!-- QUIZ: montado pelo js/app.js a partir de js/quizzes.js -->
+      <div class="secao-quiz">
+        <div data-quiz="golpes"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: fica travado até a pessoa passar no quiz -->
+      <div data-concluir="golpes"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → golpes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/golpes-dados.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

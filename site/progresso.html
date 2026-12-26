@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  MEU PROGRESSO (progresso.html): nível, XP, missões, conquistas, nome e emoji.
+  O painel inteiro é montado pelo js/app.js dentro de <div data-painel>.
+  Tudo fica salvo só no navegador da pessoa (localStorage), sem servidor.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu progresso · btc2myfamily</title>
+  <meta name="description" content="Seu nível, XP, missões concluídas e conquistas. Fica salvo só neste aparelho.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner conteiner-estreito">
+        <p class="sobretitulo">Só seu</p>
+        <h1>Meu progresso</h1>
+        <p class="intro">Seu nível, seu XP e as suas conquistas. Fica guardado só neste navegador, neste aparelho: sem login e sem ninguém espiando.</p>
+      </div>
+    </header>
+    <div class="conteiner conteiner-estreito" style="padding-block:2rem 4rem">
+      <div data-painel></div>
+      <noscript><p class="caixa-aviso">Para ver o seu progresso, o JavaScript do navegador precisa estar ligado.</p></noscript>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="js/dados.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/ferramentas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

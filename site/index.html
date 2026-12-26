@@ -1,0 +1,230 @@
+<!doctype html>
+<!--
+  PÁGINA INICIAL (index.html)
+  O que dá para editar aqui: os textos entre as tags (títulos, parágrafos,
+  perguntas frequentes). As missões e as 3 regras vêm de js/dados.js.
+  Quem deu o presente: mude em js/app.js (NOME_DE_QUEM_DEU).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>btc2myfamily · Você ganhou bitcoin de presente!</title>
+  <meta name="description" content="Você ganhou bitcoin de presente! Aprenda no seu ritmo o que é Bitcoin, como guardar o seu com segurança e por que ele existe. Sem pressa e sem ninguém tentando te vender nada.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Você ganhou bitcoin de presente!">
+  <meta property="og:description" content="Missões curtas, quizzes e ferramentas para a família aprender Bitcoin com calma e segurança.">
+  <meta property="og:image" content="https://btc2myfamily.io/img/og.png">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ===== HERÓI ===== -->
+    <section class="heroi" aria-labelledby="titulo-heroi">
+      <div class="conteiner heroi-grade">
+        <div>
+          <p class="selo selo-branco"><span aria-hidden="true">🎄</span> Presente de Natal 2026</p>
+          <h1 id="titulo-heroi" style="margin-top:1.25rem">Você ganhou <span class="rabisco">bitcoin</span> de presente!</h1>
+          <p class="intro">E agora? Aqui você aprende, no seu ritmo, o que é Bitcoin, como guardar o seu com segurança e por que ele existe. Sem pressa, sem enrolação e sem ninguém tentando te vender nada.</p>
+          <div class="acoes">
+            <a class="botao botao-grande" href="missoes/seu-presente.html">Começar pela missão 1 <span aria-hidden="true">→</span></a>
+            <a class="botao botao-secundario botao-grande" href="presente.html"><span aria-hidden="true">✉️</span> Abriu o envelope?</a>
+          </div>
+          <p class="nota-seguranca"><span aria-hidden="true">🛡️</span> Este site nunca vai pedir suas 12 palavras. Ninguém legítimo pede.</p>
+        </div>
+        <div class="heroi-presente">
+          <!-- Ilustração da caixa de presente (desenho, não precisa mexer) -->
+          <svg viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <defs><pattern id="pontinhos" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#FCA43D"/><circle cx="16" cy="16" r="2.6" fill="#FCA43D"/></pattern></defs>
+            <ellipse cx="180" cy="318" rx="126" ry="13" fill="#1B1530" opacity=".12"/>
+            <path class="brilho" d="M300 40l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#FCA43D"/>
+            <path class="brilho" style="animation-delay:1.1s" d="M60 50l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#10B981"/>
+            <circle class="brilho" style="animation-delay:.6s" cx="250" cy="22" r="6" fill="#E11D48"/>
+            <circle class="brilho" style="animation-delay:1.7s" cx="30" cy="150" r="5" fill="#F7931A"/>
+            <g class="flutua">
+              <rect x="62" y="150" width="236" height="160" rx="20" fill="#F7931A" stroke="#1B1530" stroke-width="4"/>
+              <rect x="66" y="154" width="228" height="152" rx="17" fill="url(#pontinhos)" opacity=".55"/>
+              <path d="M66 176h228" stroke="#DB7406" stroke-width="4" opacity=".5"/>
+              <rect x="44" y="110" width="272" height="54" rx="16" fill="#FCA43D" stroke="#1B1530" stroke-width="4"/>
+              <path d="M56 124h248" stroke="#FFDBA8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+              <rect x="160" y="110" width="40" height="200" fill="#E11D48" stroke="#1B1530" stroke-width="4"/>
+              <path d="M172 116v188" stroke="#FB7185" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+              <circle cx="180" cy="236" r="34" fill="#FFFAF3" stroke="#1B1530" stroke-width="4"/>
+              <circle cx="180" cy="236" r="26" fill="#F7931A" stroke="#1B1530" stroke-width="3"/>
+              <g fill="none" stroke="#1B1530" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(12 180 236)">
+                <path d="M173 224v24"/><path d="M173 224h9a6 6 0 0 1 0 12h-9"/><path d="M173 236h10.5a6 6 0 0 1 0 12H173"/><path d="M177 219.5v4.5M182.5 219.5v4.5M177 248v4.5M182.5 248v4.5"/>
+              </g>
+              <path d="M180 110c-14-30-62-44-62-14 0 22 36 24 62 14z" fill="#E11D48" stroke="#1B1530" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M180 110c14-30 62-44 62-14 0 22-36 24-62 14z" fill="#E11D48" stroke="#1B1530" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M136 92c8-6 22-2 34 12M224 92c-8-6-22-2-34 12" stroke="#FB7185" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <rect x="166" y="98" width="28" height="24" rx="9" fill="#BE123C" stroke="#1B1530" stroke-width="4"/>
+              <g transform="rotate(-10 92 228)">
+                <rect x="20" y="206" width="78" height="44" rx="10" fill="#FFFAF3" stroke="#1B1530" stroke-width="3.5"/>
+                <circle cx="32" cy="228" r="4" fill="#1B1530"/>
+                <path d="M44 222h42M44 234h30" stroke="#ADA6D2" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preço do bitcoin ao vivo (opcional): o js/ferramentas.js preenche este espaço, se existir. -->
+    <div class="conteiner"><div data-ferramenta="preco-bitcoin"></div></div>
+
+    <!-- ===== AS 3 REGRAS DE OURO (texto igual ao de js/dados.js) ===== -->
+    <section class="secao" id="regras" aria-labelledby="titulo-regras">
+      <div class="conteiner">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Antes de tudo</p>
+          <h2 id="titulo-regras">As 3 regras de ouro</h2>
+          <p>Se você lembrar de uma coisa só deste site, que sejam estas três.</p>
+        </div>
+        <ol class="regras">
+          <li class="regra">
+            <span class="regra-num" aria-hidden="true">1</span>
+            <h3>Nunca mostre, fotografe ou digite suas 12 palavras em lugar nenhum.</h3>
+            <p>Nem em foto, nem em site, nem para “suporte”. Quem tem as palavras tem o dinheiro. A única exceção, um dia, é a missão Independência: dentro de um app de carteira confiável, uma vez só.</p>
+          </li>
+          <li class="regra">
+            <span class="regra-num" aria-hidden="true">2</span>
+            <h3>Ninguém de “suporte” vai te procurar: quem procura é golpista.</h3>
+            <p>Bitcoin não tem SAC, gerente nem central de atendimento. Na dúvida, pergunte pessoalmente para quem te deu o presente.</p>
+          </li>
+          <li class="regra">
+            <span class="regra-num" aria-hidden="true">3</span>
+            <h3>Bitcoin oscila muito: pense em anos, não em dias.</h3>
+            <p>O preço pode cair pela metade e ficar assim por muito tempo. Aprenda com calma e não conte com esse dinheiro para amanhã.</p>
+          </li>
+        </ol>
+        <p style="margin-top:2rem">Quer entender o porquê de cada uma? <a href="missoes/seu-presente.html">A missão do presente explica em 10 minutos.</a></p>
+      </div>
+    </section>
+
+    <!-- ===== A JORNADA (a grade de missões é montada pelo js/app.js) ===== -->
+    <section class="secao secao-tingida" id="jornada" aria-labelledby="titulo-jornada">
+      <div class="conteiner">
+        <div class="secao-cabeca">
+          <p class="sobretitulo"><span data-total="missoes">10</span> missões curtas</p>
+          <h2 id="titulo-jornada">A jornada</h2>
+          <p>Do “o que é isso?” até “sou dono do meu dinheiro”, no seu ritmo. Cada missão leva de 8 a 20 minutos e quase todas têm um quiz rapidinho no final.</p>
+        </div>
+        <div data-missoes></div>
+        <div class="acoes"><a class="botao botao-secundario" href="jornada.html">Ver o mapa completo <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ===== COMO O PRESENTE FOI FEITO ===== -->
+    <section class="secao" id="como-foi-feito" aria-labelledby="titulo-feito">
+      <div class="conteiner">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Feito à mão, com carinho</p>
+          <h2 id="titulo-feito">Como o seu presente foi feito</h2>
+          <p>Nenhum celular, nenhuma empresa e nenhuma nuvem: a sua carteira nasceu de um dado, num computador desligado da internet.</p>
+        </div>
+        <ol class="como-feito">
+          <li class="cartao"><span class="cartao-icone" aria-hidden="true">🎲</span><h3>Um dado de 20 faces</h3><p>Umas 40 rolagens de um dado de RPG geraram a sorte que ninguém consegue adivinhar.</p></li>
+          <li class="cartao"><span class="cartao-icone" aria-hidden="true">💻</span><h3>Um notebook sem internet</h3><p>As palavras foram calculadas offline, com uma ferramenta de código aberto, e conferidas num segundo programa.</p></li>
+          <li class="cartao"><span class="cartao-icone" aria-hidden="true">✍️</span><h3>Papel e caneta</h3><p>Sem impressora, sem foto, sem nuvem: as 12 palavras foram escritas à mão no seu cartão-cofre.</p></li>
+        </ol>
+        <div class="acoes">
+          <a class="botao botao-secundario" href="sobre.html">A história completa <span aria-hidden="true">→</span></a>
+          <a href="missoes/chaves-e-carteiras.html">Como um dado vira 12 palavras</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FERRAMENTAS ===== -->
+    <section class="secao secao-tingida" id="ferramentas" aria-labelledby="titulo-ferramentas">
+      <div class="conteiner">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Aprender brincando</p>
+          <h2 id="titulo-ferramentas">Ferramentas</h2>
+          <p>Calculadoras e joguinhos que rodam no seu navegador. Nenhum deles pede dados pessoais, e nenhum pede as suas palavras.</p>
+        </div>
+        <ul class="grade-3 lista-limpa">
+          <li class="cartao cartao-link"><span class="cartao-icone" aria-hidden="true">🧮</span><h3><a class="esticado" href="ferramentas.html">Calculadora de sats</a></h3><p>Quanto vale o seu presente em reais? E 1 real em sats?</p></li>
+          <li class="cartao cartao-link"><span class="cartao-icone" aria-hidden="true">⛏️</span><h3><a class="esticado" href="ferramentas.html">Mini-minerador</a></h3><p>Tente “achar um bloco” e sinta por que minerar dá trabalho.</p></li>
+          <li class="cartao cartao-link"><span class="cartao-icone" aria-hidden="true">🕵️</span><h3><a class="esticado" href="ferramentas.html">Golpe ou não?</a></h3><p>Mensagens parecidas com as de verdade para treinar o seu faro antigolpe.</p></li>
+          <li class="cartao cartao-link"><span class="cartao-icone" aria-hidden="true">🫠</span><h3><a class="esticado" href="ferramentas.html">Calculadora da inflação</a></h3><p>Veja quanto R$ 100 de anos atrás valem hoje.</p></li>
+        </ul>
+        <div class="acoes"><a class="botao botao-secundario" href="ferramentas.html">Todas as ferramentas <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ===== PERGUNTAS FREQUENTES ===== -->
+    <section class="secao" id="perguntas" aria-labelledby="titulo-perguntas">
+      <div class="conteiner conteiner-estreito">
+        <div class="secao-cabeca centro">
+          <p class="sobretitulo">Dúvidas de quem acabou de ganhar</p>
+          <h2 id="titulo-perguntas">Perguntas frequentes</h2>
+        </div>
+        <details class="pergunta">
+          <summary>Isso é golpe?</summary>
+          <p>Não, e é ótimo que você tenha perguntado! Este site não vende nada, não pede dinheiro e nunca vai pedir as suas 12 palavras. Quem te deu o presente é da família e está aí para responder pessoalmente.</p>
+          <p>Desconfiar é o primeiro passo para não cair em golpe de verdade. Treine o seu faro na missão <a href="missoes/golpes.html">Golpes: como não cair em nenhum</a>.</p>
+        </details>
+        <details class="pergunta">
+          <summary>E se eu perder o cartão?</summary>
+          <p>Os sats não moram no cartão: eles ficam registrados na rede Bitcoin. O cartão-cofre guarda a <strong>chave</strong>. Se ele sumir e não existir outra cópia das palavras, ninguém consegue recuperar o dinheiro, nem quem te deu o presente. E quem achar o cartão pode levar tudo.</p>
+          <p>Por isso: guarde em lugar seco e escondido (a <a href="missoes/seu-presente.html">missão do presente</a> ensina como) e, quando estiver pronto, faça a missão <a href="missoes/independencia.html">Independência</a>.</p>
+        </details>
+        <details class="pergunta">
+          <summary>E se o bitcoin cair?</summary>
+          <p>Vai cair, e vai subir, muitas vezes. Em 2018 e em 2022, o preço caiu mais de 70% e levou anos para se recuperar. Não existe garantia nenhuma de que vai voltar a subir.</p>
+          <p>Por isso, pense em anos, não em dias, e nunca coloque no bitcoin um dinheiro que vai te fazer falta. Entenda o porquê na missão <a href="missoes/bitcoin.html">Bitcoin: o dinheiro que ninguém controla</a>.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Posso transformar em reais?</summary>
+          <p>Pode, quando quiser: o bitcoin é seu. Dá para vender numa corretora brasileira e receber via PIX. Antes, aprenda com calma na missão <a href="missoes/comprar-e-vender.html">Comprar e vender no Brasil</a>.</p>
+          <p>E cuidado com quem oferece “ajuda para sacar” ou pede as suas palavras para “liberar” o dinheiro: é golpe clássico.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Preciso declarar no Imposto de Renda?</summary>
+          <p>Para um presente pequeno, provavelmente não. Pelas regras vigentes em 2026, criptoativos entram na declaração (ficha Bens e Direitos) quando o valor de aquisição chega a R$ 5.000, e vender até R$ 35.000 por mês (somando todas as criptomoedas) é isento de imposto sobre o lucro. Doações também podem ter ITCMD, um imposto estadual com regras e limites de isenção que mudam de estado para estado.</p>
+          <p>Regras mudam: confira no site da Receita Federal ou com um contador. O básico está na missão <a href="missoes/comprar-e-vender.html">Comprar e vender no Brasil</a>.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Quem mais sabe as minhas palavras?</summary>
+          <p>Só quem criou a sua carteira: <span data-nome-presenteador>quem te deu o presente</span> viu as palavras na hora de escrever o cartão. Nenhuma cópia digital foi feita (sem foto, sem impressora, notebook sem internet), e este site não sabe nem tem como saber.</p>
+          <p>Para ser 100% dono, faça a missão <a href="missoes/independencia.html">Sua independência começa aqui</a>: você cria uma carteira nova, que só você conhece, e passa os sats para lá. É exatamente isso que quem te deu o presente quer.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Preciso de login ou senha para usar o site?</summary>
+          <p>Não. É só abrir e ler. O seu progresso (missões, quizzes, XP e conquistas) fica guardado só no seu navegador, neste aparelho. Veja em <a href="progresso.html">Meu progresso</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== CHAMADA FINAL ===== -->
+    <section class="secao" aria-labelledby="titulo-final" style="padding-top:0">
+      <div class="conteiner">
+        <div class="chamada-final">
+          <span class="grande-emoji" aria-hidden="true">🎁</span>
+          <h2 id="titulo-final">Bora abrir o presente de verdade?</h2>
+          <p>A primeira missão leva 10 minutos e é a mais importante de todas. Depois, siga no seu ritmo.</p>
+          <div class="acoes centro">
+            <a class="botao botao-grande" href="missoes/seu-presente.html">Começar agora <span aria-hidden="true">→</span></a>
+            <a class="botao botao-secundario botao-grande" href="presente.html"><span aria-hidden="true">✉️</span> Abriu o envelope?</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="js/dados.js"></script>
+  <script src="js/ferramentas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<!--
+  MISSÃO 6 DE 10: Enviar e receber sem medo (missoes/enviar-e-receber.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui:
+   - o "Resumo rápido" (lista logo no começo);
+   - o texto da missão, dentro de <article class="texto"> ... </article>.
+  O topo (emoji, título, tempo, XP), o índice "Nesta missão", o quiz, o botão
+  "Concluir missão" e os links anterior/próxima são montados sozinhos pelo
+  js/app.js a partir de js/dados.js e js/quizzes.js (slug: enviar-e-receber).
+  Os blocos (avisos, passos, tabela...) estão explicados em docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enviar e receber sem medo · btc2myfamily</title>
+  <meta name="description" content="Como receber e mandar bitcoin com segurança, quanto custa, quanto tempo demora e o que é a Lightning.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="enviar-e-receber">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js (não precisa escrever nada aqui) -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO: as ideias principais da missão -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Para receber, basta passar um endereço ou QR code. Ele é público, como uma chave PIX: ninguém tira dinheiro com ele.</li>
+          <li>Ao enviar, confira o começo e o fim do endereço e, em valores altos, mande um teste pequeno antes. Não existe estorno.</li>
+          <li>A taxa depende do tamanho da transação e da fila do momento, não do valor. Uma confirmação leva uns 10 minutos, em média.</li>
+          <li>Para pagamentos pequenos e instantâneos, existe a Lightning, a camada rápida do Bitcoin.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> do texto -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>Mandar bitcoin lembra um pouco o PIX: funciona de madrugada, no domingo e no Natal, sem pedir licença a banco nenhum. Mas tem uma diferença enorme: <strong>não existe estorno</strong>. Não tem gerente, não tem SAC, não tem “devolução por engano”.</p>
+        <p>Isso não é motivo para medo, e sim para método. Com meia dúzia de hábitos simples, você envia e recebe com a mesma tranquilidade com que paga a feira. Bora aprender quais são.</p>
+        <h2 id="receber-o-endereco-e-como-uma-chave-pix"><span aria-hidden="true">📬</span> Receber: o endereço é como uma chave PIX</h2>
+        <p>Para alguém te mandar bitcoin, você só precisa passar um <strong>endereço</strong>, ou o <strong>QR code</strong> dele. No aplicativo de carteira, é o botão “Receber”.</p>
+        <p>O endereço é <strong>público</strong>. É como uma chave PIX aleatória ou o CEP da sua casa: serve para o dinheiro chegar até você, mas não permite que ninguém tire nada. Pode mandar por mensagem, imprimir, colocar num cartaz.</p>
+        <p>E repare: para receber, você <strong>não precisa das 12 palavras</strong>. Elas só servem para gastar. Se alguém disser que precisa delas para “liberar” um pagamento, é golpe.</p>
+        <h3 id="um-endereco-novo-a-cada-recebimento">Um endereço novo a cada recebimento</h3>
+        <p>A blockchain é pública. Se você usar sempre o mesmo endereço, qualquer pessoa que o conheça consegue ver todos os seus recebimentos e o seu saldo, como se você entregasse o extrato junto com a chave PIX.</p>
+        <p>Por isso, as boas carteiras mostram um <strong>endereço novo a cada vez</strong> que você toca em “Receber”. Todos nascem das mesmas 12 palavras, então todos são seus e todos voltam se um dia você restaurar a carteira. O endereço antigo continua funcionando; só não é o ideal para a sua privacidade.</p>
+        <h2 id="anatomia-de-um-endereco"><span aria-hidden="true">🔎</span> Anatomia de um endereço</h2>
+        <p>Os endereços de bitcoin começam de jeitos diferentes, conforme a “geração”: <code>1...</code> (o formato original, de 2009), <code>3...</code>, <code>bc1q...</code> (o SegWit nativo, de 2017) e <code>bc1p...</code> (o Taproot, de 2021). <strong>O seu começa com <code>bc1q</code>.</strong> Qualquer carteira moderna envia para todos esses formatos. Os que começam com <code>bc1</code> têm duas vantagens: só usam letras minúsculas e números, sem os caracteres que mais confundem (como “i”, “o”, “b” e “1” depois do começo), e têm um <strong>dígito verificador</strong> embutido. Se você errar uma letra, a carteira percebe e recusa o endereço, igual a um CPF digitado errado.</p>
+        <p>Toque em cada parte do endereço abaixo e veja o que ela significa:</p>
+        <div data-ferramenta="endereco"></div>
+        <h2 id="enviar-confira-teste-confirme"><span aria-hidden="true">✉️</span> Enviar: confira, teste, confirme</h2>
+        <p>Enviar é o momento que pede atenção. Antes de apertar o botão, siga o checklist:</p>
+        <ul>
+          <li><strong>Copie, não digite.</strong> Use o QR code ou copiar e colar. Digitar à mão é pedir para errar.</li>
+          <li><strong>Confira o começo e o fim.</strong> Depois de colar, compare os primeiros e os últimos 5 ou 6 caracteres com o endereço original. Existem vírus que trocam o endereço na hora em que você copia e cola, e a troca passa despercebida para quem não confere.</li>
+          <li><strong>Confirme por outro caminho.</strong> Para valores importantes, peça à pessoa que confirme o endereço numa ligação ou pessoalmente.</li>
+          <li><strong>Valor alto? Mande um teste.</strong> Envie um valor pequeno primeiro, espere chegar e só então mande o resto. Gastar uma taxa a mais é barato perto de errar tudo.</li>
+          <li><strong>Olhe a unidade.</strong> 0,001 BTC são 100.000 sats; 0,01 BTC são 1.000.000. Uma vírgula fora do lugar muda tudo.</li>
+        </ul>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Não tem volta</p>
+          <p>Transação confirmada é definitiva. No PIX ainda existe o Mecanismo Especial de Devolução para golpes; no Bitcoin, não existe nada parecido. Se mandou para o endereço errado, a única esperança é a boa vontade de quem recebeu.</p>
+        </div>
+        <h2 id="taxas-um-pedagio-cobrado-por-espaco"><span aria-hidden="true">💸</span> Taxas: um pedágio cobrado por espaço</h2>
+        <p>Cada transação paga uma <strong>taxa</strong> para o minerador que a coloca num bloco. E aqui vem uma surpresa: a taxa não depende do valor enviado, e sim do <strong>espaço</strong> que a transação ocupa no bloco.</p>
+        <p>Esse espaço é medido em <em>vbytes</em> (vB), e o preço é dado em <strong>sat/vB</strong> (satoshis por vbyte). Uma transação simples ocupa uns 140 vB. Então:</p>
+        <ul>
+          <li>com a rede calma, a 2 sat/vB, a taxa fica em uns 280 sats;</li>
+          <li>com a rede movimentada, a 50 sat/vB, chega a uns 7.000 sats.</li>
+        </ul>
+        <p>Mandar 1.000 sats ou 1 bitcoin custa praticamente a mesma taxa. Para valores grandes, a taxa é um troco. Para valores muito pequenos, ela pode comer uma boa parte do que você manda. É aí que entra a Lightning, que você vai ver daqui a pouco.</p>
+        <h3 id="a-fila-do-mempool">A fila do mempool</h3>
+        <p>As transações que ainda não entraram num bloco esperam numa espécie de sala de espera chamada <strong>mempool</strong>. Como cada bloco tem espaço limitado, os mineradores escolhem primeiro quem paga mais por vbyte. É como a fila de um ônibus lotado em que quem paga um pouco mais embarca antes.</p>
+        <p>Quando muita gente quer usar a rede ao mesmo tempo, a fila cresce e as taxas sobem. Quando a rede está calma, até a taxa mínima passa rapidinho. As carteiras costumam oferecer três opções: econômica, normal e rápida. Brinque com o simulador:</p>
+        <div data-ferramenta="taxas"></div>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Não estranhe o “troco”</p>
+          <p>Ao olhar uma transação sua, você pode ver o dinheiro indo para dois endereços: o de quem recebeu e outro, que também é seu. É o <strong>troco</strong>, que a carteira manda de volta para você automaticamente, como a nota que volta do caixa da padaria. É normal.</p>
+        </div>
+        <h2 id="confirmacoes-quanto-tempo-demora"><span aria-hidden="true">⏳</span> Confirmações: quanto tempo demora</h2>
+        <p>Logo depois de enviada, a transação fica <strong>pendente</strong> (ou “não confirmada”), esperando no mempool. Quando um minerador a coloca num bloco, ela ganha <strong>1 confirmação</strong>. Cada bloco novo depois disso soma mais uma.</p>
+        <ul>
+          <li>Um bloco sai a cada <strong>10 minutos, em média</strong>. Às vezes em 2 minutos, às vezes em 40.</li>
+          <li>Com taxa baixa num dia de fila grande, a espera pode durar horas, ou até dias.</li>
+          <li>Para valores pequenos, 1 ou 2 confirmações bastam. Para valores altos, o costume é esperar <strong>6</strong>, cerca de uma hora.</li>
+          <li>Pagamento pendente ainda pode ser substituído. Se for de um desconhecido, só considere recebido depois de confirmar.</li>
+        </ul>
+        <h3 id="transacao-travada-respira">Transação travada? Respira</h3>
+        <p>Enquanto não confirma, o dinheiro não sumiu: ou a transação entra num bloco, ou é descartada, e os sats continuam com quem enviou. Muitas carteiras têm um botão de <strong>“acelerar”</strong> ou <strong>“aumentar taxa”</strong>. Ele usa um recurso chamado <strong>RBF</strong> (<em>Replace-By-Fee</em>, “substituir pela taxa”): manda a mesma transação de novo, pagando mais, para furar a fila.</p>
+        <h2 id="acompanhe-pelo-mempool-space"><span aria-hidden="true">🔭</span> Acompanhe pelo mempool.space</h2>
+        <p>O site <a href="https://mempool.space">mempool.space</a> é uma janela pública para a blockchain. Lá você cola um endereço ou o código de uma transação (o <em>txid</em>, que a carteira mostra nos detalhes) e vê:</p>
+        <ul>
+          <li>se a transação ainda está pendente ou já foi confirmada, e quantas confirmações tem;</li>
+          <li>quanto de taxa foi pago;</li>
+          <li>como está a fila agora e quanto custa uma taxa econômica ou rápida.</li>
+        </ul>
+        <p>É seguro: tudo ali já é público, e o site não pede nada seu. Só digite o endereço do site com cuidado e desconfie de anúncios no buscador com nomes parecidos.</p>
+        <h2 id="lightning-o-bitcoin-instantaneo"><span aria-hidden="true">⚡</span> Lightning: o bitcoin instantâneo</h2>
+        <p>A <strong>Lightning Network</strong> é uma segunda camada construída em cima do Bitcoin, em funcionamento desde 2018. Em vez de cada pagamento ir para a blockchain, ele passa por canais entre carteiras e chega <strong>em segundos, com taxas de poucos sats</strong>.</p>
+        <p>É perfeita para valores pequenos: o cafezinho, a vaquinha do churrasco, mandar 2.000 sats para o primo. Para guardar valores maiores por muito tempo, o lugar continua sendo a blockchain principal, de preferência numa carteira fria.</p>
+        <p>Algumas diferenças para saber:</p>
+        <ul>
+          <li>Na Lightning, quem recebe costuma gerar uma <strong>fatura</strong> (em inglês, <em>invoice</em>), um código longo que começa com <code>lnbc...</code>, geralmente com valor definido e prazo para vencer. Também existem <strong>endereços Lightning</strong> com cara de e-mail, como <code>nome@exemplo.com</code>.</li>
+          <li>Fatura Lightning não é endereço <code>bc1q</code>. Nem toda carteira entende os dois, então confira o que a sua aceita.</li>
+          <li>Existem carteiras Lightning de custódia, em que uma empresa guarda as chaves, e de autocustódia, como a Phoenix. A regra da missão passada vale aqui também: chave que não é sua, bitcoin que não é seu.</li>
+          <li>Nas carteiras Lightning de autocustódia, o primeiro recebimento costuma pagar uma taxa para abrir o canal, que pode comer boa parte de um valor bem pequeno. Para o seu primeiro treino, uma carteira comum, da rede principal, é mais simples.</li>
+        </ul>
+        <h2 id="seu-primeiro-recebimento-de-teste"><span aria-hidden="true">🧪</span> Seu primeiro recebimento de teste</h2>
+        <p>Nada ensina mais que fazer. Que tal um treino com poucos sats, usando uma <strong>carteira de treino</strong> separada? Assim você pratica sem mexer no seu cartão-cofre.</p>
+        <ol class="passos">
+          <li><strong>Combine com alguém de confiança</strong> Peça a <span data-nome-presenteador>Nuan</span>, ou a outra pessoa da família, para te mandar alguns milhares de sats de treino.</li>
+          <li><strong>Instale uma carteira de treino</strong> Baixe um aplicativo de carteira conhecido <strong>na loja oficial</strong> do celular, conferindo o nome do desenvolvedor (alguns exemplos: BlueWallet, o app da Blockstream ou Nunchuk). Crie uma carteira <strong>nova</strong>. Ela vai mostrar 12 palavras novas: anote no papel, sem foto, e guarde separado do cartão-cofre.</li>
+          <li><strong>Toque em Receber</strong> O aplicativo mostra um endereço e um QR code (ou uma fatura, se for Lightning). Repare que, da próxima vez, ele mostra outro.</li>
+          <li><strong>Passe o endereço</strong> Mostre o QR code pessoalmente ou copie e mande por mensagem. É público, pode mandar. Peça para a pessoa conferir com você o começo e o fim.</li>
+          <li><strong>Acompanhe a chegada</strong> O valor aparece como pendente no aplicativo. Cole o endereço no <a href="https://mempool.space">mempool.space</a> e acompanhe até a primeira confirmação.</li>
+          <li><strong>Agora faça o caminho de volta</strong> Devolva uma parte para a pessoa: peça o endereço dela, confira o começo e o fim, escolha a taxa econômica e veja quanto custou.</li>
+        </ol>
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">As palavras do cartão-cofre ficam fora do treino</p>
+          <p>Neste treino, você não digita as palavras do cartão-cofre em lugar nenhum. Esse passo tem missão própria, a <a href="independencia.html">Independência</a>, feita com calma e num aplicativo confiável. E lembre: ninguém precisa das suas palavras para te mandar dinheiro.</p>
+        </div>
+        <h2 id="erros-comuns-e-como-evitar"><span aria-hidden="true">🚧</span> Erros comuns (e como evitar)</h2>
+        <ul>
+          <li><strong>Rede errada.</strong> Ao sacar de uma corretora, escolha a rede <strong>Bitcoin</strong> (às vezes aparece como “BTC” ou “Bitcoin mainnet”). Se a lista mostrar opções como BEP20, ERC20 ou outras siglas, elas não são a rede Bitcoin de verdade, e o dinheiro pode se perder.</li>
+          <li><strong>Moeda errada.</strong> Mandar bitcoin para um endereço de outra criptomoeda, ou o contrário, pode ser irrecuperável.</li>
+          <li><strong>Endereço velho de corretora.</strong> Corretoras podem trocar o seu endereço de depósito. Pegue um endereço novo, na hora, em cada depósito.</li>
+          <li><strong>Lightning no lugar errado.</strong> Fatura Lightning é só para carteira que entende Lightning; endereço <code>bc1q</code> é para envio na rede principal.</li>
+          <li><strong>Erro de digitação.</strong> O dígito verificador dos endereços <code>bc1</code> pega a grande maioria dos erros, mas o melhor é nem digitar: use QR code ou copie e cole, e confira o começo e o fim.</li>
+          <li><strong>Taxa no pânico.</strong> Pagar uma taxa absurda com medo de demorar, ou mínima demais num pagamento urgente. Olhe a fila no mempool.space antes de decidir.</li>
+        </ul>
+        <h2 id="resumo-da-missao">Resumo da missão</h2>
+        <ul>
+          <li><strong>Receber</strong> é passar um endereço ou QR code. Ele é público e não dá acesso ao seu dinheiro. Prefira um endereço novo a cada vez.</li>
+          <li><strong>Enviar</strong> pede método: copie e cole, confira começo e fim, teste com pouco em valores altos. Não existe estorno.</li>
+          <li><strong>A taxa</strong> depende do tamanho da transação (sat/vB) e da fila do mempool, não do valor.</li>
+          <li><strong>Confirmação</strong> leva uns 10 minutos, em média. Para valores altos, espere 6. Travou? Use o RBF.</li>
+          <li><strong>Lightning</strong> é para pagamentos pequenos e instantâneos, com faturas próprias.</li>
+          <li>Ninguém precisa das suas 12 palavras para te mandar bitcoin.</li>
+        </ul>
+      </article>
+
+      <!-- QUIZ: montado pelo js/app.js a partir de js/quizzes.js -->
+      <div class="secao-quiz">
+        <div data-quiz="enviar-e-receber"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: fica travado até a pessoa passar no quiz -->
+      <div data-concluir="enviar-e-receber"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

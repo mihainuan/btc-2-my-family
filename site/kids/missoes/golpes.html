@@ -1,0 +1,154 @@
+<!doctype html>
+<!--
+  MISSÃO KIDS 8: DETETIVE ANTI-GOLPE (kids/missoes/golpes.html)
+  ------------------------------------------------------------------
+  O texto da missão está dentro de <article class="texto">: pode editar à vontade.
+  As situações do jogo "Golpe ou não?" ficam em kids/js/golpes-dados.js.
+  As perguntas do quiz ficam em kids/js/quizzes.js.
+  As 3 regras de ouro (<ol data-regras-de-ouro>) vêm de kids/js/dados.js.
+  Regra da versão kids: o envelope com as 12 palavras fica com os pais/responsáveis.
+  Nunca peça à criança para ver, digitar, fotografar ou mostrar as palavras.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detetive anti-golpe · btc2myfamily kids</title>
+  <meta name="description" content="Missão kids: aprenda os truques dos golpistas, os sinais de alerta e o que fazer na dúvida: chamar um adulto de confiança.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="golpes">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+
+      <div class="resumo-rapido" data-ouvir="o resumo">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Quem pede as suas 12 palavras é golpista. Sempre, sem exceção.</li>
+          <li>Pressa, prêmio grátis, segredo e gente “disfarçada” são os truques mais usados.</li>
+          <li>Na dúvida, pare e conte para um adulto de confiança. Pedir ajuda nunca é vergonha.</li>
+        </ul>
+      </div>
+
+      <nav class="indice" data-indice></nav>
+
+      <article class="texto">
+        <!-- 👶 EM UMA FRASE: a ideia da missão para os pequenos -->
+        <div class="pequenos" data-ouvir="a frase da missão">
+          <p class="caixa-titulo">Em uma frase</p>
+          <p>Se alguém pedir as suas palavras secretas, é golpe: não responda e chame um adulto de confiança.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🏰</span> Por que o golpista quer o seu segredo?</h2>
+        <div data-bitinho>
+          <p>Sabia que nem o computador mais forte do mundo consegue adivinhar as 12 palavras de um cofre? São combinações demais!</p>
+        </div>
+        <p>Pense num castelo com muralhas fortíssimas. Nenhum ladrão consegue derrubar.</p>
+        <p>Então o ladrão muda de plano. Ele tenta <strong>enganar o guarda</strong> para abrir o portão.</p>
+        <p>Com o Bitcoin é igual. Ninguém consegue adivinhar as palavras na prática. Mas quem <strong>vê</strong> as palavras consegue levar as moedas.</p>
+        <p>E no Bitcoin não tem botão de desfazer. Moeda que saiu do cofre não volta.</p>
+        <p>Por isso o golpista não tenta quebrar o Bitcoin. Ele tenta <strong>enganar pessoas</strong>. Um detetive esperto percebe o truque antes.</p>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Você sabia?</p>
+          <p>O seu envelope fica guardado com seus pais. Então, se alguém pedir as palavras para você, já sabe: não é para você mandar nada. É para chamar um adulto.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🥇</span> As 3 regras de ouro</h2>
+        <p>Estas três regras protegem o seu cofre. Vale a pena saber de cor:</p>
+        <ol data-regras-de-ouro></ol>
+        <p>Ninguém de verdade pede as suas palavras. Nem o suporte do jogo, nem um site, nem a polícia, nem este site. Nem alguém da família por mensagem.</p>
+
+        <h2><span aria-hidden="true">🎭</span> Os disfarces do golpista</h2>
+        <p>Lembra do lobo da Chapeuzinho Vermelho? Ele se vestiu de vovó para enganar.</p>
+        <p>O golpista faz igual: ele se disfarça de alguém legal. Veja os disfarces mais comuns:</p>
+        <ul>
+          <li><strong><span aria-hidden="true">🛟</span> O falso suporte.</strong> Alguém no chat do jogo diz: “Sou do suporte. Me mande sua senha ou suas palavras para eu te ajudar.” Suporte de verdade nunca pede isso.</li>
+          <li><strong><span aria-hidden="true">🎁</span> O prêmio grátis.</strong> “Você ganhou moedas do jogo! Para pegar, digite suas palavras aqui.” O prêmio é só a isca do anzol.</li>
+          <li><strong><span aria-hidden="true">📱</span> O parente de número novo.</strong> “Oi, sou seu primo, troquei de número. Me manda aquelas palavras?” Qualquer um pode copiar a foto de alguém.</li>
+          <li><strong><span aria-hidden="true">🎬</span> O famoso que “dobra” dinheiro.</strong> Um vídeo diz: “Mande 1 e eu devolvo 2!” O vídeo é falso, às vezes feito com inteligência artificial. Ninguém devolve nada.</li>
+          <li><strong><span aria-hidden="true">🤝</span> O “amigo” que pede segredo.</strong> Alguém muito simpático diz: “Não conta para os seus pais, tá?” Pedido de segredo assim é sinal de perigo.</li>
+          <li><strong><span aria-hidden="true">🪞</span> O site ou app quase igual.</strong> O nome parece o certo, mas uma letrinha muda. Por isso, aplicativo só se baixa com um adulto, na loja oficial.</li>
+        </ul>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Dica de detetive</p>
+          <p>Bitcoin é assunto de família. Não precisa contar para a turma toda quanto você tem. “Tenho um pouquinho e estou aprendendo” é uma ótima resposta.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🚩</span> Os sinais de alerta</h2>
+        <p>Na praia, a bandeira vermelha avisa: hoje não é dia de entrar no mar. Golpe também tem bandeiras vermelhas.</p>
+        <ul class="lista-nao">
+          <li>Pede as suas palavras, uma senha ou uma foto do envelope.</li>
+          <li>Promete prêmio grátis ou dinheiro em dobro.</li>
+          <li>Tem pressa: “só hoje”, “corre”, “última chance”.</li>
+          <li>Pede segredo: “não conta para ninguém”.</li>
+          <li>A pessoa veio falar com você sem você chamar.</li>
+        </ul>
+        <p>Viu um sinal? Pare e pense. Viu dois? É golpe quase com certeza.</p>
+        <p>O golpista adora pressa. Pressa faz a gente agir antes de pensar.</p>
+        <p>Por isso, a melhor resposta é: “Vou perguntar para um adulto.” Golpe não aguenta uma boa conversa com alguém de confiança.</p>
+
+        <div class="desafio-maiores">
+          <p class="caixa-titulo">Desafio dos maiores (12+)</p>
+          <p>Alguns golpes prometem “10% de lucro por mês, garantido”. Isso se chama pirâmide. O esquema paga os primeiros com o dinheiro de quem entra depois. Um dia param de entrar pessoas novas, e tudo desaba.</p>
+          <p>Pense: se alguém soubesse ganhar dinheiro garantido assim, por que contaria para você? Nenhum investimento honesto garante lucro alto. Nem o bitcoin garante nada.</p>
+        </div>
+        <p><span aria-hidden="true">🎓</span> Tem 13 anos ou mais? Quando se sentir pronto(a), veja a <a href="../../missoes/golpes.html">missão completa no site dos adultos</a>.</p>
+
+        <h2><span aria-hidden="true">🕵️</span> Treino de detetive: golpe ou não?</h2>
+        <p>Agora é a sua vez! Leia cada situação e decida se é golpe ou não.</p>
+        <p>Atenção: algumas situações são normais. O objetivo é treinar o olhar, não ter medo de tudo.</p>
+        <div data-ferramenta="golpe-ou-nao"></div>
+
+        <h2><span aria-hidden="true">🆘</span> Caí num golpe. E agora?</h2>
+        <p>Isso acontece até com adultos espertos. Vergonha não ajuda. Contar rápido ajuda muito.</p>
+        <ol class="passos">
+          <li><strong>Pare</strong> Não mande mais nada, nem para “consertar” ou “recuperar”.</li>
+          <li><strong>Conte para um adulto de confiança</strong> Na hora, do jeito que aconteceu. Ninguém vai brigar com quem pede ajuda.</li>
+          <li><strong>Guardem as provas juntos</strong> O adulto pode tirar print da conversa e denunciar o perfil.</li>
+          <li><strong>Desconfie de quem promete “recuperar”</strong> Quem oferece devolver o dinheiro em troca de uma taxa é o golpe número dois.</li>
+        </ol>
+        <p>Se alguém viu as palavras de um cofre, os adultos sabem o que fazer: mudar as moedas para um cofre novo, bem rápido.</p>
+
+        <div class="para-fazer-junto">
+          <p class="caixa-titulo">Para fazer junto</p>
+          <p><strong>Jogo do detetive.</strong> Um adulto inventa mensagens de mentirinha, como “Sou do suporte, me manda sua senha!”. A cada golpe, a criança grita “Golpe!” e diz o que faria.</p>
+          <p><strong>A mão da confiança.</strong> Desenhe a sua mão num papel. Em cada dedo, escreva o nome de um adulto em quem você confia. Esses são os adultos que você chama na dúvida.</p>
+        </div>
+      </article>
+
+      <!-- QUIZ: perguntas em kids/js/quizzes.js (acertar todas dá a conquista "Detetive anti-golpe") -->
+      <div class="secao-quiz">
+        <div data-quiz="golpes"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: fica travado até passar no quiz -->
+      <div data-concluir="golpes"></div>
+
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 22/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude): dados kids → quiz desta missão → situações do jogo → ferramentas → motor -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/golpes-dados.js"></script>
+  <script src="../../js/ferramentas.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  GLOSSÁRIO (glossario.html): a lista de termos é montada pelo js/app.js
+  a partir de js/glossario-dados.js (B2M_GLOSSARIO). Para mudar, acrescentar
+  ou corrigir um termo, edite js/glossario-dados.js. Cada termo ganha um
+  endereço próprio: glossario.html#seed, glossario.html#halving etc. (o "slug").
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossário · btc2myfamily</title>
+  <meta name="description" content="Os termos do mundo Bitcoin explicados em português simples: seed, halving, satoshi, taxa, carteira e muito mais.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner">
+        <p class="sobretitulo">Dicionário de bolso</p>
+        <h1>Glossário</h1>
+        <p class="intro">Os termos do mundo Bitcoin explicados em português simples. Tem palavra estranha numa missão? Ela provavelmente está aqui.</p>
+      </div>
+    </header>
+    <div class="conteiner" style="padding-bottom:4rem">
+      <div data-glossario></div>
+      <noscript><p class="caixa-aviso">Para ver o glossário, o JavaScript do navegador precisa estar ligado.</p></noscript>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="js/dados.js"></script>
+  <script src="js/glossario-dados.js"></script>
+  <script src="js/ferramentas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

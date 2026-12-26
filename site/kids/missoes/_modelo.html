@@ -1,0 +1,144 @@
+<!doctype html>
+<!--
+  MODELO DE MISSÃO DA VERSÃO KIDS (kids/missoes/_modelo.html)
+  ------------------------------------------------------------------
+  Para criar uma missão: copie este arquivo para kids/missoes/SLUG.html
+  (ex.: kids/missoes/bitcoin.html) e troque:
+   1. o <title> e a <meta name="description">;
+   2. o "bitcoin" de data-missao="bitcoin" (no <body>), de data-quiz="bitcoin",
+      e de data-concluir="bitcoin" pelo SLUG;
+   3. o "Resumo rápido" e o texto dentro de <article class="texto">.
+  ATENÇÃO aos caminhos (esta página está em kids/missoes/):
+   ../js/...      = kids/js/  (dados e quizzes KIDS; as perguntas de
+                    TODAS as missões ficam em kids/js/quizzes.js)
+   ../../js/...   = js/ da raiz (motor e ferramentas, iguais aos dos adultos)
+   ../kids.css    = estilo kids;  ../../estilo.css = estilo geral
+  Topo, índice, quiz, botão de concluir, anterior/próxima e os botões
+  "🔊 Ouvir" (um em cada <h2>) são montados sozinhos pelo js/app.js.
+  Blocos e exemplos: docs/COMO-USAR-KIDS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo de missão · btc2myfamily kids</title>
+  <meta name="description" content="Página-modelo para criar as missões da versão kids do btc2myfamily.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="bitcoin">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js (não precisa escrever nada aqui) -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO: 3 frases curtas com o essencial da missão -->
+      <div class="resumo-rapido" data-ouvir="o resumo">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Primeira ideia importante, numa frase curta.</li>
+          <li>Segunda ideia importante.</li>
+          <li>Terceira ideia importante.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> do texto -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO (cada <h2> ganha um botão 🔊 Ouvir sozinho) ===== -->
+      <article class="texto">
+        <h2><span aria-hidden="true">👋</span> Um título de seção (h2)</h2>
+        <!-- BITINHO FALANDO: o mascote aparece sozinho; o texto vira o balão -->
+        <div data-bitinho>
+          <p>Oi! Eu sou o Bitinho. Use o balão para uma pergunta curiosa ou uma frase animada.</p>
+        </div>
+        <p>Frases curtas. Uma ideia por parágrafo. Use <strong>negrito</strong> para o que importa e <a href="../glossario.html">links para o glossário</a> quando aparecer uma palavra nova.</p>
+        <p>Compare com coisas do dia a dia: figurinhas, cofrinho, lanche da escola, caixinha de correio.</p>
+
+        <!-- CAIXA 1: para os pequenos (6 a 8 anos), a ideia em uma frase -->
+        <div class="pequenos">
+          <p class="caixa-titulo">Em uma frase</p>
+          <p>O bitcoin é um dinheiro da internet que ninguém controla sozinho.</p>
+        </div>
+
+        <h2><span aria-hidden="true">💬</span> Avisos</h2>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Dica</p>
+          <p>Para conselhos práticos.</p>
+        </div>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Cuidado</p>
+          <p>Para riscos e golpes. Termine sempre com o que fazer: chamar um adulto de confiança.</p>
+        </div>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Você sabia?</p>
+          <p>Para curiosidades legais.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🪜</span> Passo a passo e números</h2>
+        <ol class="passos">
+          <li><strong>Primeiro passo</strong> Explicação em uma frase.</li>
+          <li><strong>Segundo passo</strong> Mais uma frase.</li>
+        </ol>
+        <ul class="numeros">
+          <li><strong>21 milhões</strong> é o máximo de bitcoins que vão existir</li>
+          <li class="verde"><strong>100 milhões</strong> de satoshis cabem em 1 bitcoin</li>
+          <li class="azul"><strong>~10 min</strong> é o tempo médio entre um bloco e outro</li>
+        </ul>
+
+        <h2><span aria-hidden="true">🎮</span> Ferramenta dentro da missão</h2>
+        <p>Um joguinho entra com uma linha só (o ../../js/ferramentas.js preenche):</p>
+        <div data-ferramenta="calculadora-sats"></div>
+
+        <h2><span aria-hidden="true">❓</span> Pergunta que abre e fecha</h2>
+        <details class="pergunta">
+          <summary>Uma pergunta curiosa?</summary>
+          <p>A resposta aparece quando a pessoa clica na pergunta.</p>
+        </details>
+
+        <!-- CAIXA 2: uma ideia a mais para quem tem 12 anos ou mais -->
+        <div class="desafio-maiores">
+          <p class="caixa-titulo">Desafio dos maiores (12+)</p>
+          <p>Uma ideia um pouco mais funda, com uma pergunta para pensar.</p>
+        </div>
+
+        <!-- CAIXA 3: uma atividade rápida para fazer com um adulto -->
+        <div class="para-fazer-junto">
+          <p class="caixa-titulo">Para fazer junto</p>
+          <p>Uma atividade de 5 minutos com um adulto, sem tela se der.</p>
+        </div>
+      </article>
+
+      <!-- QUIZ: as perguntas ficam em kids/js/quizzes.js, no bloco da missão (troque "bitcoin" pelo slug) -->
+      <div class="secao-quiz">
+        <div data-quiz="bitcoin"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: fica travado até passar no quiz (troque "bitcoin" pelo slug) -->
+      <div data-concluir="bitcoin"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 22/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude): dados kids → quiz desta missão → ferramentas → motor -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../../js/ferramentas.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

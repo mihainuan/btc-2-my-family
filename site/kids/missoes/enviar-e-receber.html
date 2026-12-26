@@ -1,0 +1,144 @@
+<!doctype html>
+<!--
+  MISSÃO KIDS 5: "Mandar e receber" (kids/missoes/enviar-e-receber.html)
+  Dá para editar: o resumo rápido, o texto dentro de <article class="texto"> e as caixas.
+  O quiz fica em kids/js/quizzes.js. Topo, índice, botões 🔊 Ouvir,
+  quiz e navegação são montados sozinhos pelo ../../js/app.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mandar e receber · btc2myfamily kids</title>
+  <meta name="description" content="Missão kids: o endereço de bitcoin é como uma caixinha de correio, por que conferir antes de mandar e o que é a taxa, o selo da carta.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="enviar-e-receber">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+
+      <div class="resumo-rapido" data-ouvir="o resumo">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Para receber, basta passar o endereço. Ninguém precisa das suas palavras.</li>
+          <li>Antes de mandar, confira o começo e o fim do endereço. Bitcoin enviado não volta.</li>
+          <li>A taxa é o selo da carta. Um bloco novo sai a cada 10 minutos, em média.</li>
+        </ul>
+      </div>
+
+      <nav class="indice" data-indice></nav>
+
+      <article class="texto">
+        <div class="pequenos" data-ouvir="a ideia em uma frase">
+          <p class="caixa-titulo">Em uma frase</p>
+          <p>O endereço de bitcoin é como uma caixinha de correio: todo mundo pode colocar moedas, mas só a chave abre.</p>
+        </div>
+
+        <h2><span aria-hidden="true">📬</span> Receber: a caixinha de correio</h2>
+        <div data-bitinho>
+          <p>Já recebeu uma carta pelo correio? Mandar bitcoin é parecido. Só que bem mais rápido!</p>
+        </div>
+        <p>Para receber uma carta, a sua casa precisa de um endereço.</p>
+        <p>No Bitcoin também! Para alguém te mandar bitcoin, basta passar o <strong><a href="../glossario.html#endereco">endereço</a></strong> da carteira.</p>
+        <p>O endereço é um código comprido, com letras e números. O do seu presente começa com <strong>bc1</strong>.</p>
+        <p>Ele também pode virar um <strong>QR code</strong>, aquele quadradinho que a câmera do celular lê.</p>
+        <p>Pode mostrar o endereço sem medo. Com ele, as pessoas só conseguem colocar moedas. Ninguém consegue tirar.</p>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Para receber, ninguém precisa do segredo</p>
+          <p>As 12 palavras servem só para abrir o cofre, nunca para receber. Se alguém pedir suas palavras para te mandar bitcoin, é golpe: chame um adulto de confiança.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🔎</span> Um endereço novo a cada vez</h2>
+        <p>As boas carteiras mostram um endereço novo cada vez que você vai receber.</p>
+        <p>Por quê? Porque o caderno do Bitcoin é público. Com um endereço só, qualquer curioso contaria todas as suas cartas.</p>
+        <p>Com endereços novos, fica bem mais difícil bisbilhotar. E todos eles abrem com a mesma chave-mestra: as 12 palavras.</p>
+        <p>Os endereços que começam com bc1 têm um truque esperto. Se alguém digitar uma letra errada, a carteira quase sempre percebe e não deixa mandar.</p>
+        <p>Toque em cada pedaço do endereço abaixo e descubra o que ele quer dizer:</p>
+        <div data-ferramenta="endereco"></div>
+
+        <h2><span aria-hidden="true">✉️</span> Mandar: confere e confere de novo</h2>
+        <p>Um dia, você vai mandar bitcoin para alguém. No começo, faça isso sempre junto com um adulto.</p>
+        <p>Estes são os cuidados de quem manda bitcoin:</p>
+        <ol class="passos">
+          <li><strong>Copie, não digite</strong> Use o QR code ou copie e cole. Digitar um código tão comprido é pedir para errar.</li>
+          <li><strong>Confira o começo e o fim</strong> Compare as primeiras e as últimas letras com o endereço certo. Existem vírus trapaceiros que trocam o endereço na hora de colar.</li>
+          <li><strong>Valor grande? Mande um teste</strong> Primeiro, mande um pouquinho. Chegou direitinho? Aí, sim, manda o resto.</li>
+          <li><strong>Olhe os zeros</strong> 1.000 sats é muito diferente de 100.000 sats. Um zero a mais muda tudo.</li>
+        </ol>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Não tem volta</p>
+          <p>Sabe quando a carta cai dentro da caixa do correio? Não dá para enfiar a mão e pegar de volta.</p>
+          <p>No Bitcoin é assim: depois de confirmado, o envio não volta. Não existe botão de desfazer. Por isso a gente confere antes.</p>
+        </div>
+
+        <h2><span aria-hidden="true">💌</span> A taxa é o selo da carta</h2>
+        <p>Para mandar uma carta, você paga um selo. No Bitcoin, você paga uma <strong><a href="../glossario.html#taxa">taxa</a></strong>.</p>
+        <p>A taxa vai para o <a href="como-funciona.html">minerador</a> que coloca o seu envio num bloco.</p>
+        <p>Imagine um caminhão do correio. Ele sai mais ou menos a cada 10 minutos, em média. Esse caminhão é o <strong>bloco</strong>.</p>
+        <p>O caminhão tem pouco espaço. Quando tem muita carta esperando, vão primeiro as que pagaram um selo melhor.</p>
+        <p>Agora, uma surpresa: a taxa não depende de quanto dinheiro você manda. Ela depende do espaço que o envio ocupa no caminhão.</p>
+        <p>Por isso, mandar pouco ou muito pode custar quase a mesma taxa.</p>
+        <p>Brinque com o simulador e veja como a fila muda o preço do selo:</p>
+        <div data-ferramenta="taxas"></div>
+
+        <h2><span aria-hidden="true">⏳</span> Quanto tempo demora?</h2>
+        <p>Logo depois de enviado, o bitcoin fica <strong>pendente</strong>. Ele está na fila, esperando o caminhão.</p>
+        <p>Quando entra num bloco, ganha a primeira <strong><a href="../glossario.html#confirmacao">confirmação</a></strong>. Cada bloco novo depois soma mais uma.</p>
+        <ul class="numeros">
+          <li><strong>~10 min</strong> é o tempo médio entre um bloco e outro</li>
+          <li class="verde"><strong>1 ou 2</strong> confirmações bastam para valores pequenos</li>
+          <li class="azul"><strong>6</strong> confirmações, cerca de 1 hora, para valores grandes</li>
+        </ul>
+        <p>Às vezes um bloco sai em 2 minutos. Às vezes demora 40. O 10 é a média.</p>
+        <p>Com um selo baratinho num dia de fila grande, a espera pode levar horas.</p>
+        <p>Calma: o dinheiro não some. Ou o envio entra num bloco, ou as moedas continuam com quem mandou.</p>
+
+        <div class="desafio-maiores">
+          <p class="caixa-titulo">Desafio dos maiores (12+)</p>
+          <p>Existe um jeito de mandar bitcoin em segundos: a <strong>Lightning</strong>, que quer dizer “relâmpago” em inglês.</p>
+          <p>Ela é uma segunda camada, construída em cima do Bitcoin. Os pagamentos passam por canais entre carteiras e não esperam o caminhão do bloco. A taxa costuma ser de poucos sats.</p>
+          <p>A Lightning é ótima para valores pequenos, como pagar um lanche. Para guardar muito por muitos anos, o lugar continua sendo a rede principal.</p>
+          <p>Pergunta para pensar: por que o pagamento de um lanche não precisa esperar o caminhão do bloco?</p>
+        </div>
+        <p><span aria-hidden="true">🎓</span> Tem 13 anos ou mais? Quando se sentir pronto(a), leia a <a href="../../missoes/enviar-e-receber.html">missão dos adultos sobre enviar e receber</a>.</p>
+
+        <div class="para-fazer-junto">
+          <p class="caixa-titulo">Para fazer junto</p>
+          <p>Brinquem de correio de mentirinha. Cada um faz uma caixinha de papel e inventa um endereço engraçado, como “bc1-bia-77”.</p>
+          <p>Para “mandar” uma moeda, desenhe um selo e escreva o endereço no envelope. Antes de entregar, confira o começo e o fim do endereço.</p>
+          <p>No meio da brincadeira, o adulto vira um vírus trapaceiro e troca o endereço escondido. Você consegue pegar a troca?</p>
+        </div>
+      </article>
+
+      <div class="secao-quiz">
+        <div data-quiz="enviar-e-receber"></div>
+      </div>
+
+      <div data-concluir="enviar-e-receber"></div>
+
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 22/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude): dados kids → quiz desta missão → ferramentas → motor -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../../js/ferramentas.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

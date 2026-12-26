@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- PARA IMPRIMIR: lista do que dá para imprimir. Dá para editar os textos à vontade.
+     Os materiais da cerimônia (cartões-cofre, folhas de rolagem etc.) NÃO fazem parte do site
+     publicado: eles ficam na pasta cerimonia/imprimir/ do projeto, fora da pasta site/,
+     e só devem ser abertos e impressos no computador de casa. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para imprimir · btc2myfamily</title>
+  <meta name="description" content="Cartões de boas-vindas para imprimir e entregar junto com o presente.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <style>/* Só desta página: títulos dos cartões no tamanho de h3. */ .cartao h2.h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }</style>
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner">
+        <p class="sobretitulo">Para imprimir</p>
+        <h1>Papel também é presente</h1>
+        <p class="intro">Um cartãozinho com o endereço do site, o QR code e as 3 regras de ouro, para entregar junto com o envelope de cada pessoa.</p>
+      </div>
+    </header>
+
+    <section class="secao" aria-labelledby="t-cartao">
+      <div class="conteiner">
+        <div class="grade-2">
+          <div class="cartao cartao-link">
+            <span class="cartao-icone" aria-hidden="true">💌</span>
+            <h2 id="t-cartao" class="h3"><a class="esticado" href="cartao-boas-vindas.html">Cartão de boas-vindas</a></h2>
+            <p>2 cartões por folha A4. Digite o nome de cada pessoa na tela (ou escreva à mão) e imprima. Traz o QR code do site, as regras de ouro e o aviso de que o cartão não é a carteira.</p>
+            <span class="cartao-mais">Abrir e imprimir <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="cartao cartao-link">
+            <span class="cartao-icone" aria-hidden="true">🧒</span>
+            <h2 id="t-cartao-kids" class="h3"><a class="esticado" href="cartao-kids.html">Cartão kids (6 a 14 anos)</a></h2>
+            <p>2 cartões por folha A4, com o Bitinho, o QR code do site kids, as regras de ouro para crianças e o aviso de que o envelope lacrado fica guardado com os pais. Para quem tem 15 anos ou mais, o cartão de boas-vindas costuma combinar melhor.</p>
+            <span class="cartao-mais">Abrir e imprimir <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="cartao">
+            <span class="cartao-icone" aria-hidden="true">🖨️</span>
+            <h2 class="h3">Dicas de impressão</h2>
+            <ul>
+              <li>Papel A4, retrato, escala 100%.</li>
+              <li>Desmarque “Cabeçalhos e rodapés” no diálogo de impressão.</li>
+              <li>Papel mais grosso (180 g) deixa o cartão mais bonito.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" aria-labelledby="t-cerimonia">
+      <div class="conteiner conteiner-estreito">
+        <h2 id="t-cerimonia">E os materiais da cerimônia?</h2>
+        <p>Os cartões-cofre, as folhas de rolagem do dado, a folha de financiamento e o checklist da cerimônia <strong>não ficam neste site</strong>, de propósito. Eles estão na pasta <code>cerimonia/imprimir/</code> do projeto (fora da pasta <code>site</code>), para serem abertos e impressos só no computador de casa, por quem organiza a cerimônia.</p>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">As 12 palavras nunca passam por aqui</p>
+          <p>Nenhuma página deste site pede, mostra ou imprime as 12 palavras. Elas são escritas à mão, offline, e vão no envelope lacrado.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="../js/dados.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

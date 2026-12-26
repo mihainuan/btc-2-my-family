@@ -1,0 +1,190 @@
+/* =====================================================================
+   KIDS.CSS — a "roupa" da versão kids. Vem DEPOIS do ../estilo.css
+   (que continua valendo para tudo) e só muda o que é diferente:
+   letra maior, cantos mais redondos, cores alegres, o mascote Bitinho,
+   os botões "🔊 Ouvir" e as 3 caixas novas das missões.
+
+   O QUE VOCÊ PODE EDITAR AQUI:
+   - Cores kids: na parte 1 (":root" = claro, ".dark" = escuro).
+   - Tamanho da letra: "font-size" do "body" (parte 2).
+   Blocos e exemplos prontos: docs/COMO-USAR-KIDS.md (fora da pasta site).
+
+   Mapa: 1. Cores · 2. Base · 3. Topo e menu · 4. Bitinho · 5. Botão Ouvir
+         6. Caixas novas · 7. Quiz · 8. Páginas · 9. Movimento e impressão
+   ===================================================================== */
+
+/* ---------- 1. Cores kids (todas com contraste AA nos dois modos) ---------- */
+:root {
+  --raio: 1.75rem;
+  --kids-roxo: #6d28d9;   --kids-roxo-fundo: #f5f0ff;   --kids-roxo-borda: #c4b5fd;
+  --kids-azul: #0369a1;   --kids-azul-fundo: #eaf6ff;   --kids-azul-borda: #7dd3fc;
+  --kids-verde: #047857;  --kids-verde-fundo: #ecfdf5;  --kids-verde-borda: #6ee7b7;
+  --kids-rosa: #be185d;   --kids-rosa-fundo: #fff0f7;   --kids-rosa-borda: #f9a8d4;
+  --kids-contorno: #1b1530;
+}
+.dark {
+  --kids-roxo: #c4b5fd;   --kids-roxo-fundo: rgb(139 92 246 / 0.14);  --kids-roxo-borda: rgb(196 181 253 / 0.45);
+  --kids-azul: #7dd3fc;   --kids-azul-fundo: rgb(14 165 233 / 0.13);  --kids-azul-borda: rgb(125 211 252 / 0.45);
+  --kids-verde: #6ee7b7;  --kids-verde-fundo: rgb(16 185 129 / 0.13); --kids-verde-borda: rgb(110 231 183 / 0.45);
+  --kids-rosa: #f9a8d4;   --kids-rosa-fundo: rgb(236 72 153 / 0.13);  --kids-rosa-borda: rgb(249 168 212 / 0.45);
+  --kids-contorno: #4d4480;
+}
+
+/* ---------- 2. Base: letra maior, mais espaço, cantos redondos ---------- */
+body { font-size: 1.125rem; line-height: 1.7; }
+.intro { font-size: 1.25rem; }
+.texto { font-size: 1.2rem; line-height: 1.8; }
+.texto > * + * { margin-top: 1.2em; }
+.prosa { font-size: 1.2rem; line-height: 1.8; }
+.cartao, .pergunta, .aviso, .resumo-rapido, .indice, .concluir, .caixa-aviso { border-radius: var(--raio); }
+.botao { border-radius: 999px; }
+.cartao-missao { border-width: 2px; }
+.secao-cabeca p { font-size: 1.2rem; }
+
+/* ---------- 3. Topo e menu ---------- */
+.marca-selo {
+  display: inline-block; margin-left: 0.15rem; padding: 0.05rem 0.55rem 0.1rem; border-radius: 999px;
+  background: #6d28d9; color: #fff; font-family: var(--fonte-texto); font-size: 0.8rem; font-weight: 900;
+  letter-spacing: 0.02em; line-height: 1.4; transform: rotate(-4deg);
+}
+.dark .marca-selo { background: #7c3aed; }
+/* 7 itens no menu: abaixo de 1280 px de largura ele vira o botão "Menu" (igual ao celular) */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .botao-menu { display: inline-flex; }
+  .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-right: 0;
+    background: var(--fundo); border-bottom: 1px solid var(--borda); box-shadow: var(--sombra-alta);
+    max-height: calc(100vh - var(--altura-topo)); overflow-y: auto; }
+  .menu.aberto { display: block; }
+  .menu ul { display: grid; gap: 0.25rem; padding: 0.75rem 1.25rem 1.25rem; max-width: 72rem; margin-inline: auto; }
+  .menu a { font-size: 1.125rem; padding: 0.75rem 1rem; border-radius: 1rem; }
+  .menu a[aria-current='page'] { box-shadow: inset 4px 0 0 var(--laranja); }
+}
+@media (min-width: 80rem) {
+  .menu a { padding-inline: 0.6rem; font-size: 1rem; white-space: nowrap; }
+}
+/* celular bem estreito (até ~376 px): marca e selo "kids" menores para o botão Menu caber em 320 px */
+@media (max-width: 23.5rem) {
+  .marca { font-size: 1.05rem; gap: 0.25rem; }
+  .marca svg { width: 1.75rem; height: 1.75rem; }
+  .marca-selo { font-size: 0.72rem; padding-inline: 0.4rem; margin-left: 0.05rem; }
+  .topo-linha { gap: 0.15rem; }
+}
+
+/* ---------- 4. Bitinho, o mascote (<div data-bitinho>) ---------- */
+.bitinho { display: block; width: 100%; height: auto; overflow: visible; }
+.bitinho-fala { display: flex; align-items: flex-end; gap: 0.9rem; margin-block: 1.5rem; }
+.bitinho-fala > .bitinho { flex: none; width: clamp(4rem, 3rem + 4vw, 6rem); animation: bitinho-pula 3.6s ease-in-out infinite; }
+.balao {
+  position: relative; flex: 1 1 auto; min-width: 0; background: var(--superficie); color: var(--texto);
+  border: 2px solid var(--kids-contorno); border-radius: 1.5rem; padding: 0.9rem 1.2rem;
+  box-shadow: 0 4px 0 0 var(--kids-contorno); margin-bottom: 1.25rem;
+}
+.balao::before {
+  content: ''; position: absolute; left: -0.7rem; bottom: 1.1rem; width: 1.2rem; height: 1.2rem;
+  background: var(--superficie); border-left: 2px solid var(--kids-contorno); border-bottom: 2px solid var(--kids-contorno);
+  transform: rotate(45deg);
+}
+.balao > :last-child { margin-bottom: 0; }
+.balao > * + .ouvir-botao { margin-top: 0.6rem; }
+.heroi-bitinho { max-width: 20rem; width: 62%; margin-inline: auto; }
+.heroi-bitinho .bitinho { animation: bitinho-pula 3.6s ease-in-out infinite; filter: drop-shadow(0 10px 0 rgb(27 21 48 / 0.08)); }
+@media (min-width: 56rem) { .heroi-bitinho { width: 100%; } }
+@keyframes bitinho-pula { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-3deg); } }
+
+/* ---------- 5. Botão "🔊 Ouvir" (o js/app.js cria sozinho) ---------- */
+.ouvir-botao {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.3rem 1.05rem;
+  border: 2px solid var(--kids-azul-borda); border-radius: 999px; background: var(--kids-azul-fundo); color: var(--kids-azul);
+  font: inherit; font-size: 1rem; font-weight: 800; line-height: 1.2; cursor: pointer; vertical-align: middle;
+}
+.ouvir-botao:hover { border-color: var(--kids-azul); }
+.ouvir-botao.falando { background: var(--laranja); border-color: var(--primaria-borda); color: var(--tinta); }
+.ouvir-botao[hidden] { display: none; }
+.texto > h2 + .ouvir-botao { margin-top: 0.7rem; }
+.quiz legend + .ouvir-botao { margin-bottom: 1rem; }
+.quiz-placar h2 + .ouvir-botao { margin-block: 0.25rem 0.75rem; }
+.prosa h2 + .ouvir-botao, .secao-cabeca h2 + .ouvir-botao, .cartao h2 + .ouvir-botao, .cartao h3 + .ouvir-botao { margin-bottom: 0.9rem; }
+
+/* ---------- 6. As 3 caixas novas das missões ---------- */
+/* <div class="pequenos"><p class="caixa-titulo">Em uma frase</p><p>...</p></div> */
+.pequenos, .desafio-maiores, .para-fazer-junto {
+  border: 2px solid; border-radius: var(--raio); padding: 1rem 1.25rem 1.15rem;
+}
+.texto .pequenos, .texto .desafio-maiores, .texto .para-fazer-junto { margin-block: 1.75rem; }
+.pequenos > * + *, .desafio-maiores > * + *, .para-fazer-junto > * + * { margin-top: 0.6em; }
+.pequenos p, .desafio-maiores p, .para-fazer-junto p,
+.pequenos ul, .desafio-maiores ul, .para-fazer-junto ul,
+.pequenos ol, .desafio-maiores ol, .para-fazer-junto ol { margin-bottom: 0; }
+.caixa-titulo {
+  display: flex; gap: 0.5rem; align-items: flex-start; font-family: var(--fonte-titulo);
+  font-weight: 800; font-size: 1.2rem; line-height: 1.3;
+}
+.caixa-titulo::before { font-size: 1.35rem; line-height: 1.1; }
+.pequenos { background: var(--kids-azul-fundo); border-color: var(--kids-azul-borda); }
+.pequenos > p:not(.caixa-titulo) { font-size: 1.3rem; font-weight: 700; line-height: 1.5; }
+.pequenos .caixa-titulo { color: var(--kids-azul); }
+.pequenos .caixa-titulo::before { content: '👶'; content: '👶' / ''; }
+.desafio-maiores { background: var(--kids-roxo-fundo); border-color: var(--kids-roxo-borda); }
+.desafio-maiores .caixa-titulo { color: var(--kids-roxo); }
+.desafio-maiores .caixa-titulo::before { content: '🚀'; content: '🚀' / ''; }
+.para-fazer-junto { background: var(--kids-rosa-fundo); border-color: var(--kids-rosa-borda); border-style: dashed; }
+.para-fazer-junto .caixa-titulo { color: var(--kids-rosa); }
+.para-fazer-junto .caixa-titulo::before { content: '👨‍👩‍👧'; content: '👨‍👩‍👧' / ''; }
+
+/* ---------- 7. Quiz com botões grandes ---------- */
+.quiz legend { font-size: clamp(1.3rem, 1.15rem + 0.8vw, 1.55rem); line-height: 1.35; }
+.quiz-opcoes { gap: 0.8rem; }
+.quiz-opcao { min-height: 3.5rem; padding: 1rem 1.15rem; border-radius: 1.25rem; font-size: 1.2rem; font-weight: 700; align-items: center; }
+.quiz-opcao input { width: 1.6rem; height: 1.6rem; margin: 0; }
+.quiz-acoes .botao { min-height: 3.25rem; font-size: 1.15rem; }
+.quiz-revisao li { border-radius: 1.25rem; }
+
+/* ---------- 8. Páginas kids ---------- */
+.heroi-kids {
+  background:
+    radial-gradient(circle at 12% 18%, rgb(124 58 237 / 0.12) 0 2.2rem, transparent 2.3rem),
+    radial-gradient(circle at 92% 82%, rgb(14 165 233 / 0.13) 0 3rem, transparent 3.1rem),
+    radial-gradient(circle at 1px 1px, rgb(27 21 48 / 0.07) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(ellipse 60% 70% at 85% 40%, rgb(247 147 26 / 0.2), transparent 70%),
+    radial-gradient(ellipse 40% 60% at 0% 60%, rgb(236 72 153 / 0.1), transparent 70%);
+}
+.dark .heroi-kids {
+  background:
+    radial-gradient(circle at 12% 18%, rgb(167 139 250 / 0.14) 0 2.2rem, transparent 2.3rem),
+    radial-gradient(circle at 92% 82%, rgb(56 189 248 / 0.12) 0 3rem, transparent 3.1rem),
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.06) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(ellipse 60% 70% at 85% 40%, rgb(247 147 26 / 0.18), transparent 70%),
+    radial-gradient(ellipse 40% 60% at 0% 60%, rgb(236 72 153 / 0.1), transparent 70%);
+}
+.heroi-kids h1 { font-size: clamp(2.4rem, 1.5rem + 4.6vw, 4.6rem); }
+/* cartões das idades */
+.idades { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.idade { border-top: 8px solid var(--laranja); }
+.idade:nth-child(2) { border-top-color: #0ea5e9; }
+.idade:nth-child(3) { border-top-color: #8b5cf6; }
+.idade:nth-child(4) { border-top-color: #10b981; }
+.idade-faixa { display: inline-block; font-family: var(--fonte-titulo); font-weight: 800; font-size: 0.95rem; color: var(--suave); margin-bottom: 0.25rem; }
+/* regras kids um pouco menores (o texto é mais comprido) */
+.regras .regra h3 { font-size: 1.2rem; line-height: 1.35; }
+/* página dos pais: texto direto, sem enfeite */
+.pais-resumo { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.pais-resumo li { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1rem 1.25rem; box-shadow: var(--sombra); }
+.pais-resumo strong { display: block; font-family: var(--fonte-titulo); font-size: 1.15rem; margin-bottom: 0.2rem; }
+/* convite para o site dos adultos (13+) */
+.convite-adultos { background: var(--kids-roxo-fundo); border: 2px solid var(--kids-roxo-borda); border-radius: var(--raio); padding: 1.25rem 1.5rem; }
+.convite-adultos h2, .convite-adultos h3 { color: var(--kids-roxo); }
+.convite-adultos > :last-child { margin-bottom: 0; }
+/* links de texto dentro das caixas coloridas: usam a cor da caixa (contraste AA sobre o fundo claro dela) */
+.pequenos a:not([class*='botao']) { color: var(--kids-azul); }
+.desafio-maiores a:not([class*='botao']), .convite-adultos a:not([class*='botao']) { color: var(--kids-roxo); }
+.para-fazer-junto a:not([class*='botao']) { color: var(--kids-rosa); }
+
+/* ---------- 9. Movimento reduzido e impressão ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bitinho, .bitinho-fala > .bitinho, .heroi-bitinho .bitinho { animation: none !important; }
+}
+@media print {
+  .ouvir-botao { display: none !important; }
+  .pequenos, .desafio-maiores, .para-fazer-junto, .balao { box-shadow: none !important; break-inside: avoid; }
+  .heroi-bitinho { display: none !important; }
+}

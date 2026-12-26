@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  MISSÃO 1 · "Você ganhou bitcoin! E agora?" (missoes/seu-presente.html)
+  ------------------------------------------------------------------
+  O que dá para editar aqui:
+   - o "Resumo rápido" (lista logo abaixo do topo);
+   - o texto da missão, dentro de <article class="texto"> ... </article>.
+  O topo, o índice, o quiz, o botão "Concluir missão" e os links
+  anterior/próxima são montados sozinhos pelo js/app.js (não mexa neles).
+  O nome de quem deu o presente vem de NOME_DE_QUEM_DEU, no topo de js/app.js.
+  Blocos (avisos, passos, tabelas...): veja docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Você ganhou bitcoin! E agora? · btc2myfamily</title>
+  <meta name="description" content="Os primeiros 10 minutos com o seu presente: o que tem no envelope, as 3 regras de ouro e onde guardar as suas 12 palavras.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="seu-presente">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>As 12 palavras do cartão-cofre SÃO o seu dinheiro: quem tem as palavras, tem os sats.</li>
+          <li>Nunca fotografe, digite, envie ou mostre as palavras. Quem pedir é golpista, sempre.</li>
+          <li>Guarde o cartão em papel, num lugar seco e escondido, e consulte o saldo só pelo endereço <code>bc1q</code>.</li>
+          <li>O valor em reais vai subir e cair muito. Sem pressa: pense em anos, não em dias.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <p>Parabéns! Agora você tem bitcoin de verdade, guardado numa carteira que é sua. Não é vale-presente, não é ponto de cartão de crédito, não é saldo em aplicativo de empresa: é dinheiro digital que nenhum banco consegue congelar.</p>
+        <p>Esse tipo de liberdade vem com uma responsabilidade nova, e é sobre ela que vamos falar nos próximos 10 minutos. Pode respirar: não tem nada difícil aqui, e nada precisa ser feito com pressa.</p>
+
+        <h2 id="o-que-tem-no-seu-kit"><span aria-hidden="true">🎁</span> O que tem no seu kit</h2>
+        <p>Você recebeu duas coisas bem diferentes. Vale entender a diferença logo de cara.</p>
+
+        <h3 id="o-cartao-de-boas-vindas">O cartão de boas-vindas</h3>
+        <p>Tem o seu nome e um QR code que abre este site. Ele serve só para você chegar aqui, fazer as missões e ganhar XP e conquistas. Não tem login nem senha: o seu progresso fica salvo neste aparelho, no próprio navegador.</p>
+        <p>Esse cartão <strong>não tem nenhuma relação com a sua carteira</strong>. Se alguém pegar o cartão de boas-vindas, o máximo que consegue é abrir este site. Os seus sats continuam intactos.</p>
+
+        <h3 id="o-cartao-cofre">O cartão-cofre (o envelope lacrado)</h3>
+        <p>Aqui mora o que importa de verdade:</p>
+        <ul>
+          <li><strong>12 palavras em inglês</strong>, numeradas de 1 a 12 e escritas à mão em letra de forma MAIÚSCULA. Elas vêm de uma lista oficial de 2.048 palavras (o padrão BIP39), e a maioria das carteiras só aceita essa lista em inglês. Dica útil: as 4 primeiras letras de cada palavra (os quadradinhos de borda grossa) já bastam para identificá-la. Mas, no dia em que for digitar as palavras num aplicativo de carteira, use sempre a palavra inteira, em letras minúsculas.</li>
+          <li><strong>O primeiro endereço de recebimento</strong>, que começa com <code>bc1q</code>. Ele é público e serve para consultar o saldo (já, já você vai ver como).</li>
+          <li><strong>A data</strong> em que a carteira foi criada.</li>
+        </ul>
+
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Como a sua carteira nasceu</p>
+          <p><span data-nome-presenteador>Nuan</span> criou cada carteira num notebook velho que <strong>nunca se conecta à internet</strong>. A aleatoriedade veio de umas 40 rolagens de um dado de 20 faces (sim, um dado de RPG!). As palavras foram geradas com a ferramenta de código aberto de Ian Coleman, conferidas num segundo programa independente e escritas à mão: sem impressora e sem foto. No fim, o cartão passou por um teste: as palavras, lidas do próprio cartão, recriaram o mesmo endereço. Na missão <a href="chaves-e-carteiras.html">Chaves, 12 palavras e carteiras</a>, você descobre como um dado vira 12 palavras.</p>
+        </div>
+
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Tem gente filmando? Deixe o envelope para depois</p>
+          <p>Na hora de abrir os presentes, sempre tem alguém gravando vídeo. Comemore à vontade, mas <strong>não abra o cartão-cofre na frente de câmeras</strong>. Abra depois, num lugar tranquilo, sem ninguém espiando por cima do seu ombro.</p>
+        </div>
+
+        <h2 id="essas-12-palavras-sao-o-seu-dinheiro"><span aria-hidden="true">🔑</span> Essas 12 palavras SÃO o seu dinheiro</h2>
+        <p>Parece exagero, mas não é. Os seus bitcoins ficam registrados na rede do Bitcoin, e as 12 palavras são a única chave capaz de movê-los. Na prática, funciona assim: <strong>quem tem as palavras, tem o dinheiro</strong>.</p>
+        <p>No banco, se você esquece a senha, vai à agência com um documento e resolve. Aqui não existe nada disso:</p>
+        <ul>
+          <li>não tem banco, gerente nem agência;</li>
+          <li>não tem botão de “esqueci minha senha”;</li>
+          <li>não tem SAC, suporte ou 0800 do Bitcoin;</li>
+          <li>não tem estorno: o que saiu, saiu.</li>
+        </ul>
+        <p>Assusta um pouco no começo, né? Mas é justamente isso que faz o bitcoin ser seu de verdade: ninguém consegue bloquear, confiscar ou mexer nele sem as palavras. O outro lado da moeda é que a responsabilidade também fica toda com você.</p>
+
+        <h2 id="as-3-regras-de-ouro"><span aria-hidden="true">🏆</span> As 3 regras de ouro</h2>
+        <p>São as mesmas três regras impressas no seu cartão de boas-vindas. Vale decorar:</p>
+        <ol>
+          <li><strong>Nunca mostre, fotografe ou digite suas 12 palavras em lugar nenhum.</strong> Nada de foto, WhatsApp, e-mail, site ou leitura em voz alta numa ligação. Elas vivem no papel, e só no papel.</li>
+          <li><strong>Ninguém de “suporte” vai te procurar: quem procura é golpista.</strong> Bitcoin não tem SAC, gerente nem central de atendimento. Quem pedir as palavras, seja quem for, está tentando te roubar. Ninguém precisa delas para te ajudar, te mandar dinheiro ou “validar” nada.</li>
+          <li><strong>Bitcoin oscila muito: pense em anos, não em dias.</strong> O valor em reais pode cair pela metade e ficar assim por muito tempo. Sem pressa e sem pânico (mais sobre isso daqui a pouco).</li>
+        </ol>
+
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">Este site nunca vai pedir as suas 12 palavras</p>
+          <p>Nenhuma página, nenhum quiz, nenhum formulário daqui pede as palavras. Se algum dia aparecer um campo pedindo as palavras com o nome do btc2myfamily, é falso: feche na hora e avise <span data-nome-presenteador>Nuan</span>.</p>
+          <p>Só existe um lugar onde você um dia vai digitar as palavras: dentro de um aplicativo de carteira confiável, que você baixou da loja oficial, quando decidir usar ou mover os seus sats. A missão <a href="independencia.html">Independência</a> mostra esse passo a passo com calma.</p>
+        </div>
+
+        <h2 id="onde-guardar-o-cartao-cofre"><span aria-hidden="true">🗄️</span> Onde guardar o cartão-cofre</h2>
+        <p>Pense no cartão como uma joia de família ou um maço de dinheiro vivo. Ele merece o mesmo cuidado: quem achar, leva. E, se ele sumir e não existir outra cópia, os sats somem junto.</p>
+        <p><strong>Faça assim:</strong></p>
+        <ul class="lista-sim">
+          <li>Coloque o cartão num saquinho plástico com fecho ou numa capa plástica de documento. Isso protege de água, umidade e café derramado.</li>
+          <li>Guarde num lugar seco, escondido e fixo: a pasta de documentos importantes, uma gaveta com chave, um cofre.</li>
+          <li>Escolha um lugar de que você vai lembrar daqui a cinco anos. Esconder tão bem que nem você acha não vale!</li>
+          <li>Deixe o cartão em casa, longe do celular. Nada de carregar na bolsa, na carteira ou na capinha do telefone.</li>
+        </ul>
+        <p><strong>Nunca faça:</strong></p>
+        <ul class="lista-nao">
+          <li>foto, print ou vídeo do cartão (fotos costumam ir sozinhas para a nuvem);</li>
+          <li>anotação no bloco de notas, no e-mail, no Drive ou em qualquer conversa de mensagens;</li>
+          <li>envio por WhatsApp, Telegram, SMS ou qualquer outro aplicativo;</li>
+          <li>digitação em site, por mais oficial que ele pareça;</li>
+          <li>deixar à vista, tipo no mural da cozinha ou atrás do porta-retrato.</li>
+        </ul>
+
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Por que papel e não celular?</p>
+          <p>O celular vive conectado: faz backup automático, instala aplicativos, pode ser roubado ou invadido. Um papel bem guardado está fora do alcance de qualquer hacker do planeta. Golpista de internet não abre gaveta.</p>
+        </div>
+
+        <h2 id="como-ver-o-seu-saldo-sem-arriscar-nada"><span aria-hidden="true">🔍</span> Como ver o seu saldo sem arriscar nada</h2>
+        <p>O endereço que começa com <code>bc1q</code> é <strong>público</strong>. Ele funciona parecido com uma chave PIX: você pode passar para alguém te mandar dinheiro, e ninguém consegue tirar nada com ele. A diferença é que, com o endereço, qualquer pessoa também consegue ver o saldo.</p>
+        <ol class="passos">
+          <li><strong>Abra o mempool.space</strong> No navegador, digite com cuidado <a href="https://mempool.space" rel="noopener">mempool.space</a>. Desconfie de anúncios patrocinados no buscador com nomes parecidos.</li>
+          <li><strong>Busque pelo endereço</strong> Na caixa de busca, digite o endereço do cartão-cofre, caractere por caractere. Só o endereço, nunca as palavras! Se aparecer erro, confira de novo: um caractere trocado já muda tudo.</li>
+          <li><strong>Confira o saldo</strong> O site mostra o saldo e as transações daquele endereço. Para ver quanto isso dá em reais, use a <a href="../ferramentas.html#calculadora">calculadora de sats</a>.</li>
+        </ol>
+
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Para não abrir o envelope toda hora</p>
+          <p>Você pode copiar só o endereço para um lugar fácil, digitando: ele é público. Só nunca fotografe o cartão, nem “tampando” as palavras com o dedo. E, mesmo sendo público, não precisa espalhar por aí: quem tem o endereço vê quanto tem nele.</p>
+        </div>
+
+        <h2 id="sobre-o-preco-segura-o-coracao"><span aria-hidden="true">🎢</span> Sobre o preço: segura o coração</h2>
+        <p>Vamos falar a verdade: o valor do seu presente em reais <strong>vai mudar muito</strong>. Às vezes sobe rápido, às vezes cai rápido, às vezes fica meses parado.</p>
+        <ul>
+          <li>Ao longo da sua história, o bitcoin já caiu mais de 70% várias vezes e, depois, se recuperou. Mas o passado não garante o futuro: ninguém sabe o que vai acontecer.</li>
+          <li>Pense em anos, não em dias. Olhar o preço toda hora só traz ansiedade.</li>
+          <li>Bitcoin parado na carteira não vence, não cobra mensalidade e não estraga.</li>
+          <li>Não tem pressão para lado nenhum: você não precisa comprar mais nem vender. Se um dia quiser ou precisar usar, ele é seu.</li>
+        </ul>
+
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">Isto não é dica de investimento</p>
+          <p>Este presente é para você aprender na prática, com dinheiro de verdade, sem precisar colocar nenhum centavo seu. Ninguém aqui está prometendo lucro. E se alguém te prometer lucro garantido, desconfie: a missão <a href="golpes.html">Golpes</a> explica por quê.</p>
+        </div>
+
+        <h2 id="e-se"><span aria-hidden="true">🆘</span> E se...?</h2>
+
+        <h3 id="eu-perder-o-cartao-cofre">...eu perder o cartão-cofre?</h3>
+        <p>Se não existir outra cópia das palavras, os sats ficam presos <strong>para sempre</strong>. Ninguém consegue recuperar: nem <span data-nome-presenteador>Nuan</span>, nem este site, nem uma “empresa do Bitcoin” (que, como você já sabe, não existe).</p>
+        <p>Se o cartão rasgar, molhar ou a tinta começar a apagar, fale pessoalmente com <span data-nome-presenteador>Nuan</span> o quanto antes. Enquanto as palavras ainda estiverem legíveis, dá para passar os sats para uma carteira nova com calma.</p>
+
+        <h3 id="alguem-encontrar-ou-ver-o-cartao">...alguém encontrar ou ver o cartão?</h3>
+        <p>Quem tiver as 12 palavras pode levar tudo em minutos, de qualquer lugar do mundo. Se você desconfiar que alguém viu, não precisa entrar em pânico, mas também não deixe para depois: fale pessoalmente com <span data-nome-presenteador>Nuan</span> e, juntos, passem os sats para uma carteira nova.</p>
+
+        <h3 id="alguem-me-pedir-as-palavras">...alguém me pedir as palavras?</h3>
+        <p>Você já sabe: <strong>é golpe</strong>. Não importa se a pessoa diz ser do suporte, do banco, da corretora ou da polícia, nem se a mensagem parece vir de alguém da família (contas de WhatsApp são clonadas todos os dias). Pedidos para “validar”, “sincronizar”, “ativar” ou “atualizar” a carteira são clássicos de golpista. Não responda, bloqueie e conte para alguém de confiança.</p>
+
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">Uma conversa sincera</p>
+          <p><span data-nome-presenteador>Nuan</span> viu as suas palavras na hora de criar a carteira: não tinha como ser diferente. Por isso, um dos passos mais importantes da jornada é a missão <a href="independencia.html">Independência</a>. Nela, você cria uma carteira novinha, que só você conhece, e passa os seus sats para lá. Não é desconfiança: é assim que o dinheiro passa a ser 100% seu, e é exatamente isso que quem te deu o presente quer.</p>
+        </div>
+
+        <h2 id="na-pratica-os-seus-proximos-passos"><span aria-hidden="true">✅</span> Na prática: os seus próximos passos</h2>
+        <ol class="passos">
+          <li><strong>Guarde o cartão-cofre</strong> Antes de qualquer outra coisa: saquinho plástico, lugar seco e escondido, longe do celular.</li>
+          <li><strong>Use sempre o mesmo aparelho</strong> Não precisa de login nem de senha: o seu progresso fica salvo no navegador deste celular ou computador. Por isso, faça as missões sempre no mesmo aparelho e no mesmo navegador. Para ver o seu XP e as suas conquistas, abra <a href="../progresso.html">Meu progresso</a>.</li>
+          <li><strong>Faça o quiz desta missão</strong> Ele está logo abaixo. Passou? Conclua a missão e ganhe os seus primeiros XP.</li>
+          <li><strong>Siga a jornada no seu ritmo</strong> A próxima missão é <a href="dinheiro.html">Por que o dinheiro derrete</a>. Uma missão por dia já está ótimo. Com calma, você chega à Independência.</li>
+        </ol>
+
+        <p>Ficou com alguma dúvida? Pergunte para <span data-nome-presenteador>Nuan</span>, de preferência pessoalmente. E lembre: nenhuma dúvida, de ninguém, precisa das suas 12 palavras para ser respondida.</p>
+      </article>
+
+      <!-- QUIZ da missão (perguntas em js/quizzes.js) -->
+      <div class="secao-quiz">
+        <div data-quiz="seu-presente"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: destrava depois de passar no quiz -->
+      <div data-concluir="seu-presente"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 21/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

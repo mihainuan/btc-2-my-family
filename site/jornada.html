@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  JORNADA (jornada.html): o mapa das missões + como funcionam XP, níveis e conquistas.
+  As missões, os níveis e as conquistas vêm de js/dados.js (mude lá, esta página acompanha).
+  Os números marcados com data-total="..." são calculados sozinhos pelo js/app.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A jornada · btc2myfamily</title>
+  <meta name="description" content="10 missões curtas, do “o que é Bitcoin?” até “sou dono do meu dinheiro”. Ganhe XP, suba de nível e colecione conquistas.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner">
+        <p class="sobretitulo">Passo a passo</p>
+        <h1>A jornada</h1>
+        <p class="intro"><span data-total="missoes">10</span> missões curtas, do “o que é isso?” até “sou dono do meu dinheiro”. A ordem é uma sugestão: a primeira é a mais importante, depois siga a sua curiosidade.</p>
+        <ul class="numeros" style="margin-top:1.75rem;max-width:44rem">
+          <li><strong data-total="missoes">10</strong> missões</li>
+          <li class="verde"><strong>~<span data-total="minutos">2h11</span></strong> de leitura no total</li>
+          <li class="azul"><strong data-total="xp-maximo">1.875</strong> XP possíveis</li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="secao" aria-labelledby="titulo-missoes" style="padding-top:2.5rem">
+      <div class="conteiner">
+        <h2 id="titulo-missoes">Missões</h2>
+        <div data-missoes></div>
+      </div>
+    </section>
+
+    <section class="secao secao-tingida" aria-labelledby="titulo-xp">
+      <div class="conteiner">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Aprender valendo pontos</p>
+          <h2 id="titulo-xp">XP, níveis e conquistas</h2>
+          <p>Ler é sempre livre. Quando você conclui missões e passa nos quizzes, ganha XP, sobe de nível e desbloqueia conquistas. Tudo fica salvo só no seu navegador: sem login, sem senha.</p>
+        </div>
+        <div class="grade-2">
+          <div class="cartao">
+            <h3><span aria-hidden="true">⭐</span> Como ganhar XP</h3>
+            <ul class="lista-sim" style="margin-top:1rem">
+              <li><strong>Concluir uma missão:</strong> de 50 a 200 XP, conforme o tamanho dela (<span data-total="xp-missoes">1.200</span> XP em todas).</li>
+              <li><strong>Passar no quiz:</strong> +<span data-total="xp-quiz-passou">50</span> XP na primeira vez que acertar o mínimo pedido (<span data-total="quizzes">9</span> quizzes).</li>
+              <li><strong>Gabaritar:</strong> +<span data-total="xp-quiz-perfeito">25</span> XP de bônus na primeira vez que acertar tudo.</li>
+            </ul>
+            <p class="campo-dica">Pode refazer os quizzes quantas vezes quiser: o XP conta uma vez só, então não dá para “farmar”. E XP não vale dinheiro, vale orgulho.</p>
+          </div>
+          <div class="cartao">
+            <h3><span aria-hidden="true">🪜</span> Níveis</h3>
+            <div data-niveis style="margin-top:1rem"></div>
+          </div>
+        </div>
+        <div class="cartao" style="margin-top:1.25rem">
+          <h3><span aria-hidden="true">🏅</span> Conquistas</h3>
+          <p>Selos especiais que aparecem em <a href="progresso.html">Meu progresso</a>.</p>
+          <div data-conquistas></div>
+        </div>
+        <div class="acoes">
+          <a class="botao" href="progresso.html">Ver meu progresso <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="js/dados.js"></script>
+  <script src="js/ferramentas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<!--
+  MISSÃO KIDS 4: "O cofre das 12 palavras" (kids/missoes/chaves-e-carteiras.html)
+  Dá para editar: o resumo rápido, o texto dentro de <article class="texto"> e as caixas.
+  O quiz fica em kids/js/quizzes.js. Topo, índice, botões 🔊 Ouvir,
+  quiz e navegação são montados sozinhos pelo ../../js/app.js.
+  Regra da versão kids: o envelope com as 12 palavras fica com os pais/responsáveis.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O cofre das 12 palavras · btc2myfamily kids</title>
+  <meta name="description" content="Missão kids: o que são as 12 palavras, o que uma carteira de bitcoin guarda e por que quem vê as palavras pode levar as moedas.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="chaves-e-carteiras">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+
+      <div class="resumo-rapido" data-ouvir="o resumo">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>A carteira não guarda moedas. Ela guarda chaves.</li>
+          <li>As 12 palavras são a chave-mestra do cofre. Quem vê as palavras pode levar as moedas.</li>
+          <li>Se alguém pedir suas palavras, é golpe: chame um adulto de confiança.</li>
+        </ul>
+      </div>
+
+      <nav class="indice" data-indice></nav>
+
+      <article class="texto">
+        <div class="pequenos" data-ouvir="a ideia em uma frase">
+          <p class="caixa-titulo">Em uma frase</p>
+          <p>As 12 palavras são a chave do seu cofre de bitcoin: o cofre é seu, mas o envelope fica guardado com seus pais.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🔐</span> Uma caixa de vidro com cadeado</h2>
+        <div data-bitinho>
+          <p>Oi! Eu sou o Bitinho. Hoje vou te contar o segredo mais importante do bitcoin. Preparado?</p>
+        </div>
+        <p>Imagine uma caixa de correio feita de vidro, no meio da praça.</p>
+        <p>Ela tem uma fenda em cima e um cadeado na porta.</p>
+        <ul>
+          <li>Todo mundo consegue ver a caixa e as moedas lá dentro.</li>
+          <li>Qualquer pessoa pode colocar moedas pela fenda.</li>
+          <li>Mas só quem tem a chave do cadeado consegue tirar.</li>
+        </ul>
+        <p>No Bitcoin é igualzinho. A fenda se chama <strong><a href="../glossario.html#endereco">endereço</a></strong>. Você pode mostrar o endereço para todo mundo. Ele serve para receber.</p>
+        <p>A chave do cadeado se chama <strong><a href="../glossario.html#chave-privada">chave privada</a></strong>. Privada quer dizer secreta. Quem tem essa chave pode tirar as moedas.</p>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Você sabia?</p>
+          <p>Todo mundo pode ver as moedas na caixa de vidro. Mas o nome do dono não aparece em lugar nenhum. A caixa só mostra um código.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🌱</span> As 12 palavras: a chave-mestra</h2>
+        <p>Uma carteira de bitcoin pode ter muitas caixinhas. E cada caixinha tem a sua chave.</p>
+        <p>Cuidar de tantas chaves seria difícil, né? Por isso existe uma <strong>chave-mestra</strong>.</p>
+        <p>A chave-mestra é escrita como <strong>12 palavras</strong>. Delas nascem todas as chaves da carteira.</p>
+        <p>Pense numa receita secreta de bolo. Com a mesma receita, sai o mesmo bolo em qualquer cozinha do mundo.</p>
+        <p>Com as mesmas 12 palavras, um aplicativo de carteira consegue montar a mesma carteira em outro aparelho. Com as mesmas moedas!</p>
+        <p>E a ordem das palavras importa. É como um número de telefone: trocando a ordem, você liga para outra pessoa.</p>
+
+        <h2><span aria-hidden="true">👛</span> A carteira guarda chaves, não moedas</h2>
+        <p>Esta é a ideia mais importante da missão.</p>
+        <p>As suas moedas não moram dentro do celular. Nem dentro do papel.</p>
+        <p>Elas ficam anotadas no <a href="como-funciona.html">caderno gigante</a> do Bitcoin, que milhares de computadores conferem juntos.</p>
+        <p>O aplicativo de carteira é como um chaveiro. Ele guarda as chaves e mostra quantas moedas tem no cofre.</p>
+        <details class="pergunta">
+          <summary>E se o celular cair na piscina?</summary>
+          <p>As moedas continuam lá, anotadas no caderno gigante. Com as 12 palavras, um adulto consegue abrir a mesma carteira em outro aparelho.</p>
+        </details>
+        <details class="pergunta">
+          <summary>E se alguém vir as 12 palavras?</summary>
+          <p>Aí essa pessoa pode levar as moedas, de qualquer lugar do mundo. Ela nem precisa tocar no seu celular. Por isso as palavras são segredo.</p>
+        </details>
+        <details class="pergunta">
+          <summary>E se ninguém souber as palavras?</summary>
+          <p>Aí ninguém consegue abrir o cofre. No Bitcoin não existe botão de “esqueci minha senha”. Por isso seus pais guardam o envelope com tanto cuidado.</p>
+        </details>
+        <p>Tem gente que deixa uma empresa guardar a chave por ela. É como deixar a bicicleta num estacionamento: a chave fica com o moço da portaria.</p>
+        <p>O seu presente é diferente. A chave é da sua família, não de uma empresa. Isso se chama <strong><a href="../glossario.html#autocustodia">autocustódia</a></strong>: guardar o próprio dinheiro, sem depender de ninguém.</p>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Você sabia?</p>
+          <p>No mundo do bitcoin existe um ditado: “chave que não é sua, bitcoin que não é seu”. Quem tem a chave é quem manda no cofre.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🤫</span> Por que é segredo?</h2>
+        <p>Dá para adivinhar as 12 palavras de alguém? Na prática, não!</p>
+        <p>Existem mais jeitos de sortear 12 palavras do que grãos de areia em todas as praias do mundo. Muito, muito mais!</p>
+        <p>Ninguém consegue adivinhar. Mas quem <strong>vê</strong> as palavras pode levar as moedas.</p>
+        <p>Por isso o envelope fica lacrado. <strong>O cofre é seu, mas o envelope fica guardado com seus pais ou responsáveis</strong> até você crescer.</p>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Se alguém pedir, é golpe</p>
+          <p>Se alguém pedir suas palavras, é golpe: chame um adulto de confiança. Este site nunca vai pedir as suas palavras.</p>
+        </div>
+        <p>Guarde no coração as 3 regras de ouro do seu cofre:</p>
+        <ol class="regras regras-empilhadas" data-regras-de-ouro></ol>
+        <p>Quer treinar o olho? Na missão <a href="golpes.html">Detetive anti-golpe</a> você vira especialista.</p>
+
+        <h2><span aria-hidden="true">🎲</span> Sorteadas com um dado</h2>
+        <p>As palavras do seu presente não foram inventadas. Elas foram sorteadas.</p>
+        <p>Quem te deu o presente usou um dado de 20 faces, desses de jogo de aventura. Ele rolou o dado umas 40 vezes.</p>
+        <p>Tudo foi feito num computador que nunca entra na internet. Depois, as palavras foram escritas à mão, sem foto e sem impressora.</p>
+        <p>E por que um dado? Porque gente é péssima em sorteio! Quem inventa escolhe o nome do cachorro ou do time. E isso é fácil de adivinhar.</p>
+        <p>Role o dado abaixo e veja como funciona. É só uma brincadeira para aprender: ele não cria carteira nenhuma.</p>
+        <div data-ferramenta="dado"></div>
+
+        <div class="desafio-maiores">
+          <p class="caixa-titulo">Desafio dos maiores (12+)</p>
+          <p>Do segredo (a chave privada) até o endereço, o caminho é rapidinho. Do endereço de volta ao segredo, é impossível na prática, mesmo com todos os computadores do mundo.</p>
+          <p>É como uma vitamina: banana vira vitamina, mas vitamina não vira banana de novo.</p>
+          <p>Quando você manda bitcoin, a carteira faz uma <strong>assinatura digital</strong>. É uma prova matemática de que você tem a chave, sem mostrar a chave.</p>
+          <p>Pergunta para pensar: por que é seguro mostrar o endereço, mas nunca as palavras?</p>
+        </div>
+        <p><span aria-hidden="true">🎓</span> Tem 13 anos ou mais? Quando se sentir pronto(a), leia a <a href="../../missoes/chaves-e-carteiras.html">missão dos adultos sobre chaves e carteiras</a>.</p>
+
+        <div class="para-fazer-junto">
+          <p class="caixa-titulo">Para fazer junto</p>
+          <p>Desenhem uma caixa de vidro com uma fenda e um cadeado. Na fenda, escreva “endereço: pode mostrar”. No cadeado, escreva “chave: segredo”.</p>
+          <p>Depois, joguem “pode ou não pode mostrar?”. O adulto fala uma coisa. Você responde com o polegar para cima ou para baixo. Por exemplo: o nome do seu time, o endereço de bitcoin, a senha do tablet, as 12 palavras.</p>
+          <p>Ninguém precisa abrir o envelope de verdade para brincar!</p>
+        </div>
+      </article>
+
+      <div class="secao-quiz">
+        <div data-quiz="chaves-e-carteiras"></div>
+      </div>
+
+      <div data-concluir="chaves-e-carteiras"></div>
+
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 22/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude): dados kids → quiz desta missão → ferramentas → motor -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../../js/ferramentas.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

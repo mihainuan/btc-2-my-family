@@ -1,0 +1,155 @@
+<!doctype html>
+<!--
+  MODELO DE PÁGINA DE MISSÃO (missoes/_modelo.html)
+  ------------------------------------------------------------------
+  Para criar uma missão: copie este arquivo para missoes/SLUG.html
+  (ex.: missoes/bitcoin.html) e troque:
+   1. o <title> e a <meta name="description">;
+   2. o "bitcoin" de data-missao="bitcoin" (no <body>), de data-quiz="bitcoin"
+      e de data-concluir="bitcoin" pelo SLUG da missão (o "slug" de js/dados.js);
+   3. o "Resumo rápido" e o texto dentro de <article class="texto">.
+  O topo (emoji, "Missão N de 10", título, tempo, XP), o índice "Nesta missão",
+  o quiz, o botão "Concluir missão" e os links anterior/próxima são montados
+  sozinhos pelo js/app.js a partir de js/dados.js e js/quizzes.js.
+  Todos os blocos (avisos, passos, números, tabela...) estão explicados em
+  docs/COMO-USAR-OS-BLOCOS.md (fora da pasta site), com exemplos para copiar e colar.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo de missão · btc2myfamily</title>
+  <meta name="description" content="Página-modelo para criar as missões do btc2myfamily.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="../" data-missao="bitcoin">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Topo da missão: montado pelo js/app.js (não precisa escrever nada aqui) -->
+    <header data-missao-topo></header>
+
+    <div class="conteiner missao-corpo">
+      <!-- RESUMO RÁPIDO: 3 a 5 frases curtas com o essencial da missão -->
+      <div class="resumo-rapido">
+        <p class="resumo-titulo"><span aria-hidden="true">⚡</span> Resumo rápido</p>
+        <ul>
+          <li>Primeira ideia importante da missão, numa frase.</li>
+          <li>Segunda ideia importante.</li>
+          <li>Terceira ideia importante.</li>
+        </ul>
+      </div>
+
+      <!-- ÍNDICE "Nesta missão": montado sozinho a partir dos <h2> do texto -->
+      <nav class="indice" data-indice></nav>
+
+      <!-- ===== O TEXTO DA MISSÃO ===== -->
+      <article class="texto">
+        <h2><span aria-hidden="true">👋</span> Um título de seção (h2)</h2>
+        <p>Parágrafos normais são assim. Use <strong>negrito</strong> para o que importa, <em>itálico</em> para ênfase leve e <a href="../glossario.html#seed">links para o glossário</a> quando aparecer um termo novo. Endereços e códigos vão em <code>bc1q…</code>.</p>
+        <ul>
+          <li>Uma lista com marcadores.</li>
+          <li>Cada item numa linha <code>&lt;li&gt;</code>.</li>
+        </ul>
+
+        <h3>Um subtítulo (h3)</h3>
+        <ol>
+          <li>Uma lista numerada simples.</li>
+          <li>Para passos “de verdade”, use o bloco de passos (mais abaixo).</li>
+        </ol>
+        <blockquote><p>“Uma citação fica assim.” — Alguém famoso</p></blockquote>
+
+        <h2><span aria-hidden="true">💬</span> Avisos (5 tipos)</h2>
+        <div class="aviso aviso-dica">
+          <p class="aviso-titulo">Dica</p>
+          <p>Para conselhos práticos e atalhos úteis.</p>
+        </div>
+        <div class="aviso aviso-cuidado">
+          <p class="aviso-titulo">Cuidado</p>
+          <p>Para riscos, golpes e coisas que podem dar errado.</p>
+        </div>
+        <div class="aviso aviso-curiosidade">
+          <p class="aviso-titulo">Curiosidade</p>
+          <p>Para histórias e fatos legais, que não são obrigatórios.</p>
+        </div>
+        <div class="aviso aviso-importante">
+          <p class="aviso-titulo">Importante</p>
+          <p>Para o que a pessoa não pode esquecer de jeito nenhum.</p>
+        </div>
+        <div class="aviso aviso-exemplo">
+          <p class="aviso-titulo">Exemplo</p>
+          <p>Para contas e situações do dia a dia que explicam a ideia.</p>
+        </div>
+
+        <h2><span aria-hidden="true">🪜</span> Passo a passo</h2>
+        <ol class="passos">
+          <li><strong>Título do passo 1</strong> Explicação do passo, em uma ou duas frases.</li>
+          <li><strong>Título do passo 2</strong> Pode ter <a href="../glossario.html">links</a> e <strong>negrito</strong> também.</li>
+          <li><strong>Título do passo 3</strong> O último passo não tem a linha pontilhada embaixo.</li>
+        </ol>
+
+        <h2><span aria-hidden="true">🔢</span> Números em destaque</h2>
+        <ul class="numeros">
+          <li><strong>21 milhões</strong> é o máximo de bitcoins que vão existir</li>
+          <li class="verde"><strong>+ de 20 mi</strong> de bitcoins já existem<small>fim de 2026</small></li>
+          <li class="azul"><strong>~2140</strong> é quando os últimos sats devem ser criados</li>
+        </ul>
+
+        <h2><span aria-hidden="true">📋</span> Tabela</h2>
+        <div class="tabela">
+          <table>
+            <caption>Resultado do dado e o símbolo que ele vira</caption>
+            <thead>
+              <tr><th scope="col">Resultado do dado</th><th scope="col">Vira o símbolo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 a 9</td><td>1 a 9 (igual)</td></tr>
+              <tr><td>10</td><td>0</td></tr>
+              <tr><td>11, 12, 13, 14, 15, 16</td><td>A, B, C, D, E, F</td></tr>
+              <tr><td>17, 18, 19, 20</td><td>Não vale: rola de novo</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2><span aria-hidden="true">🧮</span> Ferramenta dentro da missão</h2>
+        <p>Uma ferramenta interativa entra com uma linha só. O js/ferramentas.js preenche o espaço:</p>
+        <div data-ferramenta="calculadora-sats"></div>
+
+        <h2><span aria-hidden="true">❓</span> Perguntas (sanfona)</h2>
+        <details class="pergunta">
+          <summary>Uma pergunta que abre e fecha?</summary>
+          <p>A resposta aparece quando a pessoa clica na pergunta.</p>
+        </details>
+      </article>
+
+      <!-- QUIZ: montado pelo js/app.js a partir de js/quizzes.js (troque "bitcoin" pelo slug) -->
+      <div class="secao-quiz">
+        <div data-quiz="bitcoin"></div>
+      </div>
+
+      <!-- CONCLUIR MISSÃO: fica travado até a pessoa passar no quiz (troque "bitcoin" pelo slug) -->
+      <div data-concluir="bitcoin"></div>
+
+      <!-- Links "Missão anterior" e "Próxima missão": montados sozinhos -->
+      <nav class="missao-navegacao" data-navegacao-missao aria-label="Outras missões"></nav>
+
+      <p class="revisado">Conteúdo revisado em 22/12/2026.</p>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS (não mude a ordem): dados → quizzes → ferramentas → app -->
+  <script src="../js/dados.js"></script>
+  <script src="../js/quizzes.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  ABRIU O ENVELOPE? (kids/presente.html) — para ler junto com os pais.
+  O que dá para editar aqui: os textos entre as tags. As 3 regras de ouro vêm de
+  kids/js/dados.js. data-pagina="presente" dá a conquista "Presente aberto".
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abriu o presente? · btc2myfamily kids</title>
+  <meta name="description" content="Você ganhou bitcoin! Veja, junto com seus pais, o que tem no envelope, quem guarda o segredo e qual é a primeira missão.">
+  <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b1d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../img/favicon.ico" sizes="any">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="kids.css">
+  <script>/* tema claro/escuro antes de desenhar (evita piscar). Não precisa mexer. */try{var t=localStorage.getItem('b2m-tema');if(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-raiz="" data-pagina="presente">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" tabindex="-1">
+    <header class="cabeca-pagina">
+      <div class="conteiner conteiner-estreito" data-ouvir>
+        <p class="sobretitulo">Primeiros passos</p>
+        <h1>Abriu o presente? Leia isto com seus pais</h1>
+        <p class="intro">Que presente legal! Sem pressa: leia esta página junto com um adulto, um pedaço de cada vez.</p>
+      </div>
+    </header>
+
+    <div class="conteiner conteiner-estreito prosa" style="padding-block:2.5rem 4rem">
+      <section aria-labelledby="titulo-envelope" data-ouvir>
+        <h2 id="titulo-envelope">O que tem no envelope</h2>
+        <div class="envelope">
+          <div class="cartao">
+            <span class="cartao-icone" aria-hidden="true">💌</span>
+            <h3>Cartão de boas-vindas</h3>
+            <p>Tem o seu nome, as regras de ouro e um QR code que abre este site. Ele não abre o cofre: serve só para você chegar aqui.</p>
+            <p class="selo selo-verde">Pode ficar com você</p>
+          </div>
+          <div class="cartao cartao-destaque">
+            <span class="cartao-icone" aria-hidden="true">🔐</span>
+            <h3>Cartão-cofre (envelope lacrado)</h3>
+            <p>Dentro dele estão as <strong>12 palavras</strong>: o segredo que abre o cofre do seu bitcoin. Quem vê as palavras pode levar as moedas.</p>
+            <p class="selo selo-laranja">Fica com seus pais</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-quem" data-ouvir>
+        <h2 id="titulo-quem">Quem guarda o quê?</h2>
+        <div data-bitinho>
+          <p><strong>O cofre é seu, mas o envelope fica guardado com seus pais ou responsáveis.</strong></p>
+          <p>É como um cofrinho guardado no alto do armário: o dinheiro é seu, e um adulto cuida da chave até você crescer.</p>
+        </div>
+        <p>Se o envelope lacrado ainda estiver com você, entregue agora para um adulto da sua casa guardar num lugar seco e seguro.</p>
+      </section>
+
+      <section class="alerta-forte" aria-labelledby="titulo-alerta" style="margin-top:2.5rem" data-ouvir>
+        <p class="sobretitulo" style="color:inherit"><span aria-hidden="true">🛑</span> A regra mais importante</p>
+        <h2 id="titulo-alerta">O segredo do cofre não sai do envelope. Por isso, nunca:</h2>
+        <ul class="lista-nao">
+          <li>Abra o envelope lacrado</li>
+          <li>Tire foto do cartão-cofre</li>
+          <li>Digite as palavras em jogo, site, app ou celular</li>
+          <li>Conte as palavras para alguém, nem para o melhor amigo</li>
+        </ul>
+        <p style="margin:0"><strong>Se alguém pedir suas palavras, é golpe: chame um adulto de confiança.</strong> Este site nunca vai pedir as suas palavras.</p>
+      </section>
+
+      <section aria-labelledby="titulo-regras" style="margin-top:2.5rem" data-ouvir>
+        <h2 id="titulo-regras">As 3 regras de ouro</h2>
+        <p>Vale a pena lembrar sempre:</p>
+        <!-- as regras vêm de kids/js/dados.js (B2M_REGRAS_DE_OURO): mude lá, não aqui -->
+        <ol class="regras regras-empilhadas" data-regras-de-ouro></ol>
+      </section>
+
+      <section aria-labelledby="titulo-passos" data-ouvir>
+        <h2 id="titulo-passos">Seus primeiros passos</h2>
+        <ol class="passos">
+          <li><strong>O envelope vai para os seus pais</strong> Eles guardam o cartão-cofre lacrado num lugar seco e seguro.</li>
+          <li><strong>Faça a missão 1</strong> A <a href="missoes/seu-presente.html">missão do presente</a> leva uns 6 minutos e explica tudo o que você ganhou.</li>
+          <li><strong>Seu progresso fica salvo sozinho</strong> Sem login e sem senha. Suas missões, seu XP e seus selos aparecem em <a href="progresso.html">Meu progresso</a>.</li>
+          <li><strong>Quer ver o seu saldo?</strong> Peça para um adulto mostrar. Dá para ver sem abrir o envelope e sem digitar nenhuma palavra.</li>
+          <li><strong>Quando eu crescer</strong> Um dia, junto com um adulto, você vai criar o seu próprio cofre. A missão <a href="missoes/independencia.html">Quando eu crescer</a> conta como vai ser.</li>
+        </ol>
+      </section>
+
+      <div class="caixa-aviso" style="margin-top:2.5rem">
+        <p><span aria-hidden="true">❤️</span> Ficou com dúvida? Pergunte para seus pais ou para <span data-nome-presenteador>quem te deu o presente</span>. Não existe pergunta boba!</p>
+      </div>
+      <div class="acoes">
+        <a class="botao botao-grande" href="missoes/seu-presente.html">Começar a missão 1 <span aria-hidden="true">→</span></a>
+        <a class="botao botao-secundario" href="pais.html">Página para os pais</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <!-- ORDEM DOS SCRIPTS: dados kids (js/) → ferramentas e motor compartilhados (../js/) -->
+  <script src="js/dados.js"></script>
+  <script src="../js/ferramentas.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

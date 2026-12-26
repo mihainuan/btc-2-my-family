@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- CARTÃO DE BOAS-VINDAS (para imprimir): 2 cartões por folha A4, um para cada pessoa.
+     COMO USAR: abra este arquivo no navegador, clique em "Para:" e digite o nome de cada
+     pessoa (ou edite a lista NOMES logo abaixo), depois aperte "Imprimir".
+     No diálogo de impressão: papel A4, retrato, escala 100%, margens "Nenhuma" ou "Padrão",
+     e desmarque "Cabeçalhos e rodapés". Depois, corte na linha tracejada.
+
+     QR CODE: o desenho quadriculado aponta para https://btc2myfamily.io (feito com correção
+     de erro "Q"). Se o endereço do site mudar, gere um QR novo em qualquer gerador gratuito
+     de QR code (formato SVG ou PNG), troque o <svg class="qr">...</svg> do modelo pela
+     imagem nova (por exemplo <img class="qr" src="meu-qr.png" alt="QR code do site">)
+     e troque também o ENDERECO_DO_SITE abaixo. Teste com a câmera do celular antes de imprimir.
+
+     Este cartão NÃO tem nenhuma informação secreta. Nunca escreva as 12 palavras nele. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartões de boas-vindas para imprimir · btc2myfamily</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <script>
+    /* ====================== EDITE AQUI ======================
+       NOMES: um cartão para cada nome, entre aspas e separados por vírgula.
+       Deixe '' (vazio) para escrever o nome à mão depois de imprimir.
+       Exemplo: var NOMES = ['Vovó Lúcia', 'Tio Beto', 'Bia', '', '', '', ''];      */
+    var NOMES = ['', '', '', '', '', '', '', ''];   // 7 adultos + o sobrinho de 17 anos
+    var DE_QUEM = '';                          // quem dá o presente (ex.: 'Papai'). Vazio = escrever à mão.
+    var ENDERECO_DO_SITE = 'btc2myfamily.io';  // o endereço que aparece escrito no cartão
+    /* ======================================================== */
+  </script>
+  <style>
+    @font-face { font-family: 'Bricolage Grotesque'; src: url('../fontes/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: 'Nunito'; src: url('../fontes/nunito-latin-wght-normal.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
+    :root { --laranja: #f7931a; --laranja-escuro: #b45509; --tinta: #1b1530; --creme: #fffaf3; --suave: #5b5473; --vermelho: #be123c; }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; background: #e9e4dc; color: var(--tinta); font-family: 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    h1, h2, .titulo { font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; }
+
+    /* ---- Barra de instruções (só na tela, some na impressão) ---- */
+    .barra { max-width: 210mm; margin: 0 auto; padding: 1.25rem 1rem 0.5rem; }
+    .barra h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+    .barra p, .barra li { font-size: 1rem; line-height: 1.5; margin: 0 0 0.5rem; }
+    .barra ol { padding-left: 1.25rem; margin: 0 0 0.75rem; }
+    .barra .botoes { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.75rem 0; }
+    .barra button, .barra a.voltar {
+      font: inherit; font-weight: 800; font-size: 1.05rem; min-height: 48px; padding: 0.6rem 1.3rem; border-radius: 999px;
+      border: 2px solid var(--laranja-escuro); background: var(--laranja); color: var(--tinta); cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .barra a.voltar { background: #fff; border-color: #d9cbb6; }
+    .barra :focus-visible, .nome:focus-visible, .de:focus-visible { outline: 3px solid var(--laranja-escuro); outline-offset: 3px; }
+
+    /* ---- Folhas A4 e cartões ---- */
+    .folhas { padding: 0.5rem 0 2rem; overflow-x: auto; }
+    .folha { width: 210mm; height: 296.5mm; margin: 0 auto 1.5rem; background: #fff; box-shadow: 0 4px 18px rgb(0 0 0 / 0.18); display: flex; flex-direction: column; }
+    .cartao { position: relative; height: 50%; padding: 11mm 13mm 10mm; display: grid; grid-template-columns: 1fr 52mm; grid-template-rows: auto 1fr auto; column-gap: 9mm; overflow: hidden; }
+    .cartao + .cartao { border-top: 0.4mm dashed #b8ad9c; }
+    .cartao + .cartao::before { content: '✂'; position: absolute; top: -3.2mm; left: 6mm; font-size: 4.5mm; color: #8a7f6e; background: #fff; padding: 0 1mm; line-height: 1; }
+    .faixa { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 4mm; padding-bottom: 3.5mm; margin-bottom: 4mm; border-bottom: 1.2mm solid var(--laranja); }
+    .marca { display: flex; align-items: center; gap: 2.5mm; font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 7mm; letter-spacing: -0.02em; }
+    .moeda { display: inline-grid; place-items: center; width: 9mm; height: 9mm; border-radius: 50%; background: var(--laranja); border: 0.6mm solid var(--laranja-escuro); color: var(--tinta); font-size: 5.6mm; line-height: 1; }
+    .marca .dois { color: var(--laranja-escuro); }
+    .natal { font-weight: 800; font-size: 4mm; color: #065f46; }
+    .esquerda { min-width: 0; display: flex; flex-direction: column; }
+    .para { font-size: 5mm; margin: 0 0 2.5mm; display: flex; align-items: baseline; gap: 2mm; }
+    .para strong { font-weight: 800; }
+    .nome, .de { flex: 1; min-width: 30mm; border-bottom: 0.35mm solid var(--tinta); padding: 0 1mm 0.5mm; font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 6mm; min-height: 8mm; }
+    .recado { font-size: 4.5mm; line-height: 1.4; margin: 0 0 3.5mm; }
+    .titulo { font-size: 5mm; font-weight: 800; margin: 0 0 1.5mm; color: var(--laranja-escuro); }
+    .regras { margin: 0 0 3mm; padding-left: 5.5mm; font-size: 4.4mm; line-height: 1.38; }
+    .regras li { margin-bottom: 1mm; padding-left: 0.5mm; }
+    .regras li::marker { font-weight: 800; color: var(--laranja-escuro); }
+    .direita { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; }
+    .qr { width: 44mm; height: 44mm; display: block; }
+    .site { font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 6mm; letter-spacing: -0.01em; margin: 1.5mm 0 1mm; word-break: break-all; line-height: 1.1; }
+    .camera { font-size: 3.3mm; color: var(--suave); margin: 0; line-height: 1.35; }
+    .nota { grid-column: 1 / -1; display: flex; gap: 2.5mm; align-items: center; border: 0.5mm solid var(--vermelho); background: #fff1f3; border-radius: 3mm; padding: 2.5mm 4mm; font-size: 3.9mm; line-height: 1.35; margin-top: 2mm; }
+    .nota .cadeado { font-size: 5.5mm; line-height: 1; }
+    .assinatura { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 2mm; font-size: 4mm; margin-top: 3mm; }
+    .assinatura .de { font-size: 4.6mm; max-width: 70mm; min-height: 6mm; }
+    .comece { margin-left: auto; font-size: 3.5mm; color: var(--suave); }
+
+    /* Na tela: mostra onde digitar */
+    @media screen {
+      .nome:empty::before, .de:empty::before { content: attr(data-dica); color: #9a8f80; font-weight: 600; font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif; font-size: 0.75em; }
+      .nome, .de { background: #fff8ed; border-radius: 1.5mm 1.5mm 0 0; cursor: text; }
+    }
+    @media screen and (max-width: 820px) {
+      .folha { margin-left: 0.5rem; margin-right: 0.5rem; }
+    }
+    /* Na impressão: só as folhas */
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .barra { display: none; }
+      .nome, .de { outline: none !important; }
+      .folhas { padding: 0; overflow: visible; }
+      .folha { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+      .folha:last-child { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="barra">
+    <h1>Cartões de boas-vindas</h1>
+    <ol>
+      <li>Clique em <strong>“Para:”</strong> em cada cartão e digite o nome da pessoa (ou deixe em branco e escreva à mão depois).</li>
+      <li>Aperte <strong>Imprimir</strong>. Papel A4, retrato, escala 100%, sem “cabeçalhos e rodapés”.</li>
+      <li>Corte na linha tracejada. Cada folha tem 2 cartões.</li>
+    </ol>
+    <p>Este cartão é só um convite para o site. <strong>Nunca escreva as 12 palavras nele.</strong></p>
+    <div class="botoes">
+      <button type="button" id="imprimir"><span aria-hidden="true">🖨️</span> Imprimir</button>
+      <a class="voltar" href="index.html"><span aria-hidden="true">←</span> Voltar</a>
+    </div>
+  </header>
+
+  <main class="folhas" id="folhas" tabindex="0" aria-label="Cartões prontos para imprimir"></main>
+
+  <!-- MODELO DE UM CARTÃO: os textos abaixo aparecem em todos os cartões. -->
+  <template id="modelo">
+    <article class="cartao">
+      <div class="faixa">
+        <span class="marca"><span class="moeda" aria-hidden="true">₿</span><span>btc<span class="dois">2</span>myfamily</span></span>
+        <span class="natal"><span aria-hidden="true">🎄</span> Natal de 2026</span>
+      </div>
+      <div class="esquerda">
+        <p class="para"><strong>Para:</strong> <span class="nome" contenteditable="true" role="textbox" aria-label="Nome de quem recebe o cartão" data-dica="digite o nome" spellcheck="false"></span></p>
+        <p class="recado">Você ganhou <strong>bitcoin</strong> de presente! Para entender o que é, como guardar e como não cair em golpe, entre no site da família. São missões curtas, no seu ritmo.</p>
+        <p class="titulo">As 3 regras de ouro</p>
+        <!-- As mesmas regras de js/dados.js (B2M_REGRAS_DE_OURO). Se mudar lá, mude aqui também. -->
+        <ol class="regras">
+          <li>Nunca mostre, fotografe ou digite suas 12 palavras em lugar nenhum.</li>
+          <li>Ninguém de “suporte” vai te procurar: quem procura é golpista.</li>
+          <li>Bitcoin oscila muito: pense em anos, não em dias.</li>
+        </ol>
+      </div>
+      <div class="direita">
+        <!-- QR code de https://btc2myfamily.io (veja no topo do arquivo como trocar) -->
+        <svg class="qr" role="img" aria-label="QR code que abre o site https://btc2myfamily.io" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#1b1530" d="M4 4.5h7m4 0h1m3 0h1m1 0h1m1 0h2m1 0h7M4 5.5h1m5 0h1m1 0h4m5 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m2 0h3m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h5m8 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h1m1 0h1m2 0h1m1 0h3M5 12.5h1m1 0h4m1 0h3m2 0h1m5 0h1m1 0h2m1 0h2m1 0h1M5 13.5h1m1 0h2m2 0h1m5 0h3m2 0h1m4 0h2m2 0h1M4 14.5h1m2 0h1m2 0h2m2 0h2m1 0h4m1 0h5m1 0h3M4 15.5h1m1 0h2m1 0h1m1 0h1m2 0h3m2 0h6m2 0h1m1 0h1m2 0h1M4 16.5h1m4 0h2m2 0h1m1 0h4m1 0h1m4 0h2m2 0h1m1 0h1M4 17.5h1m1 0h1m1 0h1m2 0h1m2 0h4m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1M5 18.5h3m1 0h3m3 0h4m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1M5 19.5h1m1 0h2m2 0h2m1 0h1m1 0h2m1 0h2m2 0h3m2 0h5M6 20.5h2m2 0h1m4 0h4m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1M4 21.5h2m1 0h1m4 0h1m1 0h2m1 0h1m8 0h1m1 0h3M4 22.5h4m1 0h2m4 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1M4 23.5h5m2 0h2m1 0h1m1 0h1m2 0h2m2 0h5m2 0h3M4 24.5h2m2 0h5m1 0h1m2 0h1m2 0h2m1 0h6m1 0h1m1 0h1M12 25.5h1m1 0h1m1 0h4m1 0h1m2 0h1m3 0h3M4 26.5h7m2 0h1m4 0h2m3 0h2m1 0h1m1 0h1m1 0h1M4 27.5h1m5 0h1m1 0h2m2 0h4m2 0h3m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h6m2 0h2M4 29.5h1m1 0h3m1 0h1m1 0h1m2 0h2m4 0h2m4 0h1m1 0h1m1 0h1M4 30.5h1m1 0h3m1 0h1m5 0h2m1 0h1m2 0h1m1 0h2m1 0h2m2 0h2M4 31.5h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1M4 32.5h7m2 0h1m1 0h1m2 0h2m3 0h1m1 0h4"/></svg>
+        <p class="site" data-site>btc2myfamily.io</p>
+        <p class="camera">Aponte a câmera do celular para o quadrado ou digite o endereço.</p>
+      </div>
+      <p class="nota"><span class="cadeado" aria-hidden="true">🔒</span><span><strong>Este cartão NÃO é a sua carteira.</strong> A carteira é o envelope lacrado com as 12 palavras.</span></p>
+      <p class="assinatura">Com carinho, <span class="de" contenteditable="true" role="textbox" aria-label="Quem dá o presente" data-dica="seu nome" spellcheck="false"></span>
+        <span class="comece">Comece pela missão 1: “Você ganhou bitcoin! E agora?”</span></p>
+    </article>
+  </template>
+
+  <script>
+    /* Monta os cartões (2 por folha). Não precisa mexer: edite os NOMES lá em cima. */
+    (function () {
+      var CHAVE = 'b2m-cartao-nomes';
+      var salvos = {};
+      try { salvos = JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch (e) { salvos = {}; }
+      function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(salvos)); } catch (e) { /* sem problema */ } }
+
+      var modelo = document.getElementById('modelo');
+      var lugar = document.getElementById('folhas');
+      var folha = null;
+      NOMES.forEach(function (nome, i) {
+        if (i % 2 === 0) { folha = document.createElement('div'); folha.className = 'folha'; lugar.appendChild(folha); }
+        var cartao = modelo.content.cloneNode(true);
+        var campoNome = cartao.querySelector('.nome');
+        var campoDe = cartao.querySelector('.de');
+        campoNome.textContent = salvos['n' + i] != null ? salvos['n' + i] : nome;
+        campoDe.textContent = salvos.de != null ? salvos.de : DE_QUEM;
+        campoNome.setAttribute('aria-label', 'Nome de quem recebe o cartão ' + (i + 1));
+        campoDe.setAttribute('aria-label', 'Quem dá o presente, cartão ' + (i + 1));
+        cartao.querySelector('[data-site]').textContent = ENDERECO_DO_SITE;
+        campoNome.addEventListener('input', function () { salvos['n' + i] = campoNome.textContent; salvar(); });
+        campoDe.addEventListener('input', function () {
+          salvos.de = campoDe.textContent; salvar();
+          Array.prototype.forEach.call(document.querySelectorAll('.de'), function (outro) { if (outro !== campoDe) outro.textContent = campoDe.textContent; });
+        });
+        [campoNome, campoDe].forEach(function (campo) {
+          campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); campo.blur(); } });
+          campo.addEventListener('paste', function (e) {
+            e.preventDefault();
+            var texto = (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g, ' ');
+            document.execCommand('insertText', false, texto);
+          });
+        });
+        folha.appendChild(cartao);
+      });
+      document.getElementById('imprimir').addEventListener('click', function () {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>

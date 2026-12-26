@@ -1,0 +1,4 @@
+# Arquivo de redirecionamentos do Netlify (e do Cloudflare Pages).
+# Não precisa de nenhum: o Netlify mostra o 404.html sozinho quando um
+# endereço não existe. Se um dia quiser redirecionar algo, escreva uma linha:
+#   /endereco-antigo   /endereco-novo.html   301
